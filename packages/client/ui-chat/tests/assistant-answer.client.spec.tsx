@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { ComponentProps, ReactNode } from 'react'
-import type { ChainRenderOpts } from '@deepseek-ai/dsh-client-ui-slots'
+import type { ChainRenderOpts } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { TurnLocation } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import { SessionSeq } from '@deepseek-ai/dsh-session/types'
 import { cleanup, render, screen } from '@testing-library/react'

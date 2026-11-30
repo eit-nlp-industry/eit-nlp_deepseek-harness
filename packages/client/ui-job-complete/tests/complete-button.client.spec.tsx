@@ -1,14 +1,18 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import type {} from '../src/client/index.ts'
 import { CompleteButton } from '../src/client/CompleteButton.tsx'
 import { zh } from '../src/client/locales.ts'
 
 afterEach(() => { cleanup() })
 
-function t(key: string, params?: Record<string, string>): string {
+function t(key: string, params?: Record<string, unknown>): string {
   const template = zh[key as keyof typeof zh]
-  return template.replace(/\{(\w+)\}/g, (_match, name: string) => params?.[name] ?? '')
+  return template.replace(/\{(\w+)\}/g, (_match, name: string) => {
+    const value = params?.[name]
+    return typeof value === 'string' ? value : ''
+  })
 }
 
 describe('complete button', () => {

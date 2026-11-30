@@ -86,6 +86,11 @@ const answerSeats = {
   useSessionAccess: unusedHook,
   useContextMenu: unusedHook,
   useWorkspaceAccess: unusedHook,
+  useDocumentPortal: unusedHook,
+  useDocumentViewport: unusedHook,
+  useTheme: unusedHook,
+  useMediaQuery: unusedHook,
+  useMobile: unusedHook,
 }
 
 function turnOf(card: JsonRenderAnswerData | undefined, endSeq: number | undefined): TurnLocation {

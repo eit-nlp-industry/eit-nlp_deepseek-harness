@@ -109,9 +109,9 @@ describe('ui-jobs browser half', () => {
     await expect(face.killJob(brandString<SessionId>('sess-live'), 'bash-4')).resolves.toBe(false)
     expect(kills).toEqual([['sess-live', 'bash-3'], ['sess-live', 'bash-4']])
     killResult = { ok: true }
-    await expect(face.completeJob(SessionId('sess-live'), 'robot-1')).resolves.toBe(true)
+    await expect(face.completeJob(brandString<SessionId>('sess-live'), 'robot-1')).resolves.toBe(true)
     killResult = { ok: false }
-    await expect(face.completeJob(SessionId('sess-live'), 'robot-2')).resolves.toBe(false)
+    await expect(face.completeJob(brandString<SessionId>('sess-live'), 'robot-2')).resolves.toBe(false)
     expect(completions).toEqual([['sess-live', 'robot-1'], ['sess-live', 'robot-2']])
   })
 
