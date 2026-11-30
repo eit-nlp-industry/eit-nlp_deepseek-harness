@@ -5,7 +5,7 @@
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  background: var(--dsw-specific-sidebar-fill);
+  background: var(--dsw-alias-bg-base);
 }
 
 /* Only discrete collapse/expand and fold changes ease the tracks (the TSX holds
@@ -32,7 +32,7 @@
 }
 
 :global([data-windows-titlebar]) .centerCol {
-  background: var(--dsw-specific-sidebar-fill);
+  background: var(--dsw-alias-bg-base);
   border-radius: var(--dsh-windows-content-radius) 0 0 0;
   corner-shape: round;
 }
@@ -62,6 +62,7 @@
   min-width: 0;
   overflow: hidden;
   background: var(--dsw-specific-sidebar-fill);
+  border-right: 0.5px solid var(--dsw-alias-border-l3);
 }
 
 .centerCol {
@@ -71,7 +72,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--dsw-specific-sidebar-fill);
 }
 
 .mainPanel {
@@ -80,6 +80,15 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
+}
+
+/* macOS desktop: the frame goes transparent so window vibrancy reaches the
+   sidebar column, which keeps only a translucent tint; the centre paints the
+   base background itself to stay opaque. The sidebar/centre separator moves
+   to the opaque centre: on the translucent sidebar the alpha border mixes
+   with the wallpaper and reads as a dark seam. */
+:global([data-platform='darwin']) .frame {
+  background: transparent;
 }
 
 /* The constant step below the window's top strip (traffic lights, sidebar
@@ -111,8 +120,63 @@
   --dsh-frame-chrome-top: 0px;
 }
 
+:global([data-platform='darwin']) .frame:not([data-sidebar-drawer]) .sidebarCol {
+  border-right: none;
+}
+
+/* The opaque fullscreen fill. Registered as a color so it transitions as the
+   top background layer, without a positioned overlay or a stacking context
+   that would trap sidebar content below the centre column. */
+@property --dsh-sidebar-fullscreen-fill {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* A blue wash over the top of the translucent tint, gone by a third of the
+   column, and a faint blue-grey-violet rising through the bottom third.
+   Every layer stays transparent so vibrancy shows; ui-theme sets each
+   palette's wash strength and tint. The top layer stays transparent outside
+   window fullscreen and fades to the opaque Web sidebar fill inside it. */
+:global([data-platform='darwin']) .frame:not([data-sidebar-drawer]) .sidebarCol {
+  --dsh-sidebar-fullscreen-fill: transparent;
+  background:
+    linear-gradient(var(--dsh-sidebar-fullscreen-fill), var(--dsh-sidebar-fullscreen-fill)),
+    linear-gradient(
+      to bottom,
+      var(--dsw-specific-sidebar-wash-top),
+      var(--dsw-specific-sidebar-wash-top-clear) 35%,
+      var(--dsw-specific-sidebar-wash-bottom-clear) 68%,
+      var(--dsw-specific-sidebar-wash-bottom)
+    ),
+    var(--dsw-specific-sidebar-tint);
+  transition: --dsh-sidebar-fullscreen-fill var(--ds-transition-duration) var(--ds-ease-in-out);
+}
+
+:global([data-platform='darwin'][data-fullscreen]) .frame:not([data-sidebar-drawer]) .sidebarCol {
+  --dsh-sidebar-fullscreen-fill: var(--dsw-specific-sidebar-fill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-platform='darwin']) .frame:not([data-sidebar-drawer]) .sidebarCol {
+    transition: none;
+  }
+}
+
+/* macOS Reduce Transparency: the OS flattens the window's vibrancy layer to a
+   solid grey, so the thin tint and washes read washed-out over it. Replace
+   them with a 90%-opaque fill of the same token in both themes. */
+@media (prefers-reduced-transparency: reduce) {
+  :global([data-platform='darwin']) .frame:not([data-sidebar-drawer]) .sidebarCol {
+    background:
+      linear-gradient(var(--dsh-sidebar-fullscreen-fill), var(--dsh-sidebar-fullscreen-fill)),
+      color-mix(in srgb, var(--dsw-specific-sidebar-fill) 90%, transparent);
+  }
+}
+
 :global([data-platform='darwin']) .centerCol {
-  background: var(--dsw-specific-sidebar-fill);
+  background: var(--dsw-alias-bg-base);
+  border-left: 0.5px solid var(--dsw-alias-border-l3);
 }
 
 /* The right track paints the base ground on the transparent frame: while the

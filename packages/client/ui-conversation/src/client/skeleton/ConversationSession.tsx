@@ -1,14 +1,14 @@
 /** Strict per-session header/body content inserted into the resident conversation layout. */
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, startTransition } from 'react'
 import clsx from 'clsx'
-import { Button, IconCompareSplitOutlineRegular, Menu, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconEllipsisOutlineRegular, Menu, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { SessionListState, SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type {
   ConversationSessionHeaderSlotProps, ConversationSessionSlotProps, ConversationViewActionsOwnerProps,
 } from '../contract/slots.ts'
-import { TRAJECTORY_VIEW_ID, resolveActiveView } from '../view-selection.ts'
+import { resolveActiveView } from '../view-selection.ts'
 import { FIXED_VIEW_ID } from '../view-pins.ts'
 import { DefaultConversationViews } from './DefaultConversationViews.tsx'
 import css from './ConversationRoot.module.css'
@@ -34,7 +34,7 @@ function ViewsMoreMenu({ label, current, entries, onOpen, onPinnedChange, render
         <Tooltip label={label} portal>
           <Button size="sm" className={clsx(css.viewsMore, current && css.viewsMoreActive)} aria-label={label} aria-haspopup="menu" aria-expanded={open}
             onClick={() => { setOpen(value => !value) }}>
-            <IconCompareSplitOutlineRegular size={13} />
+            <IconEllipsisOutlineRegular size={13} />
           </Button>
         </Tooltip>
       )}>
@@ -86,7 +86,8 @@ function deriveAncestry(list: SessionListState, id: SessionId): readonly Breadcr
       displayTitle: summary.displayTitle,
       subagent: summary.origin === 'subagent',
     })
-    if (summary.origin !== 'subagent') break
+    // Subagents and side conversations are not listed in the sidebar; their crumbs lead back to a listed ancestor.
+    if (summary.origin !== 'subagent' && summary.origin !== 'side') break
     cursor = summary.parentId
   }
   return chain
@@ -107,7 +108,7 @@ function equalBreadcrumbs(left: readonly Breadcrumb[], right: readonly Breadcrum
  */
 export function ConversationSessionHeader({
   sessionId, hideChrome, useSessions, useConversationViews, useStore,
-  renderSlot, open, useContextMenu, selectView, setPinned, t, useEntryPins, useEntryActions,
+  renderSlot, renderFactorySlot, open, useContextMenu, selectView, setPinned, t, useEntryPins, useEntryActions,
 }: ConversationSessionHeaderProps) {
   const { getTriggerProps } = useContextMenu()
   const tabs = useConversationViews(value => value)
@@ -116,43 +117,39 @@ export function ConversationSessionHeader({
   const ancestry = useSessions(s => deriveAncestry(s, sessionId), equalBreadcrumbs)
   const unpinned = useEntryPins(ids => ids)
   const hasEntryActions = useEntryActions(registered => registered)
-  const hasTrajectory = tabs.some(tab => tab.id === TRAJECTORY_VIEW_ID)
-  useEffect(() => {
-    if (hideChrome || !hasTrajectory) return
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.defaultPrevented || event.repeat || event.isComposing || event.code !== 'KeyL'
-        || !event.ctrlKey || event.metaKey || event.shiftKey) return
-      if (event.target instanceof Element && event.target.closest('[role="dialog"], dialog, .xterm, [inert]') !== null) return
-      event.preventDefault()
-      selectView(active?.id === TRAJECTORY_VIEW_ID ? FIXED_VIEW_ID : TRAJECTORY_VIEW_ID)
-    }
-    window.addEventListener('keydown', onKeyDown, true)
-    return () => { window.removeEventListener('keydown', onKeyDown, true) }
-  }, [active?.id, hasTrajectory, hideChrome, selectView])
-  const showTabs = !hideChrome && tabs.some(tab => tab.id !== FIXED_VIEW_ID && tab.id !== TRAJECTORY_VIEW_ID)
+  const showTabs = !hideChrome && tabs.length > 1
   const tabRow = useRef<HTMLDivElement>(null)
-  const [visibleViewLimit, setVisibleViewLimit] = useState(1)
-  // Observe only the available row width; individual tabs are not measured.
-  useLayoutEffect(() => {
+  // Until the first delivery every preferred View stays outside, which is already final when they fit.
+  // A narrow row may show them for one frame before the delivery folds the rest into More.
+  const [visibleViewLimit, setVisibleViewLimit] = useState(Number.POSITIVE_INFINITY)
+  // Observe only the available row width. Nothing here reads layout synchronously: during a Session
+  // switch, that read would force layout of the whole newly mounted page inside this commit.
+  useEffect(() => {
     const row = tabRow.current
-    if (row === null || !hasEntryActions) return
-    const updateLimit = (): void => {
-      setVisibleViewLimit(Math.max(1, Math.floor((row.clientWidth - 48) / 120)))
-    }
-    updateLimit()
-    if (typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(updateLimit)
-    observer.observe(row)
+    if (row === null || !hasEntryActions || typeof ResizeObserver === 'undefined') return
+    // The row has padding but no border or scrollbar, so its rounded border-box width equals clientWidth.
+    // A transition keeps React 19 from rendering the fold inside this delivery together with synchronous updates
+    // from other observers, where the resized row would leave a ResizeObserver notification undelivered.
+    const observer = new ResizeObserver((entries) => {
+      startTransition(() => {
+        for (const entry of entries) {
+          for (const size of entry.borderBoxSize) setVisibleViewLimit(Math.max(1, Math.floor((Math.round(size.inlineSize) - 48) / 120)))
+        }
+      })
+    })
+    observer.observe(row, { box: 'border-box' })
     return () => { observer.disconnect() }
   }, [showTabs, hasEntryActions])
   const { visibleTabs, moreTabs } = useMemo(() => {
-    const preferred = tabs.filter(tab => tab.id !== FIXED_VIEW_ID && tab.id !== TRAJECTORY_VIEW_ID && !unpinned.includes(tab.id))
+    const preferred = [
+      ...tabs.filter(tab => tab.id === FIXED_VIEW_ID),
+      ...tabs.filter(tab => tab.id !== FIXED_VIEW_ID && !unpinned.includes(tab.id)),
+    ]
     const visibleTabs = hasEntryActions ? preferred.slice(0, visibleViewLimit) : preferred
     const visibleIds = new Set(visibleTabs.map(tab => tab.id))
     return { visibleTabs, moreTabs: tabs.filter(tab => !visibleIds.has(tab.id)) }
   }, [tabs, unpinned, hasEntryActions, visibleViewLimit])
   const currentInMore = moreTabs.some(tab => tab.id === active?.id)
-  const showViewMenu = !hideChrome && hasEntryActions && tabs.length > 1
   return (
     <>
       <div className={css.titleRow}>
@@ -168,14 +165,14 @@ export function ConversationSessionHeader({
                   // base.css) and leave the title inert for dragging too.
                   const title = last
                     ? (
-                      <span className={clsx(css.crumb, summary.subagent && css.crumbSubagent, css.crumbCurrent)}>
+                      <span className={clsx(css.crumb, css.crumbCurrent)}>
                         {summary.displayTitle}
                       </span>
                     )
                     : (
                       <button
                         type="button"
-                        className={clsx(css.crumb, summary.subagent && css.crumbSubagent)}
+                        className={css.crumb}
                         onClick={() => { open(summary.id) }}
                       >
                         {summary.displayTitle}
@@ -219,19 +216,10 @@ export function ConversationSessionHeader({
             </div>
             <div className={css.headerUtilities}>
               {renderSlot('conversation.session.header.utilities', {})}
-              {showViewMenu && (
-                <ViewsMoreMenu
-                  label={t('session.moreViews')}
-                  current={currentInMore}
-                  entries={moreTabs.map(viewTab => ({
-                    id: viewTab.id, label: viewTab.label,
-                    pinned: !unpinned.includes(viewTab.id), active: viewTab.id === active?.id,
-                  }))}
-                  onOpen={selectView}
-                  onPinnedChange={setPinned}
-                  renderSlot={renderSlot}
-                />
-              )}
+              {renderFactorySlot('contextMenu.button', {
+                target: { kind: 'sessionHeader', value: { sessionId } },
+                label: t('header.more'), size: 'sm',
+              })}
             </div>
           </>
         )}
@@ -239,7 +227,7 @@ export function ConversationSessionHeader({
           {renderSlot('conversation.session.header.corner', {})}
         </div>
       </div>
-      {showTabs && visibleTabs.length > 0 && (
+      {showTabs && (
         // data-conversation-tabs: marks the tab strip, which the window-chrome
         // geometry and the browser coverage lane anchor on.
         <div ref={tabRow} className={css.tabs}>
@@ -257,6 +245,19 @@ export function ConversationSessionHeader({
               </button>
             ))}
           </div>
+          {hasEntryActions && (
+            <ViewsMoreMenu
+              label={t('session.moreViews')}
+              current={currentInMore}
+              entries={moreTabs.map(viewTab => ({
+                id: viewTab.id, label: viewTab.label,
+                pinned: !unpinned.includes(viewTab.id), active: viewTab.id === active?.id,
+              }))}
+              onOpen={selectView}
+              onPinnedChange={setPinned}
+              renderSlot={renderSlot}
+            />
+          )}
         </div>
       )}
     </>

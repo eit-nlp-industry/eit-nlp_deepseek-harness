@@ -1,4 +1,4 @@
-import { BrandWordmark, EitNlpLogo } from '@deepseek-ai/dsh-client-ui-primitives'
+import { BrandWordmark, EitNlpLogo } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { SidebarBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
 
 /**
