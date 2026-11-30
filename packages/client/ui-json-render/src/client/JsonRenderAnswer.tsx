@@ -1,5 +1,5 @@
-import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import { MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { JsonRenderCard } from './JsonRenderCard.tsx'
 import { selectJsonRenderAnswer, selectJsonRenderAnswers } from './answer.ts'
 import { liveMaps } from './map-tracking.ts'

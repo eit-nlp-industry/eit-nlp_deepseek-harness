@@ -7,9 +7,9 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-registry-native'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import ToolRuntime, { projectToolSchema } from '@deepseek-ai/dsh-tools'
 import { apply, DEFAULT_RENDER_UI_DESCRIPTION } from '@deepseek-ai/dsh-tool-json-render'
 import * as toolJsonRender from '@deepseek-ai/dsh-tool-json-render'
 import { executeRenderUi } from './execute-render.ts'
@@ -60,7 +60,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
     const loader = Object.create(Loader.prototype) as Loader
     const unwrapped = loader.unwrapExports(toolJsonRender) as Parameters<Context['plugin']>[0]
     const fiber = await ctx.plugin(unwrapped)
-    expect(ctx.tools.schemas().map(schema => schema.name)).toContain('render_ui')
+    expect(ctx.tools.getAll().map(tool => projectToolSchema(tool, false).name)).toContain('render_ui')
     expect(ctx.tools.get('render_ui')?.isConcurrencySafe?.({ mode: 'display', user_query: '展示' })).toBe(false)
     await fiber.dispose()
   })
@@ -101,7 +101,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
       const pinned = JSON.parse(readFileSync(new URL('../../../../snapshots/session/json-render-fallback/tool-schemas.expected.json', import.meta.url), 'utf8')) as {
         initial: { name: string }[]
       }
-      const live = ctx.tools.schemas().find(schema => schema.name === 'render_ui')
+      const live = ctx.tools.getAll().map(tool => projectToolSchema(tool, false)).find(schema => schema.name === 'render_ui')
       expect(live?.description).toBe(DEFAULT_RENDER_UI_DESCRIPTION)
       expect(live).toEqual(pinned.initial.find(schema => schema.name === 'render_ui'))
     } finally {
@@ -123,7 +123,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
       await disabled.plugin(ToolRuntime)
       await disabled.plugin(NativeToolExecutor)
       apply(disabled, { enabled: false })
-      expect(disabled.tools.schemas().map(schema => schema.name)).not.toContain('render_ui')
+      expect(disabled.tools.getAll().map(tool => projectToolSchema(tool, false).name)).not.toContain('render_ui')
       expect(() => { apply(disabled, { timeoutMs: 0 }) }).toThrow(/positive integer/)
       expect(() => { apply(disabled, { timeoutMs: 1.5 }) }).toThrow(/positive integer/)
 

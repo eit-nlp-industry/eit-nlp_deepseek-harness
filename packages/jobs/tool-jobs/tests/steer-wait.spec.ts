@@ -279,14 +279,14 @@ it('manual completion wakes the owning model with the producer message once', as
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(LocalJobRegistry)
   await ctx.plugin(ToolJobs, { completionDelivery: 'wakeup' })
   const adapter = new ScriptedAdapter([textChunks('用户已手动确认任务完成。')])
   ctx.llm.registerAdapter(['mock'], adapter)
-  const handle = await ctx.agents.create({ sessionId: SessionId('manual-completion'), agentOptions: { provider: 'mock', model: 'mock' } })
+  const handle = await ctx.agents.create({ sessionId: brandString<SessionId>('manual-completion'), agentOptions: { provider: 'mock', model: 'mock' } })
   const done = Promise.withResolvers<JobOutcome>()
   const id = ctx.jobs.start({ kind: 'bash', label: 'manual-fixture', owner: handle.agent.id, run: () => ({
     cancel: () => done.resolve({ status: 'killed' }),
