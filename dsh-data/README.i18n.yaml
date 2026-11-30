@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write dsh-data/README.md
+/eit-agent-homes:
+  en: f14bbe76b4446fb7
+  zh: 1cafeade2eaa2ca1
+/eit-agent-homes/homes:
+  en: 776bc1692a78c653
+  zh: 74cefac00969542d
+/eit-agent-homes/prepare-the-checkout:
+  en: 4f8d94d334e3d736
+  zh: 7d2f336b5bb42610
+/eit-agent-homes/start-one-home:
+  en: c9a22c2d41a87eca
+  zh: 228eb4553f0e853e
+/eit-agent-homes/paths-to-retarget-before-the-first-start:
+  en: 5a527727425dfec4
+  zh: 35426f33cc9fb0a1
