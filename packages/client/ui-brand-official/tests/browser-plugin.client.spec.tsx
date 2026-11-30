@@ -109,10 +109,6 @@ describe('official browser-brand plugin', () => {
     name.unmount()
 
     const mark = render(<OfficialBrandMark size={34} />)
-    const node = mark.container.querySelector<HTMLElement>('[data-eit-logo]')
-    expect(node?.dataset.eitLogo).toBe('lockup')
-    expect(node?.style.height).toBe('34px')
-    mark.rerender(<OfficialBrandMark size={24} />)
-    expect(mark.container.querySelector<HTMLElement>('[data-eit-logo]')?.style.height).toBe('24px')
+    expect(mark.container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 23.16 17.04')
   })
 })

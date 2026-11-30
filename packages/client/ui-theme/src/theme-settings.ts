@@ -18,6 +18,21 @@ export const THEME_PREFERENCES = ['light', 'dark', 'system', 'robotDog', 'warmSi
 /** Body attribute value selecting the robot-dog product palette in the token sheet. */
 export const ROBOT_DOG_PALETTE = 'robot-dog'
 
+/**
+ * Body attribute selecting the local product page.
+ * Light, dark, and system leave it unset.
+ */
+export const PRODUCT_THEME_ATTRIBUTE = 'data-dsh-product-theme'
+
+/**
+ * Whether a preference uses the local product page.
+ * @param preference - persisted appearance id.
+ * @returns true for robot dog and the product color themes.
+ */
+export function isProductThemePreference(preference: ThemePreference): boolean {
+  return preference !== 'light' && preference !== 'dark' && preference !== 'system'
+}
+
 /** Settings namespace owned by the theme plugin. */
 export const THEME_SETTINGS_NAMESPACE = 'ui-theme'
 

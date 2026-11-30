@@ -135,5 +135,5 @@ export function apply(ctx, config = {}) {
     },
   }
 
-  ctx.root.provide('cameraLook', cameraLook)
+  ctx[Symbol.for('cordis.root')].provide('cameraLook', cameraLook)
 }

@@ -119,6 +119,11 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
      * the lights or the controls.
      */
     'shell.leading': { kind: 'single'; scope: 'root' }
+    /**
+     * Optional document-title contribution. The occupant calls `setTitle` with
+     * a product title, or undefined to keep the profile title.
+     */
+    'shell.documentTitle': { kind: 'single'; scope: 'root'; owner: DocumentTitleOwnerProps }
   }
 }
 
@@ -126,6 +131,15 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
 // renderSlot. Registrants IMPORT these and compose their full component props
 // from the framework-derived shares. Conversation business state and actions arrive through
 // framework-standard hooks and each registrant's inject face, not owner props.
+
+/** Owner share for a plugin that replaces the document title. */
+export interface DocumentTitleOwnerProps {
+  /**
+   * Publish the contributed title.
+   * @param title - replacement title, or undefined to use the profile title.
+   */
+  setTitle(title: string | undefined): void
+}
 
 /** Sidebar owner share: live column state from the frame's concession solve. */
 export interface SidebarOwnerProps {
@@ -204,6 +218,7 @@ export function apply(ctx: ClientContext): void {
         'shell.bottom': { kind: 'single', scope: 'root' },
         'shell.overlay': { kind: 'list', scope: 'root' },
         'shell.leading': { kind: 'single', scope: 'root' },
+        'shell.documentTitle': { kind: 'single', scope: 'root' },
       },
       store,
       inject: (): AppFrameInjected => ({ hooks: { foldedLandscape } }),

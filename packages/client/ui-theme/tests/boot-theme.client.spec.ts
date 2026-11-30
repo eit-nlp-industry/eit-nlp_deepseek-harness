@@ -7,6 +7,7 @@ import type { FontSizes, ThemePreference } from '../src/theme-settings.ts'
 
 const DARK_ATTRIBUTE = 'data-ds-dark-theme'
 const PALETTE_ATTRIBUTE = 'data-dsh-palette'
+const PRODUCT_THEME_ATTRIBUTE = 'data-dsh-product-theme'
 
 function mockSystemDark(matches: boolean): void {
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches }) as MediaQueryList))
@@ -24,6 +25,7 @@ afterEach(() => {
   delete document.documentElement.dataset.dsThemeSource
   document.body.removeAttribute(DARK_ATTRIBUTE)
   document.body.removeAttribute(PALETTE_ATTRIBUTE)
+  document.body.removeAttribute(PRODUCT_THEME_ATTRIBUTE)
   for (const name of ['--dsh-content-font-size', '--dsh-code-font-size', '--dsh-terminal-font-size']) document.body.style.removeProperty(name)
   for (const kind of ['text', 'code', 'terminal']) document.body.style.removeProperty(`--dsh-font-family-${kind}`)
 })
@@ -52,6 +54,7 @@ describe('theme bootstrap row', () => {
     expect(document.documentElement.dataset.dsThemeSource).toBe('light')
     expect(document.body.hasAttribute(DARK_ATTRIBUTE)).toBe(false)
     expect(document.body.getAttribute(PALETTE_ATTRIBUTE)).toBe('robot-dog')
+    expect(document.body.hasAttribute(PRODUCT_THEME_ATTRIBUTE)).toBe(true)
   })
 
   it('lets durable light override a dark OS and clears stale dark state', () => {
@@ -59,7 +62,7 @@ describe('theme bootstrap row', () => {
     mockSystemDark(true)
     const [head] = bootThemeInjections('light')
     if (head?.kind !== 'style') throw new Error('theme head bootstrap row is not a style')
-    expect(head.text).toBe(':root{color-scheme:light}body{background-color:#f5f5f7;--dsh-boot-bg:#f5f5f7}')
+    expect(head.text).toBe(':root{color-scheme:light}body{background-color:#fff;--dsh-boot-bg:#fff}')
     executeBootstrap('light')
     expect(document.body.hasAttribute(DARK_ATTRIBUTE)).toBe(false)
   })
@@ -78,7 +81,7 @@ describe('theme bootstrap row', () => {
     const [head] = bootThemeInjections('system')
     if (head?.kind !== 'style') throw new Error('theme head bootstrap row is not a style')
     expect(head.text).toBe(
-      ':root{color-scheme:light}body{background-color:#f5f5f7;--dsh-boot-bg:#f5f5f7}'
+      ':root{color-scheme:light}body{background-color:#fff;--dsh-boot-bg:#fff}'
       + '@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background-color:#151517;--dsh-boot-bg:#151517}}',
     )
   })

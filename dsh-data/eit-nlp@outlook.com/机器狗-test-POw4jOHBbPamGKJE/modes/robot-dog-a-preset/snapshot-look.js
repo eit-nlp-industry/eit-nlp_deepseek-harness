@@ -73,7 +73,7 @@ export function apply(ctx, rawConfig = {}) {
     return { id: target, jpeg: await readFile(path) }
   }
 
-  ctx.root.provide('snapshot', {
+  ctx[Symbol.for('cordis.root')].provide('snapshot', {
     directory: config.directory,
     list,
     read,

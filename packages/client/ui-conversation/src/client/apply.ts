@@ -17,6 +17,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { ShortcutCommandId, ShortcutFixedCommand } from '@deepseek-ai/dsh-client-shortcuts/client'
 import { UiConversation } from './conversation/assembly.ts'
+import { bindPageChrome } from './page-chrome.ts'
 import { UserText, PlainUserText, SessionReference } from './user-text/UserText.tsx'
 import { sessionReferenceRule } from './user-text/session-reference-rule.ts'
 import { collapseWhitespaceRule, trimWhitespaceRule } from './user-text/whitespace-rules.ts'
@@ -49,7 +50,7 @@ import { ConversationSession, ConversationSessionHeader } from './skeleton/Conve
 import { InputBar } from './skeleton/InputBar.tsx'
 import { todoDockEntry } from './skeleton/TodoPanel.tsx'
 import { installStopShortcut } from './stop-shortcut.ts'
-import { resolveActiveView } from './view-selection.ts'
+import { TRAJECTORY_VIEW_ID, resolveActiveView } from './view-selection.ts'
 import { createViewPins } from './view-pins.ts'
 import { en, ja, es, fr, de, ru, pt, NS, zh, type ConversationKey } from './locales.ts'
 import { CONVERSATION_SETTINGS_NAMESPACE, type ConversationSettings } from '../submission-settings.ts'
@@ -160,6 +161,7 @@ export function apply(ctx: Context, config: SyncedConfig<ConversationConfig>): v
   const fileUploadLimit = config.maxConcurrentFileUploads
   const workspaceNavigation = ctx.get('uiWorkspace') as WorkspaceNavigation
   const uiConversation = new UiConversation(ctx, sessions)
+  ctx.effect(() => bindPageChrome(uiConversation.pageChrome), 'ui-conversation: page chrome')
   uiConversation.userText.register(sessionReferenceRule)
   uiConversation.userText.register(collapseWhitespaceRule)
   uiConversation.userText.register(trimWhitespaceRule)
@@ -211,6 +213,10 @@ export function apply(ctx: Context, config: SyncedConfig<ConversationConfig>): v
     for (const entry of slots.entries('conversation.view')) {
       /* v8 ignore next -- list registration validates id at load. */
       if (entry.options.id === undefined) continue
+      const chrome = uiConversation.pageChrome.get()
+      if (chrome?.showTrajectoryWithoutDeveloperTools !== true
+        && !ctx.configForms.developerTools.enabled.getSnapshot()
+        && entry.options.id === TRAJECTORY_VIEW_ID) continue
       tabs.push({
         id: entry.options.id,
         label: resolveSlotLabel(entry.options.label) ?? entry.options.id,
@@ -253,7 +259,11 @@ export function apply(ctx: Context, config: SyncedConfig<ConversationConfig>): v
   ctx.effect(() => {
     const disposeViews = slots.subscribe('conversation.view', refreshViews)
     const disposeLocale = ctx.locale.subscribe(refreshViews)
+    const disposeDeveloperTools = ctx.configForms.developerTools.enabled.subscribe(refreshViews)
+    const disposeChrome = uiConversation.pageChrome.subscribe(refreshViews)
     return () => {
+      disposeChrome()
+      disposeDeveloperTools()
       disposeLocale()
       disposeViews()
     }

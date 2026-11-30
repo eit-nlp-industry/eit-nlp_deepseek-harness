@@ -126,7 +126,7 @@ export function apply(ctx, config = {}) {
   // already-running robot task; treating that like a fresh start double-books jobs.
   const noJobTools = new Set(['self_check', 'get_task_status', ...(config.noJobTools ?? [])])
   const states = new WeakMap()
-  const bridge = ctx.root?.get('robotJobResultBridge') ?? ctx.robotJobResultBridge
+  const bridge = ctx[Symbol.for('cordis.root')].get('robotJobResultBridge') ?? ctx.robotJobResultBridge
 
   if (!bridge) {
     throw new Error('robotJobResultBridge is unavailable in the root context')
@@ -200,8 +200,8 @@ export function apply(ctx, config = {}) {
       const argumentsCopy = cloneArguments(exec.arguments)
       const jobId = ctx.jobs.start({
         kind: 'robot',
-        // 展示与复制统一使用小脑任务 ID，不拼接工具名。
-        label: started.taskId,
+        // 通知正文是 `(robot: <label>)`，展示名带上短工具名和小脑任务 ID。
+        label: `${tool} · ${started.taskId}`,
         owner: exec.agent.id,
         outputLimitBytes: config.outputLimitBytes ?? 8_192,
         /** 创建等待小脑结果的 Job，并开放用户手动确认入口。 */

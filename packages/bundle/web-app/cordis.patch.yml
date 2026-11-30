@@ -486,6 +486,15 @@
     - id: ui-json-render
       name: '@deepseek-ai/dsh-client-ui-json-render'
 
+    - id: ui-product-page
+      name: '@deepseek-ai/dsh-client-ui-product-page'
+
+    - id: ui-workflow-receipt
+      name: '@deepseek-ai/dsh-client-ui-workflow-receipt'
+
+    - id: ui-job-complete
+      name: '@deepseek-ai/dsh-client-ui-job-complete'
+
     - id: ui-agent-team
       name: '@deepseek-ai/dsh-client-ui-agent-team'
 

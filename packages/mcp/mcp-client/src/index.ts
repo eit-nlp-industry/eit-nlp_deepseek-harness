@@ -22,16 +22,12 @@ import { resolveReconnectPolicy, startConnection } from './connection.ts'
 import type { ReconnectConfig } from './connection.ts'
 import { hasOAuthWithAuthorizationHeader, StdioSchema, StreamableHttpSchema } from './config.ts'
 import type { ConfigInput } from './config.ts'
-import { installQuestionPrefix } from './question-prefix.ts'
 import { registerServerContext } from './server-context.ts'
 import { registerStatusCell } from './status.ts'
 import { McpOAuthCredentials } from './oauth-credentials.ts'
 import type { McpOAuthConfig } from './oauth-options.ts'
 // Side-effect type import: declaration-merges `ctx.tools` onto Context.
 import type {} from '@deepseek-ai/dsh-tools'
-// Side-effect type import: declaration-merges `agent/pre-step` onto Context.
-import type {} from '@deepseek-ai/dsh-agent'
-
 export { createMcpToolDefinition } from './tools.ts'
 export { McpLocalError, McpToolError } from './diagnostic.ts'
 export type { McpLocalErrorCode, McpToolErrorCode } from './diagnostic.ts'
@@ -95,8 +91,6 @@ export interface StdioConfig {
   reconnect?: ReconnectConfig
   /** Extra prompt text attributed to this client, appended after server instructions. */
   clientInstructions: string
-  /** Literal cue inserted before each user question. Empty string disables it. */
-  questionPrefix: string
   /** `on-demand` lists the server's tools for agents to load instead of registering them (default `eager`). */
   toolLoading: 'eager' | 'on-demand'
   /** Maximum characters of each tool's summary in an on-demand server's prompt catalog (default 160). */
@@ -135,8 +129,6 @@ export interface StreamableHttpConfig {
   reconnect?: ReconnectConfig
   /** Extra prompt text attributed to this client, appended after server instructions. */
   clientInstructions: string
-  /** Literal cue inserted before each user question. Empty string disables it. */
-  questionPrefix: string
   /** `on-demand` lists the server's tools for agents to load instead of registering them (default `eager`). */
   toolLoading: 'eager' | 'on-demand'
   /** Maximum characters of each tool's summary in an on-demand server's prompt catalog (default 160). */
@@ -204,12 +196,10 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     throw new Error(`mcp-client(${config.serverName}): previous connection cleanup is incomplete; restart the Host`)
   }
   const connection = startConnection(ctx, config, reconnect, status, oauth)
-  installQuestionPrefix(ctx, config.serverName, config.questionPrefix)
   let stopping: Promise<void> | undefined
   const dispose = (): Promise<void> => stopping ??= connection.dispose()
   // Cordis announces unload before awaiting an unfinished apply(). Closing
   // the transport here releases startup requests that are still awaiting a reply.
-  // oxlint-disable-next-line typescript/no-misused-promises -- Cordis contains observer failures; the effect also awaits this promise.
   ctx.on('internal/plugin', (fiber) => {
     if (fiber !== ctx.fiber || fiber.uid !== null) return
     return dispose()

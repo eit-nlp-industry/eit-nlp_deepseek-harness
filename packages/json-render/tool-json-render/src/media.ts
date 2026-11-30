@@ -48,12 +48,9 @@ interface MediaWebServer {
   register(route: {
     kind: 'prefix'
     path: string
+    auth: 'required'
     handler: (req: IncomingMessage, res: ServerResponse) => void | Promise<void>
   }): () => void
-}
-
-interface MediaConnection {
-  requestRejection(request: { readonly headers: IncomingMessage['headers'] }): 401 | 403 | undefined
 }
 
 /**
@@ -173,12 +170,14 @@ export async function readMediaCatalog(root: string): Promise<MediaAssetRecord[]
 export async function mediaResponse(input: {
   readonly url: string
   readonly method: string
-  readonly rejection: 401 | 403 | undefined
+  readonly rejection: 401 | 403 | 503 | undefined
   readonly root: string
   readonly owner: string
   readonly maxBytes?: number
 }): Promise<Response> {
-  if (input.rejection !== undefined) return text(input.rejection, input.rejection === 401 ? 'unauthorized' : 'forbidden')
+  if (input.rejection === 401) return text(401, 'unauthorized')
+  if (input.rejection === 403) return text(403, 'forbidden')
+  if (input.rejection === 503) return text(503, 'authentication unavailable')
   if (input.method !== 'GET') return text(405, 'method not allowed')
   const id = mediaAssetId(input.url)
   if (id === undefined) return text(404, 'not found')
@@ -201,24 +200,24 @@ export async function mediaResponse(input: {
 }
 
 /**
- * Mount `GET /api/media/<id>/content` when the Web server and connection exist.
- * @param ctx - host context. The route waits until both services are present.
+ * Mount `GET /api/media/<id>/content` when the Web server is present.
+ * @param ctx - host context. The route waits until the Web server is present.
  * @param root - real media directory. Empty skips the route.
  * @param owner - deployment owner compared with catalog row owners.
  */
 export function mountMediaRoute(ctx: Context, root: string, owner: string): void {
   if (root === '') return
-  ctx.inject(['webServer', 'connection'], (ready) => {
+  ctx.inject(['webServer'], (ready) => {
     const webServer = Reflect.get(ready, 'webServer') as MediaWebServer
-    const connection = Reflect.get(ready, 'connection') as MediaConnection
     ready.effect(() => webServer.register({
       kind: 'prefix',
       path: '/api/media',
+      auth: 'required',
       handler: async (req, res) => {
         const response = await mediaResponse({
           url: req.url ?? '/',
           method: req.method ?? 'GET',
-          rejection: connection.requestRejection(req),
+          rejection: undefined,
           root,
           owner,
         })

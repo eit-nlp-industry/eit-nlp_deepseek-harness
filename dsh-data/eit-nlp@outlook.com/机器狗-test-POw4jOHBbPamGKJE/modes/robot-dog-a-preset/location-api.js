@@ -227,7 +227,7 @@ export function apply(ctx) {
     },
   }
 
-  ctx.root.provide('motionTrackRegistry', registry)
+  ctx[Symbol.for('cordis.root')].provide('motionTrackRegistry', registry)
 
   ctx.effect(() => () => {
     for (const entry of tracks.values()) entry.stopTicker()

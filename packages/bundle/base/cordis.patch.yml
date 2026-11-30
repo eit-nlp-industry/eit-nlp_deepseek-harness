@@ -574,6 +574,11 @@
 
     # The deployment persona is a deployment choice; plan-mode and tool plugins own
     # their own prompt sections.
+    - id: question-prefix
+      name: '@deepseek-ai/dsh-question-prefix'
+      config:
+        prefix: ''
+
     - id: system-prompt
       name: '@deepseek-ai/dsh-system-prompt'
       config:

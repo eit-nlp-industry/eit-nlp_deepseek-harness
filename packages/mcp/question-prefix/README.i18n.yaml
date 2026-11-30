@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/mcp/question-prefix/README.md
+/:
+  en: 2b18cea9dffa248c
+  zh: 2eb8fdf40b5577f1
+/deepseek-ai-dsh-question-prefix:
+  en: 479425d67777c8db
+  zh: 8aaae258e8ca4c98
+/deepseek-ai-dsh-question-prefix/summary:
+  en: 61b92cbdd626eb8c
+  zh: 4943712e6f9bed0c
+/deepseek-ai-dsh-question-prefix/table-of-contents:
+  en: af856ba79fe31b8e
+  zh: 167bf0f72df3ac9a
+/deepseek-ai-dsh-question-prefix/use-this-package:
+  en: f9b296ead42edc16
+  zh: d47dfde77efdc3d1
+/deepseek-ai-dsh-question-prefix/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-question-prefix/model-experience/question-cue:
+  en: 8853b0e521aed92d
+  zh: 9ae2c215dc36c805
+/deepseek-ai-dsh-question-prefix/model-experience/question-cue/what-the-model-sees:
+  en: 9cefefccdde1b64a
+  zh: 379f89d1172f9451
+/deepseek-ai-dsh-question-prefix/model-experience/question-cue/token-effect:
+  en: e6ff2578e4da0487
+  zh: c03397c1adbead37
+/deepseek-ai-dsh-question-prefix/model-experience/question-cue/kv-cache-effect:
+  en: ed08673241393c62
+  zh: 5eb489fb83c163c5
+/deepseek-ai-dsh-question-prefix/known-limitations-and-deferred-work:
+  en: d4b0573d6d42d50e
+  zh: 673b3e40d4b6ecd2

@@ -20,6 +20,7 @@ import { zh as referenceZh } from '../../ui-reference/src/client/locales.ts'
 import { createSecretRule } from '../../ui-secret-mask/src/client/secret-rule.ts'
 import { SecretText } from '../../ui-secret-mask/src/client/SecretText.tsx'
 import { goalCommandReferenceRule } from '../../ui-goal/src/client/user-text-rules.ts'
+import { workflowReceiptRule } from '../../ui-workflow-receipt/src/client/rule.ts'
 import { GoalCommandReference } from '../../ui-goal/src/client/GoalCommandReference.tsx'
 
 /** Actions supplied by the unit's business-injection fixture, not by UserText owner data. */
@@ -41,7 +42,7 @@ export function createUserTextFixture(actions: UserTextFixtureActions = {}): (in
   onTestFinished(async () => { await ctx.fiber.dispose() })
   const registry = new UserTextRegistry(ctx)
   for (const rule of [
-    quoteRule, createSecretRule(), sessionReferenceRule, skillReferenceRule, fileReferenceRule, folderReferenceRule,
+    quoteRule, createSecretRule(), workflowReceiptRule, sessionReferenceRule, skillReferenceRule, fileReferenceRule, folderReferenceRule,
     goalCommandReferenceRule, collapseWhitespaceRule, trimWhitespaceRule,
   ]) registry.register(rule)
   const useUserTextRevision = bindSnapshotSelector({

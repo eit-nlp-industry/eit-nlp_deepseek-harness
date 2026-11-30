@@ -1,0 +1,90 @@
+/* Product page chrome. Selectors use stable attributes so this sheet can
+   override the owning packages' module classes. */
+
+body[data-dsh-product-theme] [data-dsh-conversation-root] {
+  box-sizing: border-box;
+  height: calc(100% - 12px);
+  margin: 6px;
+  border: 0.5px solid var(--dsh-conversation-border, var(--dsw-alias-border-l2));
+  border-radius: var(--dsw-radius-panel);
+  background: var(--dsh-conversation-surface, var(--dsw-alias-bg-module-platform));
+}
+
+body[data-dsh-product-theme] [data-dsh-hero-headline] {
+  column-gap: 16px;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.2;
+  color: var(--dsh-welcome-ink, var(--dsw-alias-label-primary));
+}
+
+body[data-dsh-product-theme] [data-dsh-hero-title],
+body[data-dsh-product-theme] [data-dsh-hero-mark] {
+  color: inherit;
+}
+
+body[data-dsh-product-theme] [data-dsh-hero-mark] {
+  margin-left: 4px;
+  transform: translateY(12%);
+}
+
+body[data-dsh-product-theme] [data-dsh-conversation-root][data-phase='active'] [data-composer-seat],
+body[data-dsh-product-theme] [data-conversation-content][data-content-phase='active'] [data-composer-seat] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--dsh-conversation-surface, var(--dsw-alias-bg-module-platform)) 0%, transparent) 0px,
+    var(--dsh-conversation-surface, var(--dsw-alias-bg-module-platform)) 36px
+  );
+}
+
+body[data-dsh-product-theme] [data-composer-dock] [data-composer-stat] {
+  display: none;
+}
+
+body[data-dsh-product-theme] [data-composer-dock]:not(:has(> :not([data-composer-stat]))) {
+  display: none;
+}
+
+body[data-dsh-product-theme] [data-dsh-app-frame],
+body[data-dsh-product-theme] [data-platform='darwin'] [data-dsh-app-frame] {
+  background: var(--dsw-specific-sidebar-fill);
+}
+
+body[data-dsh-product-theme] [data-dsh-sidebar-col],
+body[data-dsh-product-theme] [data-platform='darwin'] [data-dsh-app-frame]:not([data-sidebar-drawer]) [data-dsh-sidebar-col] {
+  background: var(--dsw-specific-sidebar-fill);
+  border-right: none;
+}
+
+body[data-dsh-product-theme] [data-dsh-center-col],
+body[data-dsh-product-theme] [data-windows-titlebar] [data-dsh-center-col],
+body[data-dsh-product-theme] [data-platform='darwin'] [data-dsh-center-col] {
+  background: var(--dsw-specific-sidebar-fill);
+  border-left: none;
+}
+
+body[data-dsh-product-theme] [data-dsh-brand-identity] {
+  height: 28px;
+}
+
+body[data-dsh-product-theme] [data-dsh-brand-name] {
+  display: none;
+}
+
+body[data-dsh-product-theme] [data-eit-logo] {
+  color: var(--dsh-welcome-ink, var(--dsw-alias-label-primary));
+}
+
+@media (max-width: 600px) {
+  body[data-dsh-product-theme] [data-conversation-content] {
+    --dsh-composer-side-clearance: 4px;
+  }
+
+  body[data-dsh-product-theme] [data-dsh-conversation-header] {
+    padding-inline: 12px;
+  }
+
+  body[data-dsh-product-theme] [data-composer-card],
+  body[data-dsh-product-theme] [data-composer-card]::after {
+    border-radius: var(--dsw-radius-xl);
+  }
+}

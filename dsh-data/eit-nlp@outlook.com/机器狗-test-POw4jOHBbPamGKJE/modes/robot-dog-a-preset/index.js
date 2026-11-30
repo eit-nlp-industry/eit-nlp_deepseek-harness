@@ -126,7 +126,7 @@ export function apply(ctx, config = {}) {
   // already-running robot task; treating that like a fresh start double-books jobs.
   const noJobTools = new Set(['self_check', 'get_task_status', ...(config.noJobTools ?? [])])
   const states = new WeakMap()
-  const bridge = ctx.root?.get('robotJobResultBridge') ?? ctx.robotJobResultBridge
+  const bridge = ctx[Symbol.for('cordis.root')].get('robotJobResultBridge') ?? ctx.robotJobResultBridge
 
   if (!bridge) {
     throw new Error('robotJobResultBridge is unavailable in the root context')

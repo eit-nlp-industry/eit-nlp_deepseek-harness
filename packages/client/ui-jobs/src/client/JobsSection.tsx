@@ -5,7 +5,7 @@ import {
   HoverCard, HoverCardGroup, IconChevronDownOutlineRegular, IconStopFillRegular, MarqueeText,
   StateDot, type StateDotState, TerminalBlock, type TerminalBlockLabels, Tooltip, useHoverMarquee,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime, PropsStore, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { createJobsSectionStore, JobGroup } from './jobs-store.ts'
 import { NS } from './locales.ts'
 import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
@@ -45,8 +45,17 @@ export interface JobsSectionInjected {
 }
 
 /** Full props for the Session panel's background-jobs section. */
+/** Owner share for one contributed job-row action. */
+export interface JobRowActionOwnerProps {
+  /** Job label named by the action. */
+  readonly label: string
+  /** Present when this row accepts a human complete. */
+  readonly complete?: () => Promise<boolean>
+}
+
 export type JobsSectionProps =
   PropsRuntime<'conversation.session.panel.section'>
+  & PropsRenderSlots<'jobs.row.action'>
   & PropsRenderFactories
   & PropsLocale<typeof NS>
   & InjectFace<JobsSectionInjected>
@@ -195,52 +204,8 @@ function ordered(jobs: readonly JobView[]): JobView[] {
  */
 type KillState = 'idle' | 'armed' | 'pending' | 'failed'
 
-/**
- * One-press complete affordance. The press locks until the registry answers;
- * a rejection unlocks so the same row can be tried again.
- * @param props - the task label, the complete request, and the namespace translator.
- * @returns the complete button.
- */
-function CompleteButton({ label, complete, t }: {
-  label: string
-  complete: () => Promise<boolean>
-  t: TranslateNS<typeof NS>
-}) {
-  const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle')
-  const pending = useRef(false)
-  const press = async (): Promise<void> => {
-    if (pending.current) return
-    pending.current = true
-    setState('pending')
-    let accepted = false
-    try {
-      accepted = await complete()
-    } catch (error) {
-      // The network result may be unknown. Completing is idempotent, so keep the row and allow a retry.
-      void error
-    }
-    if (!accepted) {
-      pending.current = false
-      setState('failed')
-    }
-  }
-  const title = state === 'failed' ? t('complete.failed') : t('complete.task', { label })
-  return (
-    <button
-      type="button"
-      className={state === 'failed' ? `${css.complete} ${css.stopFailed}` : css.complete}
-      disabled={state === 'pending'}
-      aria-label={title}
-      title={title}
-      onClick={() => { void press() }}
-    >
-      {t(state === 'pending' ? 'complete.pending' : state === 'failed' ? 'complete.failed' : 'complete.action')}
-    </button>
-  )
-}
-
 /** One job row plus, when observable and expanded, its live output panel. */
-function JobItem({ job, view, expanded, now, onToggle, kill, complete, renderFactorySlot, t }: Pick<JobsSectionProps, 'renderFactorySlot'> & {
+function JobItem({ job, view, expanded, now, onToggle, kill, complete, renderSlot, renderFactorySlot, t }: Pick<JobsSectionProps, 'renderFactorySlot' | 'renderSlot'> & {
   job: JobView
   view: ObservedJob | undefined
   expanded: boolean
@@ -311,9 +276,7 @@ function JobItem({ job, view, expanded, now, onToggle, kill, complete, renderFac
                 </button>
               )
               : <span className={css.row}>{body}</span>}
-            {complete !== undefined
-              ? <CompleteButton label={job.label} complete={complete} t={t} />
-              : null}
+            {renderSlot('jobs.row.action', { label: job.label, ...(complete === undefined ? {} : { complete }) })}
             {kill !== undefined
               ? (
                 <Tooltip label={killTitle} side="bottom" align="end" delayMs={500} portal>
@@ -389,7 +352,7 @@ function JobItem({ job, view, expanded, now, onToggle, kill, complete, renderFac
  * @returns the job list, or null when there is nothing to show.
  */
 export function JobsSection({
-  sessionId, useJobs, watchRows, observe, killJob, completeJob, useStore, actions, renderFactorySlot, t, useAccess,
+  sessionId, useJobs, watchRows, observe, killJob, completeJob, useStore, actions, renderSlot, renderFactorySlot, t, useAccess,
 }: JobsSectionProps) {
   // The stop control follows job/kill; a reader that may list a job but not stop it sees the row only.
   const mayKill = useAccess('job/kill')
@@ -502,6 +465,7 @@ export function JobsSection({
       onToggle={() => {
         setExpandedKey(current => current === String(job.id) ? undefined : String(job.id))
       }}
+      renderSlot={renderSlot}
       renderFactorySlot={renderFactorySlot}
       {...job.status === 'running' && mayKill
         ? {

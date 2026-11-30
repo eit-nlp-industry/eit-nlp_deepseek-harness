@@ -3215,8 +3215,6 @@ export interface StdioConfig {
   reconnect?: ReconnectConfig
   /** Extra prompt text attributed to this client, appended after server instructions. */
   clientInstructions?: string
-  /** Literal cue inserted before each user question. Empty string disables it. */
-  questionPrefix?: string
   /** `on-demand` lists the server's tools for agents to load instead of registering them (default `eager`). */
   toolLoading: 'eager' | 'on-demand'
   /** Maximum characters of each tool's summary in an on-demand server's prompt catalog (default 160). */
@@ -3255,8 +3253,6 @@ export interface StreamableHttpConfig {
   reconnect?: ReconnectConfig
   /** Extra prompt text attributed to this client, appended after server instructions. */
   clientInstructions?: string
-  /** Literal cue inserted before each user question. Empty string disables it. */
-  questionPrefix?: string
   /** `on-demand` lists the server's tools for agents to load instead of registering them (default `eager`). */
   toolLoading: 'eager' | 'on-demand'
   /** Maximum characters of each tool's summary in an on-demand server's prompt catalog (default 160). */

@@ -399,7 +399,7 @@ export interface ChatFlowOwnerProps extends Pick<ChatNodeOwnerProps,
 /** Full props of the Chat-owned flow renderer. */
 export type ChatFlowSlotProps =
   PropsRuntime<'conversation.chat.flow'>
-  & PropsRenderSlots<'conversation.chat.node'>
+  & PropsRenderSlots<'conversation.chat.node' | 'conversation.chat.running'>
   & PropsRenderFactories
   & PropsStore<ChatStore>
   & InjectFace<ChatFlowDataInjected>
@@ -463,6 +463,8 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
      * element whose containing block is the layer.
      */
     'conversation.chat.aside': { kind: 'single'; scope: 'session' }
+    /** Replacement for the running indicator. Declining the slot keeps the whale. */
+    'conversation.chat.running': { kind: 'single'; scope: 'session'; owner: { readonly label: string } }
 
     /** Ordered Chat rows and local echoes with viewport-bound visibility hooks. */
     'conversation.chat.flow': {

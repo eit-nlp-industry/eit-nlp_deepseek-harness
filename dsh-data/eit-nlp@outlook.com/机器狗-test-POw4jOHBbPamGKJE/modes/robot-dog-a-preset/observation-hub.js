@@ -9,7 +9,7 @@ export const name = 'observation-hub'
 export function apply(ctx) {
   const stack = []
 
-  ctx.root.provide('observation-hub', {
+  ctx[Symbol.for('cordis.root')].provide('observation-hub', {
     register(handle) {
       stack.push(handle)
       return () => {

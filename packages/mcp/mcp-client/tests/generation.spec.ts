@@ -22,7 +22,7 @@ vi.mock('../src/transport.ts', () => ({ createTransport: mockTransport }))
 const config: Config = {
   transport: 'stdio', serverName: 'fixture', command: 'fixture', args: [], env: {}, cwd: '',
   toolCallTimeoutMs: 60_000, startupTimeoutMs: 30, closeTimeoutMs: 5_000,
-  expandTemplates: false, failOnStartupError: true, clientInstructions: '', questionPrefix: '',
+  expandTemplates: false, failOnStartupError: true, clientInstructions: '',
   toolLoading: 'eager', catalogDescriptionMaxLength: 160,
 }
 

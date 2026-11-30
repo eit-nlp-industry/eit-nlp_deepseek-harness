@@ -15,15 +15,20 @@ import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-session/client'
 import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
 import { en, ja, es, fr, de, ru, pt, NS, zh, type JobKey } from './locales.ts'
+import type { JobRowActionOwnerProps } from './JobsSection.tsx'
 
 declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Background-job list copy. */
     'job': JobKey
   }
+  interface SlotMap {
+    /** Actions contributed beside one running job row. */
+    'jobs.row.action': { kind: 'list'; scope: 'session'; owner: JobRowActionOwnerProps }
+  }
 }
 
-export type { JobsRunningIndicatorInjected, JobsRunningIndicatorProps, JobsSectionProps, JobsSectionInjected } from './JobsSection.tsx'
+export type { JobRowActionOwnerProps, JobsRunningIndicatorInjected, JobsRunningIndicatorProps, JobsSectionProps, JobsSectionInjected } from './JobsSection.tsx'
 
 /** Required services: the jobs rosters, observations, and kill, the slot registry, and dictionaries. */
 export const inject = ['jobs', 'slots', 'locale']
@@ -39,6 +44,9 @@ export function apply(ctx: ClientContext): void {
     'conversation.session.panel.section',
     () => ctx.slots.register({
       name: 'conversation.session.panel.section',
+      children: {
+        'jobs.row.action': { kind: 'list', scope: 'session' },
+      },
       id: 'background-jobs',
       // After change requests (100) and subagents (200).
       order: 300,

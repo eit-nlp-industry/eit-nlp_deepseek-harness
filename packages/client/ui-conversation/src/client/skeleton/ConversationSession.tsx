@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState, startTransition } from 'react'
 import clsx from 'clsx'
-import { Button, IconEllipsisOutlineRegular, Menu, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button, IconCompareSplitOutlineRegular, IconEllipsisOutlineRegular, Menu, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { SessionListState, SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type {
   ConversationSessionHeaderSlotProps, ConversationSessionSlotProps, ConversationViewActionsOwnerProps,
 } from '../contract/slots.ts'
-import { resolveActiveView } from '../view-selection.ts'
+import { usePageChrome } from '../page-chrome.ts'
+import { TRAJECTORY_VIEW_ID, resolveActiveView } from '../view-selection.ts'
 import { FIXED_VIEW_ID } from '../view-pins.ts'
 import { DefaultConversationViews } from './DefaultConversationViews.tsx'
 import css from './ConversationRoot.module.css'
@@ -22,19 +23,20 @@ export type ConversationSessionHeaderProps = ConversationSessionHeaderSlotProps
 type ViewsMoreMenuProps =
   Omit<ConversationViewActionsOwnerProps, 'onDismiss'>
   & Pick<ConversationSessionHeaderSlotProps, 'renderSlot'>
-  & { readonly label: string; readonly current: boolean }
+  & { readonly label: string; readonly current: boolean; readonly icon: 'compare' | 'ellipsis' }
 
 /** The View tab row's More launcher; its menu rows come from `conversation.session.header.views.actions`. */
-function ViewsMoreMenu({ label, current, entries, onOpen, onPinnedChange, renderSlot }: ViewsMoreMenuProps) {
+function ViewsMoreMenu({ label, current, entries, onOpen, onPinnedChange, renderSlot, icon }: ViewsMoreMenuProps) {
   const [open, setOpen] = useState(false)
   const onDismiss = (): void => { setOpen(false) }
+  const Glyph = icon === 'compare' ? IconCompareSplitOutlineRegular : IconEllipsisOutlineRegular
   return (
     <Menu open={open} onClose={onDismiss} portal autoFocus className={css.viewsMoreAnchor} listClassName={css.viewsMoreMenu}
       anchor={(
         <Tooltip label={label} portal>
           <Button size="sm" className={clsx(css.viewsMore, current && css.viewsMoreActive)} aria-label={label} aria-haspopup="menu" aria-expanded={open}
             onClick={() => { setOpen(value => !value) }}>
-            <IconEllipsisOutlineRegular size={13} />
+            <Glyph size={13} />
           </Button>
         </Tooltip>
       )}>
@@ -117,7 +119,20 @@ export function ConversationSessionHeader({
   const ancestry = useSessions(s => deriveAncestry(s, sessionId), equalBreadcrumbs)
   const unpinned = useEntryPins(ids => ids)
   const hasEntryActions = useEntryActions(registered => registered)
-  const showTabs = !hideChrome && tabs.length > 1
+  const chrome = usePageChrome()
+  const hasTrajectory = tabs.some(tab => tab.id === TRAJECTORY_VIEW_ID)
+  useEffect(() => {
+    if (chrome === undefined || hideChrome) return
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (chrome.onKeyDown(event, { id: active?.id, hasTrajectory, select: selectView })) event.preventDefault()
+    }
+    window.addEventListener('keydown', onKeyDown, true)
+    return () => { window.removeEventListener('keydown', onKeyDown, true) }
+  }, [active?.id, chrome, hasTrajectory, hideChrome, selectView])
+  const hiddenIds = chrome?.hiddenViewIds
+  const showTabs = hiddenIds !== undefined
+    ? !hideChrome && tabs.some(tab => !hiddenIds.includes(tab.id))
+    : !hideChrome && tabs.length > 1
   const tabRow = useRef<HTMLDivElement>(null)
   // Until the first delivery every preferred View stays outside, which is already final when they fit.
   // A narrow row may show them for one frame before the delivery folds the rest into More.
@@ -141,15 +156,32 @@ export function ConversationSessionHeader({
     return () => { observer.disconnect() }
   }, [showTabs, hasEntryActions])
   const { visibleTabs, moreTabs } = useMemo(() => {
-    const preferred = [
-      ...tabs.filter(tab => tab.id === FIXED_VIEW_ID),
-      ...tabs.filter(tab => tab.id !== FIXED_VIEW_ID && !unpinned.includes(tab.id)),
-    ]
+    const preferred = chrome !== undefined
+      ? tabs.filter(tab => hiddenIds?.includes(tab.id) !== true && !unpinned.includes(tab.id))
+      : [
+        ...tabs.filter(tab => tab.id === FIXED_VIEW_ID),
+        ...tabs.filter(tab => tab.id !== FIXED_VIEW_ID && !unpinned.includes(tab.id)),
+      ]
     const visibleTabs = hasEntryActions ? preferred.slice(0, visibleViewLimit) : preferred
     const visibleIds = new Set(visibleTabs.map(tab => tab.id))
     return { visibleTabs, moreTabs: tabs.filter(tab => !visibleIds.has(tab.id)) }
-  }, [tabs, unpinned, hasEntryActions, visibleViewLimit])
+  }, [tabs, unpinned, hasEntryActions, visibleViewLimit, chrome, hiddenIds])
   const currentInMore = moreTabs.some(tab => tab.id === active?.id)
+  const showUtilityMenu = chrome?.viewMenu === 'utilities' && !hideChrome && hasEntryActions && tabs.length > 1
+  const viewMenu = (icon: 'compare' | 'ellipsis') => (
+    <ViewsMoreMenu
+      label={t('session.moreViews')}
+      current={currentInMore}
+      icon={icon}
+      entries={moreTabs.map(viewTab => ({
+        id: viewTab.id, label: viewTab.label,
+        pinned: !unpinned.includes(viewTab.id), active: viewTab.id === active?.id,
+      }))}
+      onOpen={selectView}
+      onPinnedChange={setPinned}
+      renderSlot={renderSlot}
+    />
+  )
   return (
     <>
       <div className={css.titleRow}>
@@ -216,6 +248,7 @@ export function ConversationSessionHeader({
             </div>
             <div className={css.headerUtilities}>
               {renderSlot('conversation.session.header.utilities', {})}
+              {showUtilityMenu && viewMenu(chrome.viewMenuIcon)}
               {renderFactorySlot('contextMenu.button', {
                 target: { kind: 'sessionHeader', value: { sessionId } },
                 label: t('header.more'), size: 'sm',
@@ -227,7 +260,7 @@ export function ConversationSessionHeader({
           {renderSlot('conversation.session.header.corner', {})}
         </div>
       </div>
-      {showTabs && (
+      {showTabs && (chrome === undefined || visibleTabs.length > 0) && (
         // data-conversation-tabs: marks the tab strip, which the window-chrome
         // geometry and the browser coverage lane anchor on.
         <div ref={tabRow} className={css.tabs}>
@@ -245,19 +278,7 @@ export function ConversationSessionHeader({
               </button>
             ))}
           </div>
-          {hasEntryActions && (
-            <ViewsMoreMenu
-              label={t('session.moreViews')}
-              current={currentInMore}
-              entries={moreTabs.map(viewTab => ({
-                id: viewTab.id, label: viewTab.label,
-                pinned: !unpinned.includes(viewTab.id), active: viewTab.id === active?.id,
-              }))}
-              onOpen={selectView}
-              onPinnedChange={setPinned}
-              renderSlot={renderSlot}
-            />
-          )}
+          {(chrome === undefined || chrome.viewMenu === 'tabs') && hasEntryActions && viewMenu(chrome?.viewMenuIcon ?? 'ellipsis')}
         </div>
       )}
     </>

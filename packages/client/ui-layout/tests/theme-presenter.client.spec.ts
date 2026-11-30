@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { FontFamilies, ThemePreference, ThemeSnapshot } from '@deepseek-ai/dsh-client-ui-theme/client'
 import { fontFamilyVariable } from '@deepseek-ai/dsh-client-ui-theme/src/theme-settings.ts'
-import { DARK_ATTRIBUTE, PALETTE_ATTRIBUTE, THEME_SOURCE_ATTRIBUTE, ThemePresenter } from '@deepseek-ai/dsh-client-ui-layout/src/client/theme-presenter.ts'
+import { DARK_ATTRIBUTE, PALETTE_ATTRIBUTE, PRODUCT_THEME_ATTRIBUTE, THEME_SOURCE_ATTRIBUTE, ThemePresenter } from '@deepseek-ai/dsh-client-ui-layout/src/client/theme-presenter.ts'
 
 const LIGHT_THEME_COLOR = 'rgb(255, 255, 255)'
 const DARK_THEME_COLOR = 'rgb(21, 21, 23)'
@@ -200,8 +200,10 @@ describe('ThemePresenter', () => {
       revision: 1,
     })
     expect(document.body.getAttribute(PALETTE_ATTRIBUTE)).toBe('robot-dog')
+    expect(document.body.hasAttribute(PRODUCT_THEME_ATTRIBUTE)).toBe(true)
     presenter.apply(snapshot('light'))
     expect(document.body.hasAttribute(PALETTE_ATTRIBUTE)).toBe(false)
+    expect(document.body.hasAttribute(PRODUCT_THEME_ATTRIBUTE)).toBe(false)
     presenter.dispose()
   })
 

@@ -58,3 +58,10 @@
   background: var(--dsw-alias-appearance-selected-fill);
   border-color: var(--dsw-alias-appearance-selected-border);
 }
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: 50%;
+}

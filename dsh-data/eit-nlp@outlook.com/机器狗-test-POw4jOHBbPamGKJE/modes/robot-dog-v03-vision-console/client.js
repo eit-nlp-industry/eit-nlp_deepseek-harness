@@ -107,12 +107,12 @@ window.__ModuleLoader__.load({
       const [error, setError] = React.useState('')
       const [diag, setDiag] = React.useState('')
       const [base, setBase] = React.useState('/vision-v03')
-      const [tick, setTick] = React.useState(0)
       const [injectNote, setInjectNote] = React.useState('')
       const [mode, setMode] = React.useState('video')
 
       React.useEffect(() => {
         let alive = true
+        let seenState = ''
         const load = async () => {
           const tried = []
           for (const candidate of baseCandidates()) {
@@ -123,10 +123,17 @@ window.__ModuleLoader__.load({
               if (!response.ok || !contentType.includes('json')) continue
               const next = await response.json()
               if (!alive) return
-              setBase(candidate)
-              setState(next)
-              setError('')
-              setDiag(tried.join(' | '))
+              const text = JSON.stringify(next)
+              setBase(current => current === candidate ? current : candidate)
+              if (text !== seenState) {
+                seenState = text
+                setState(next)
+              }
+              setError(current => current === '' ? current : '')
+              setDiag(current => {
+                const line = tried.join(' | ')
+                return current === line ? current : line
+              })
               if (next.sessionId !== null && next.sessionId !== undefined) setSessionId(current => current || next.sessionId)
               if (typeof next.videoName === 'string' && next.videoName.length > 0) setVideo(current => current || next.videoName)
               return
@@ -135,17 +142,18 @@ window.__ModuleLoader__.load({
             }
           }
           if (alive) {
-            setError('拿不到 /vision-v03/state')
-            setDiag(tried.join(' | ') || 'no attempt')
+            setError(current => current === '拿不到 /vision-v03/state' ? current : '拿不到 /vision-v03/state')
+            setDiag(current => {
+              const line = tried.join(' | ') || 'no attempt'
+              return current === line ? current : line
+            })
           }
         }
         void load()
         const loadTimer = setInterval(load, 1500)
-        const frameTimer = setInterval(() => setTick(value => value + 1), 1000)
         return () => {
           alive = false
           clearInterval(loadTimer)
-          clearInterval(frameTimer)
         }
       }, [])
 
@@ -243,9 +251,10 @@ window.__ModuleLoader__.load({
       const videoOptions = videos === null
         ? []
         : (currentVideo.length > 0 && !videos.includes(currentVideo) ? [currentVideo, ...videos] : videos)
-      const frameSrc = state?.frameSequence === null || state?.frameSequence === undefined
+      const frameToken = state?.frameSequence
+      const frameSrc = frameToken === null || frameToken === undefined
         ? null
-        : `${base}/frame.jpg?t=${tick}`
+        : `${base}/frame.jpg?t=${frameToken}`
 
       return h('div', { style: card },
         h('div', { style: head, onClick: () => setOpen(value => {

@@ -192,7 +192,7 @@ export function apply(ctx, rawConfig) {
 
   function inspectionContext() {
     try {
-      const hub = ctx.root.get?.('inspection-hub')
+      const hub = ctx[Symbol.for('cordis.root')].get('inspection-hub')
       if (!hub || typeof hub.getFrameContext !== 'function') return null
       if (typeof state.sessionId !== 'string' || state.sessionId.length === 0) return null
       return hub.getFrameContext(state.sessionId)
@@ -203,7 +203,7 @@ export function apply(ctx, rawConfig) {
 
   function bindInspectionStream(streamId, reason) {
     try {
-      const hub = ctx.root.get?.('inspection-hub')
+      const hub = ctx[Symbol.for('cordis.root')].get('inspection-hub')
       if (!hub) return null
       if (typeof state.sessionId !== 'string' || state.sessionId.length === 0) return null
       if (typeof hub.bindStream === 'function') {

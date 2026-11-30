@@ -22,7 +22,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import clsx from 'clsx'
 import {
-  EitNlpLogo, IconAppsAddOutlineRegular, IconNewChatOutlineMedium, IconNewChatOutlineRegular,
+  FishLogo, IconAppsAddOutlineRegular, IconNewChatOutlineMedium, IconNewChatOutlineRegular,
   IconPanelLeftOutlineRegular, IconPinFillRegular, focusWithoutRing, isBehindModal, isDarwinDesktop, Menu, ShortcutKeys, Toast,
   Tooltip, useModalLayer, writeClipboard,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
@@ -266,7 +266,9 @@ export function SidebarRoot({
       >
         {!wide && !windowsTitlebar && (
           <span className={css.railMark} aria-hidden="true">
-            {renderSlot('sidebar.brand.mark', { size: 24 }, { fallback: <EitNlpLogo variant="lockup" size={24} /> })}
+            {renderSlot('sidebar.brand.mark', { size: 24, placement: 'rail' }, {
+              fallback: <FishLogo size={24} />,
+            })}
           </span>
         )}
         {/* Rail icons render at 18 (figma rail spec); expanded keeps the glyph-native sizes. */}
@@ -307,20 +309,29 @@ export function SidebarRoot({
             Mouse clicks on a complete local build's mark copy the version instead. */}
         {wide && (() => {
           const identity = (
-            <span className={css.brandIdentity} aria-hidden="true">
+            <span className={css.brandIdentity} data-dsh-brand-identity="" aria-hidden="true">
               <span className={css.brandMark}>
-                {renderSlot('sidebar.brand.mark', { size: 28 }, {
+                {renderSlot('sidebar.brand.mark', { size: 24, placement: 'expanded' }, {
                   fallback: buildVersion === undefined
-                    ? <EitNlpLogo variant="lockup" size={28} />
+                    ? <FishLogo size={24} />
                     : (
                       <span className={css.copyVersion} data-copy-version onClick={copyVersion(buildVersion)}>
-                        <EitNlpLogo variant="lockup" size={28} />
+                        <FishLogo size={24} />
                       </span>
                     ),
                 })}
               </span>
-              <span className={css.brandName}>
-                {renderSlot('sidebar.brand.name', {}, { fallback: null })}
+              <span className={css.brandName} data-dsh-brand-name="">
+                {renderSlot('sidebar.brand.name', {}, {
+                  fallback: buildVersion === undefined
+                    ? <span className={css.fallbackBrandName}>{t('brand.localBuild')}</span>
+                    : (
+                      <span className={clsx(css.localBuildBrand, css.copyVersion)} data-copy-version onClick={copyVersion(buildVersion)}>
+                        <span className={css.localBuildTitle}>{t('brand.localBuild')}</span>
+                        <span className={css.buildVersion}>{buildVersion}</span>
+                      </span>
+                    ),
+                })}
               </span>
             </span>
           )

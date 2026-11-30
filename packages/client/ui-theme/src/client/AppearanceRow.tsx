@@ -9,8 +9,9 @@ import clsx from 'clsx'
 import {
   IconDarkOutlineMedium, IconFollowsystemOutlineMedium, IconLightOutlineMedium,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { IconProps } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ThemePreference } from '../theme-settings.ts'
+import { COLOR_THEMES, type ThemePreference } from '../theme-settings.ts'
 import type { ThemeKey } from './locales.ts'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { createAppearanceRowStore } from './settings-store.ts'
@@ -27,11 +28,31 @@ export type AppearanceRowComponentProps =
   PropsRuntime<'settings.general.item'> & PropsStore<ReturnType<typeof createAppearanceRowStore>>
   & PropsLocale<'settings.theme'> & AppearanceRowInjected
 
-/** Cube order and icons (figma 501:30015-30017: Light, Dark, System). */
-const CUBES: readonly { id: ThemePreference; labelKey: ThemeKey; Icon: typeof IconLightOutlineMedium }[] = [
+/** Product-local robot-dog glyph (not a shared primitive). */
+function IconRobotDogOutlineMedium({ size = 16, className }: IconProps) {
+  return (
+    <svg width={size} height={size} className={className} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M3.5 10.5V7.5C3.5 6.11929 4.61929 5 6 5H9.5C10.3284 5 11 5.67157 11 6.5V7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M11 7H12.2C12.6418 7 13 7.35817 13 7.8V9.5C13 10.0523 12.5523 10.5 12 10.5H11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 10.5H10.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M5.5 10.5V12.5M8 10.5V12.5M10.5 10.5V12.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M6.5 3.5L7.5 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="7.25" cy="7" r="0.6" fill="currentColor" />
+    </svg>
+  )
+}
+
+/** Cube order: the upstream light, dark, and system preferences, then the local product palettes. */
+const CUBES: readonly { id: ThemePreference; labelKey: ThemeKey; Icon?: typeof IconLightOutlineMedium; tint?: string }[] = [
   { id: 'light', labelKey: 'appearance.light', Icon: IconLightOutlineMedium },
   { id: 'dark', labelKey: 'appearance.dark', Icon: IconDarkOutlineMedium },
   { id: 'system', labelKey: 'appearance.system', Icon: IconFollowsystemOutlineMedium },
+  { id: 'robotDog', labelKey: 'appearance.robotDog', Icon: IconRobotDogOutlineMedium },
+  ...Object.entries(COLOR_THEMES).map(([id, { tint }]) => ({
+    id: id as ThemePreference,
+    labelKey: `appearance.${id}` as ThemeKey,
+    tint,
+  })),
 ]
 
 /**
@@ -45,7 +66,7 @@ export function AppearanceRow({ t, setTheme, useStore }: AppearanceRowComponentP
     <div className={css.group}>
       <div className={css.title}>{t('appearance.title')}</div>
       <div className={css.cubeRow}>
-        {CUBES.map(({ id, labelKey, Icon }) => (
+        {CUBES.map(({ id, labelKey, Icon, tint }) => (
           <button
             key={id}
             type="button"
@@ -53,7 +74,9 @@ export function AppearanceRow({ t, setTheme, useStore }: AppearanceRowComponentP
             aria-pressed={preference === id}
             onClick={() => { setTheme(id) }}
           >
-            <Icon />
+            {Icon !== undefined
+              ? <Icon />
+              : <span className={css.swatch} style={{ backgroundColor: tint }} aria-hidden="true" />}
             {t(labelKey)}
           </button>
         ))}

@@ -165,7 +165,7 @@ export function apply(ctx, config = {}) {
 
   const bridge = createRobotJobBridge({ maxPending: config.maxPending ?? 64 })
   const handle = createRobotCallbackHandler({ bridge, token })
-  ctx.root.provide('robotJobResultBridge', bridge)
+  ctx[Symbol.for('cordis.root')].provide('robotJobResultBridge', bridge)
 
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',

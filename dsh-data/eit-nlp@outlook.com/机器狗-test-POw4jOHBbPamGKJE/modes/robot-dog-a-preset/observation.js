@@ -528,7 +528,7 @@ export function apply(ctx, config = {}) {
     // first frame, so the counters restart at zero immediately.
     let cameraRestarted = false
     try {
-      const camera = ctx.get('camera') ?? ctx.root?.get?.('camera')
+      const camera = ctx.get('camera') ?? ctx[Symbol.for('cordis.root')].get('camera')
       cameraRestarted = camera?.restart?.()?.restarted === true
     } catch {
       // The camera is optional; the observation state is reset regardless.

@@ -571,14 +571,14 @@ export function apply(ctx, config = {}) {
     liveBySession.set(task.sessionId, task)
     await store.save(task)
     await store.bindSession(task.sessionId, task.taskId)
-    ctx.root.emit?.('inspection/updated', {
+    ctx[Symbol.for('cordis.root')].emit('inspection/updated', {
       sessionId: task.sessionId,
       taskId: task.taskId,
       streamId: task.streamId,
       currentCheckpointId: task.currentCheckpointId,
       inspectionRound: task.inspectionRound,
     })
-    const hub = ctx.root.get?.('inspection-hub')
+    const hub = ctx[Symbol.for('cordis.root')].get('inspection-hub')
     hub?.publish?.(task)
   }
 
@@ -879,9 +879,9 @@ export function apply(ctx, config = {}) {
     },
   }
   try {
-    const existing = ctx.root.get?.('inspection-hub')
+    const existing = ctx[Symbol.for('cordis.root')].get('inspection-hub')
     if (existing == null) {
-      ctx.root.provide('inspection-hub', hubApi)
+      ctx[Symbol.for('cordis.root')].provide('inspection-hub', hubApi)
     } else {
       // Hot-reload: keep the same provided object but refresh closures so
       // disk restore / bindStream stay current after plugin re-apply.

@@ -9,11 +9,11 @@
 import type { IndexInjection } from '@deepseek-ai/dsh-host-webserver'
 import {
   DEFAULT_FONT_SIZES, DEFAULT_PREFERENCE, FONT_ROLES, FONT_SIZE_SPECS, fontFamilyVariable, normalizeFontFamily,
-  COLOR_THEMES, ROBOT_DOG_PALETTE,
+  COLOR_THEMES, isProductThemePreference, PRODUCT_THEME_ATTRIBUTE, ROBOT_DOG_PALETTE,
   type FontFamilies, type FontSizes, type ThemePreference,
 } from './theme-settings.ts'
 
-const LIGHT_BACKGROUND = '#f5f5f7'
+const LIGHT_BACKGROUND = '#fff'
 const DARK_BACKGROUND = '#151517'
 const ROBOT_DOG_BACKGROUND = '#f7f8f5'
 
@@ -35,6 +35,7 @@ function bootThemeStyle(preference: ThemePreference): string {
 
 /** Build the body script that installs the palette selector and font variables. */
 function bootThemeBodyScript(preference: ThemePreference, fontSizes: FontSizes, fontFamilies: FontFamilies): string {
+  const productTheme = isProductThemePreference(preference)
   const sizes = FONT_ROLES.map(role =>
     `\n  document.body.style.setProperty(${JSON.stringify(FONT_SIZE_SPECS[role].variable)}, ${JSON.stringify(`${fontSizes[role]}px`)})`).join('')
   const families = FONT_ROLES.flatMap((kind) => {
@@ -49,6 +50,7 @@ function bootThemeBodyScript(preference: ThemePreference, fontSizes: FontSizes, 
   const dark = preference === 'dark' || systemDark
   document.documentElement.dataset.dsThemeSource = preference === 'system' ? 'system' : dark ? 'dark' : 'light'
   document.body.toggleAttribute('data-ds-dark-theme', dark)
+  document.body.toggleAttribute(${JSON.stringify(PRODUCT_THEME_ATTRIBUTE)}, ${productTheme})
   if (preference === 'robotDog') document.body.setAttribute('data-dsh-palette', ${JSON.stringify(ROBOT_DOG_PALETTE)})
   else document.body.removeAttribute('data-dsh-palette')${sizes}${families}
 })()`

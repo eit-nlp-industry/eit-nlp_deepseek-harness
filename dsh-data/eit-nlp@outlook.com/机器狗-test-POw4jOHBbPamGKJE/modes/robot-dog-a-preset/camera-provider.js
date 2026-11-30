@@ -330,7 +330,7 @@ export function apply(ctx, rawConfig = {}) {
     resume,
   }
 
-  ctx.root.provide('camera', camera)
+  ctx[Symbol.for('cordis.root')].provide('camera', camera)
   ctx.effect(() => {
     probeDuration()
     start()

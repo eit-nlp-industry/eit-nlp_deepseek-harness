@@ -6,6 +6,7 @@ import type { ReactNode, Ref } from 'react'
 import {
   FISH_LOGO_PATH, FISH_LOGO_VIEWBOX, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { usePageChrome } from '../page-chrome.ts'
 import { workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
 import css from './HeroShell.module.css'
@@ -132,19 +133,20 @@ function HeroFish({ hovering }: { hovering: boolean }) {
  * @returns the centered hero element tree.
  */
 export function HeroShell({ t, renderSlot, headline, children }: HeroShellProps) {
+  const chrome = usePageChrome()
   const [hovering, setHovering] = useState(false)
   return (
     <div className={css.root}>
       <div className={css.stack}>
-        <div className={css.headline}>
+        <div className={css.headline} data-dsh-hero-headline="">
           {/* figma 34:10412: fish 34×25 leading the headline, gap 10. */}
           <span
             className={css.fishHitbox}
+            data-dsh-hero-mark=""
             onPointerEnter={(event) => {
-              if (event.pointerType !== 'touch'
-                && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-                setHovering(true)
-              }
+              if (chrome !== undefined || event.pointerType === 'touch'
+                || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return
+              setHovering(true)
             }}
             onPointerLeave={() => { setHovering(false) }}
           >
@@ -152,10 +154,10 @@ export function HeroShell({ t, renderSlot, headline, children }: HeroShellProps)
               fallback: <HeroFish hovering={hovering} />,
             })}
           </span>
-          <span className={css.titleGroup}>
+          <span className={css.titleGroup} data-dsh-hero-title="">
             {/* Own element: keeps the headline text addressable apart from the badge. */}
-            <span>{headline ?? t('hero.headline')}</span>
-            {headline === undefined && <span className={css.previewBadge}>{t('hero.preview')}</span>}
+            <span>{headline ?? chrome?.heroHeadline ?? t('hero.headline')}</span>
+            {(chrome?.showPreviewBadge ?? true) && headline === undefined && <span className={css.previewBadge}>{t('hero.preview')}</span>}
           </span>
         </div>
         <div className={css.body}>

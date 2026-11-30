@@ -420,25 +420,29 @@ describe('render_ui media mount', () => {
     const routes: {
       kind: string
       path: string
+      auth?: string
       handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>
     }[] = []
     const disposeRoute = vi.fn()
-    const gate: { rejection: 401 | 403 | undefined } = { rejection: undefined }
     const ctx = new Context()
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)
     ctx.reflect.provide('webServer', {
-      register(route: { kind: string; path: string; handler: (req: IncomingMessage, res: ServerResponse) => Promise<void> }) {
+      register(route: {
+        kind: string
+        path: string
+        auth?: string
+        handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>
+      }) {
         routes.push(route)
         return disposeRoute
       },
     })
-    ctx.reflect.provide('connection', { requestRejection: () => gate.rejection })
     const fiber = ctx.plugin(toolJsonRender, { mediaRoot: root, mediaOwner: 'library', baseUrl: 'http://render.test' } satisfies Config)
     await fiber
     expect(routes).toHaveLength(1)
-    expect(routes[0]).toMatchObject({ kind: 'prefix', path: '/api/media' })
+    expect(routes[0]).toMatchObject({ kind: 'prefix', path: '/api/media', auth: 'required' })
     const handler = routes[0]!.handler
     const socket = new Socket()
     const req = new IncomingMessage(socket)
@@ -464,21 +468,6 @@ describe('render_ui media mount', () => {
       res.destroy()
       socket.destroy()
     }
-    gate.rejection = 401
-    const deniedSocket = new Socket()
-    const deniedReq = new IncomingMessage(deniedSocket)
-    deniedReq.method = 'GET'
-    deniedReq.url = '/api/media/ref-photo/content'
-    const denied = new ServerResponse(deniedReq)
-    try {
-      await handler(deniedReq, denied)
-      expect(denied.statusCode).toBe(401)
-      expect(String(denied.getHeader('content-type'))).toContain('text/plain')
-    } finally {
-      denied.destroy()
-      deniedSocket.destroy()
-    }
-
     const sent = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({
       format: 'json-render-v1',
       spec: { root: 'image', elements: {} },

@@ -304,7 +304,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 28px;
+  height: 24px;
   min-width: 0;
 }
 
@@ -327,17 +327,35 @@
   letter-spacing: 0.04em;
 }
 
-/* Local builds leave this slot empty; drop it so the mark has no trailing gap. */
-.brandName:not(:has(:not(:empty))) {
-  display: none;
+.fallbackBrandName {
+  font-size: 17px;
+  letter-spacing: 0px;
+  white-space: nowrap;
 }
 
-/* A complete local build's mark copies the version, also on macOS, where the
+.localBuildBrand {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  height: 24px;
+  white-space: nowrap;
+}
+
+/* Local-build fallbacks copy the version, also on macOS, where the
    surrounding brand is a window-drag surface. */
 .copyVersion {
   display: inline-flex;
   cursor: pointer;
   -webkit-app-region: no-drag;
+}
+
+.localBuildTitle {
+  font-size: 12px;
+  line-height: 13px;
+  letter-spacing: 0;
 }
 
 .iconButton {
@@ -897,8 +915,4 @@
   .root.quietBars {
     transition-duration: 0s;
   }
-}
-
-.root :global([data-eit-logo]) {
-  color: var(--dsh-welcome-ink, var(--dsw-alias-label-primary));
 }

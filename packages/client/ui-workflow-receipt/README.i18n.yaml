@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-workflow-receipt/README.md
+/:
+  en: c1e85aede559e96e
+  zh: 2c63f0af0b4ea813
+/deepseek-ai-dsh-client-ui-workflow-receipt:
+  en: b4fceccf0a7ce181
+  zh: 47cb8c38bd520c18
+/deepseek-ai-dsh-client-ui-workflow-receipt/summary:
+  en: 23003beb9ac56f6f
+  zh: d3b56a8d35a696c7
+/deepseek-ai-dsh-client-ui-workflow-receipt/table-of-contents:
+  en: af856ba79fe31b8e
+  zh: 167bf0f72df3ac9a
+/deepseek-ai-dsh-client-ui-workflow-receipt/use-this-package:
+  en: ece5baecc7044369
+  zh: ec6addfac3790558
+/deepseek-ai-dsh-client-ui-workflow-receipt/model-experience:
+  en: 6564885e2cdc8e71
+  zh: be9579ca9ab68c81
+/deepseek-ai-dsh-client-ui-workflow-receipt/model-experience/kv-cache-effect:
+  en: 6f612b7b118b313d
+  zh: 6f612b7b118b313d
+/deepseek-ai-dsh-client-ui-workflow-receipt/known-limitations-and-deferred-work:
+  en: f9e2c082151c0f3a
+  zh: 01075d0900c8e810

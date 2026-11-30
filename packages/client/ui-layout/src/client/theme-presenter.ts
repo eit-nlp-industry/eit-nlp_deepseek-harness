@@ -1,7 +1,8 @@
 /**
  * Global theme DOM applier: projects the resolved ThemeSnapshot onto the
  * document — `html { color-scheme }` for native UA chrome (scrollbars, form
- * controls), `body[data-ds-dark-theme]` for the token palette, the active
+ * controls), `body[data-ds-dark-theme]` for the token palette,
+ * `body[data-dsh-product-theme]` for the local product page, the active
  * theme's alias-token overrides as inline CSS variables on body, the content
  * font-size axis (`--dsh-content-font-size`), the code and terminal sizes
  * (`--dsh-code-font-size`, `--dsh-terminal-font-size`), the user font lists
@@ -18,6 +19,9 @@ export const DARK_ATTRIBUTE = 'data-ds-dark-theme'
 
 /** Body attribute selecting a product palette overlay in the token stylesheets. */
 export const PALETTE_ATTRIBUTE = 'data-dsh-palette'
+
+/** Body attribute selecting the local product page. Light, dark, and system leave it unset. */
+export const PRODUCT_THEME_ATTRIBUTE = 'data-dsh-product-theme'
 
 /** Matches `ROBOT_DOG_PALETTE` in ui-theme's token sheet and boot script. */
 const ROBOT_DOG_PALETTE = 'robot-dog'
@@ -92,6 +96,8 @@ export class ThemePresenter {
     const body = document.body
     if (scheme === 'dark') body.setAttribute(DARK_ATTRIBUTE, '')
     else body.removeAttribute(DARK_ATTRIBUTE)
+    const productTheme = snapshot.preference !== 'light' && snapshot.preference !== 'dark' && snapshot.preference !== 'system'
+    body.toggleAttribute(PRODUCT_THEME_ATTRIBUTE, productTheme)
     if (snapshot.preference === 'robotDog' || snapshot.active.id === 'robotDog') {
       body.setAttribute(PALETTE_ATTRIBUTE, ROBOT_DOG_PALETTE)
     } else {
@@ -131,6 +137,7 @@ export class ThemePresenter {
     const body = document.body
     body.removeAttribute(DARK_ATTRIBUTE)
     body.removeAttribute(PALETTE_ATTRIBUTE)
+    body.removeAttribute(PRODUCT_THEME_ATTRIBUTE)
     for (const name of Object.values(FONT_SIZE_VARIABLES)) body.style.removeProperty(name)
     for (const name of Object.values(FONT_FAMILY_VARIABLES)) body.style.removeProperty(name)
     for (const name of this.appliedTokens) body.style.removeProperty(name)

@@ -290,18 +290,16 @@ describe('SidebarRoot shell', () => {
         options?.fallback ?? null) as SidebarRootComponentProps['renderSlot']}
     />)
 
-    expect(screen.queryByText('DSH Local Build')).toBeNull()
-    expect(screen.queryByText('1.2.3-rc.4-0123456-dirty')).toBeNull()
-    expect(container.querySelector('[data-eit-logo="lockup"]')).not.toBeNull()
+    expect(screen.getByText('DSH Local Build')).toBeTruthy()
+    expect(screen.getByText('1.2.3-rc.4-0123456-dirty')).toBeTruthy()
+    expect(container.querySelector('svg')).not.toBeNull()
   })
 
   it.each([
     [{ DSH_CLIENT_VERSION: '1.2.3' }, '1.2.3'],
     [{ DSH_CLIENT_COMMIT_HASH: 'abcdef0', DSH_CLIENT_VERSION: '1.2.3' }, '1.2.3-abcdef0'],
-  ])('omits unavailable build-version suffixes from %j', async (environment, expected) => {
+  ])('omits unavailable build-version suffixes from %j', (environment, expected) => {
     for (const [name, value] of Object.entries(environment)) vi.stubEnv(name, value)
-    const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined)
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
     render(<SidebarRoot
       drawer={false} animating={false}
       collapsed={false} width={300}
@@ -317,15 +315,11 @@ describe('SidebarRoot shell', () => {
         options?.fallback ?? null) as SidebarRootComponentProps['renderSlot']}
     />)
 
-    expect(screen.queryByText('DSH Local Build')).toBeNull()
-    expect(screen.queryByText(expected)).toBeNull()
-    const mark = document.querySelector('[data-copy-version]')
-    if (mark === null) throw new Error('local-build mark must copy its version')
-    await act(async () => { fireEvent.click(mark) })
-    expect(writeText).toHaveBeenCalledWith(expected)
+    expect(screen.getByText('DSH Local Build')).toBeTruthy()
+    expect(screen.getByText(expected)).toBeTruthy()
   })
 
-  it.each([false, true])('copies the local-build version from the mark (darwin=%s)', async (darwin) => {
+  it.each([false, true])('copies the local-build version from the fallback mark and name (darwin=%s)', async (darwin) => {
     if (darwin) document.documentElement.dataset.platform = 'darwin'
     vi.stubEnv('DSH_CLIENT_COMMIT_HASH', 'abcdef0')
     vi.stubEnv('DSH_CLIENT_VERSION', '1.2.3')
@@ -352,22 +346,23 @@ describe('SidebarRoot shell', () => {
     vi.useFakeTimers()
 
     const copiedToasts = () => screen.queryAllByRole('alert').map(toast => toast.textContent)
-    const mark = document.querySelector('[data-eit-logo="lockup"]')
-    if (mark === null) throw new Error('local-build mark missing')
-    await act(async () => { fireEvent.click(mark) })
+    await act(async () => { fireEvent.click(screen.getByText('DSH Local Build')) })
     expect(writeText).toHaveBeenLastCalledWith('1.2.3-abcdef0')
     expect(copiedToasts()).toEqual(['Version copied'])
-    expect(screen.queryByText('DSH Local Build')).toBeNull()
+    // The brand itself keeps its title and version.
+    expect(screen.getByText('DSH Local Build')).toBeTruthy()
+    expect(screen.getByText('1.2.3-abcdef0')).toBeTruthy()
     act(() => { vi.advanceTimersByTime(4000) })
     expect(copiedToasts()).toEqual([])
 
     // A refused write claims no success.
-    await act(async () => { fireEvent.click(mark) })
+    await act(async () => { fireEvent.click(screen.getByText('1.2.3-abcdef0')) })
     expect(copiedToasts()).toEqual([])
 
-    // The mark copies too, and its click still reaches document.
+    // The fallback mark copies too, and its click still reaches document.
     const documentClick = vi.fn()
     document.addEventListener('click', documentClick)
+    const mark = screen.getByText('DSH Local Build').closest('[aria-hidden]')!.querySelector('svg')!
     await act(async () => { fireEvent.click(mark) })
     document.removeEventListener('click', documentClick)
     expect(documentClick).toHaveBeenCalledOnce()
@@ -385,7 +380,7 @@ describe('SidebarRoot shell', () => {
     }
   })
 
-  it('shows only the mark without complete build metadata', () => {
+  it('retains the local-build fallback without complete build metadata', () => {
     render(<SidebarRoot
       drawer={false} animating={false}
       collapsed={false} width={300}
@@ -401,9 +396,7 @@ describe('SidebarRoot shell', () => {
         options?.fallback ?? null) as SidebarRootComponentProps['renderSlot']}
     />)
 
-    expect(screen.queryByText('DSH Local Build')).toBeNull()
-    expect(document.querySelector('[data-copy-version]')).toBeNull()
-    expect(document.querySelector('[data-eit-logo="lockup"]')).not.toBeNull()
+    expect(screen.getByText('DSH Local Build')).toBeTruthy()
   })
 
   it('hands the region its wide flag and clamps expandSidebar to the collapsed state', () => {

@@ -104,7 +104,7 @@ function props(
   return {
     sessionId: SESSION, useJobs, watchRows, observe, killJob,
     completeJob: async () => true, useStore: hookOf(store), actions: store.actions, t,
-    useAccess: () => mayKill, renderFactorySlot: renderPanelFactory,
+    useAccess: () => mayKill, renderSlot: () => null, renderFactorySlot: renderPanelFactory,
   } as Pick<JobsSectionProps,
     'sessionId' | 'useJobs' | 'watchRows' | 'observe' | 'killJob' | 'useStore' | 'actions' | 't' | 'useAccess' | 'renderFactorySlot'> as JobsSectionProps
 }

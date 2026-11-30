@@ -24,7 +24,7 @@ const COPY: Record<string, string> = {
   'appearance.dark': 'Dark',
   'appearance.system': 'System',
   'appearance.robotDog': 'Robot dog',
-  'appearance.iceBlue': 'Ice blue',
+  'appearance.warmSilver': 'Warm silver',
 }
 
 function emptySessions() {
@@ -69,29 +69,15 @@ const pressed = (name: RegExp): string | null =>
   screen.getByRole('button', { name }).getAttribute('aria-pressed')
 
 describe('AppearanceRow', () => {
-  it('renders the title and preference cubes with the preference cube selected', () => {
+  it('renders the title and three cubes with the preference cube selected', () => {
     mount('dark')
     expect(screen.getByText('Appearance')).toBeDefined()
     expect(pressed(/Dark/)).toBe('true')
     expect(pressed(/Light/)).toBe('false')
     expect(pressed(/System/)).toBe('false')
     expect(pressed(/Robot dog/)).toBe('false')
-  })
-
-  it('selects the ice blue swatch', () => {
-    const b = mount('system')
-    fireEvent.click(screen.getByRole('button', { name: 'Ice blue' }))
-    expect(b.setTheme).toHaveBeenCalledWith('iceBlue')
-    act(() => { b.store.actions.sync('iceBlue', 1) })
-    expect(pressed(/Ice blue/)).toBe('true')
-  })
-
-  it('selects the robot-dog cube', () => {
-    const b = mount('system')
-    fireEvent.click(screen.getByRole('button', { name: /Robot dog/ }))
-    expect(b.setTheme).toHaveBeenCalledWith('robotDog')
-    act(() => { b.store.actions.sync('robotDog', 1) })
-    expect(pressed(/Robot dog/)).toBe('true')
+    expect(screen.getByRole('button', { name: /Warm silver/ })).toBeDefined()
+    expect(screen.queryByText('Product palettes')).toBeNull()
   })
 
   it('click drives setTheme; selection follows the store mirror, not the click echo', () => {
