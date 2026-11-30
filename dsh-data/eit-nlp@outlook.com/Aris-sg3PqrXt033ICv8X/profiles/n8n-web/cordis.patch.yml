@@ -22,3 +22,7 @@
   name: "@deepseek-ai/dsh-api-workspace-controller"
   config:
     documentsDirectory: "/data/dsh/eit-nlp@outlook.com/Aris-sg3PqrXt033ICv8X"
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    preference: robotDog
