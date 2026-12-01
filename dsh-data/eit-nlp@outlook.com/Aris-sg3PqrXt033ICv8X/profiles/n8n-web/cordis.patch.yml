@@ -21,7 +21,7 @@
 - id: workspace-controller
   name: "@deepseek-ai/dsh-api-workspace-controller"
   config:
-    documentsDirectory: !!js process.env.DSH_HOME
+    documentsDirectory: !!js dshHomePath()
 - id: ui-theme
   name: "@deepseek-ai/dsh-client-ui-theme"
   config:

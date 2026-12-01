@@ -80,7 +80,7 @@
 
     baseUrl: !!js process.env.JSON_RENDER_BASE_URL ?? 'http://10.37.0.21:3001'
 
-    mediaRoot: !!js process.env.JSON_RENDER_MEDIA_ROOT ?? require('node:path').join(process.env.DSH_HOME, 'runtime_data')
+    mediaRoot: !!js process.env.JSON_RENDER_MEDIA_ROOT ?? dshHomePath('runtime_data')
 
 
 
@@ -240,13 +240,13 @@
             config:
 
               enabled: false
-              configPath: !!js require('node:path').join(process.env.DSH_HOME, 'modes/dsh-namespace-tools/config.json')
+              configPath: !!js dshHomePath('modes/dsh-namespace-tools/config.json')
               maintenance:
                 enabled: true
                 stateDir: /data/dsh/namespace-maintenance/state
                 registryUrl: http://10.37.0.21:8040/ui/api/registrations
                 developerPluginRoots:
-                  - !!js require('node:path').join(process.env.DSH_HOME, 'modes')
+                  - !!js dshHomePath('modes')
 
               # 保留当前其他配置
 
@@ -308,8 +308,8 @@
             name: '@deepseek-ai/dsh-skill-filesystem'
             config:
               customSkillDirs:
-                - !!js require('node:path').join(process.env.DSH_HOME, 'modes/.dsh/skills')
-                - !!js require('node:path').join(process.env.DSH_HOME, 'modes/.dsh/skills-v03')
+                - !!js dshHomePath('modes/.dsh/skills')
+                - !!js dshHomePath('modes/.dsh/skills-v03')
 
           - id: tool-skill
 
@@ -538,11 +538,11 @@
 
               mockSelfCheck: false
 
-              snapshotPersonsDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-a/persons')
+              snapshotPersonsDir: !!js dshHomePath('runtime_data/robot-dog-a/persons')
 
-              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/person-store')
+              personStoreDir: !!js dshHomePath('runtime_data/robot-dog-v03/person-store')
 
-              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/target-frames')
+              targetDir: !!js dshHomePath('runtime_data/robot-dog-v03/target-frames')
 
               frameTtlMs: 600000
 
@@ -558,7 +558,7 @@
 
             config:
 
-              catalogRoot: !!js process.env.JSON_RENDER_MEDIA_ROOT ?? require('node:path').join(process.env.DSH_HOME, 'runtime_data')
+              catalogRoot: !!js process.env.JSON_RENDER_MEDIA_ROOT ?? dshHomePath('runtime_data')
 
           - id: mcp-robot-dog
 
@@ -656,7 +656,7 @@
 
       config:
 
-        video: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-a/camera_frame/test.mp4')
+        video: !!js dshHomePath('runtime_data/robot-dog-a/camera_frame/test.mp4')
 
         fps: 5
 
@@ -680,7 +680,7 @@
 
       config:
 
-        directory: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-a/instant-snapshot')
+        directory: !!js dshHomePath('runtime_data/robot-dog-a/instant-snapshot')
 
 
 

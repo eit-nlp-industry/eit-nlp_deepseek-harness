@@ -43,7 +43,7 @@
             name: '@deepseek-ai/dsh-skill-filesystem'
             config:
               customSkillDirs:
-                - !!js require('node:path').join(process.env.DSH_HOME, 'modes/finance-preset/skills')
+                - !!js dshHomePath('modes/finance-preset/skills')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal

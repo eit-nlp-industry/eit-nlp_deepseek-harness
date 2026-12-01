@@ -300,7 +300,7 @@
 
               customSkillDirs:
 
-                - !!js require('node:path').join(process.env.DSH_HOME, 'modes/.dsh/skills-tour')
+                - !!js dshHomePath('modes/.dsh/skills-tour')
 
           - id: tool-skill
 
@@ -532,11 +532,11 @@
 
             config:
 
-              ffmpegPath: !!js require('node:path').join(process.env.DSH_HOME, 'modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg')
+              ffmpegPath: !!js dshHomePath('modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg')
 
-              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/person-store')
+              personStoreDir: !!js dshHomePath('runtime_data/robot-dog-tour/person-store')
 
-              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/target-frames')
+              targetDir: !!js dshHomePath('runtime_data/robot-dog-tour/target-frames')
 
               frameTtlMs: 600000
 
@@ -552,7 +552,7 @@
 
             config:
 
-              catalogRoot: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data')
+              catalogRoot: !!js dshHomePath('runtime_data')
 
           # 认出人之后把人物库照片写入本预设 target-frames，并登记到共享清单。
 
@@ -562,11 +562,11 @@
 
             config:
 
-              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/person-store')
+              personStoreDir: !!js dshHomePath('runtime_data/robot-dog-tour/person-store')
 
-              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/target-frames')
+              targetDir: !!js dshHomePath('runtime_data/robot-dog-tour/target-frames')
 
-              catalogRoot: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data')
+              catalogRoot: !!js dshHomePath('runtime_data')
 
           # Removed for this copy: camera-tools (get_camera_frame / camera_look),
 

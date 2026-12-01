@@ -15,6 +15,6 @@
         windowSize: 1s
         targetPreset: robot-dog-a
         maxPushedWindows: 600
-        personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-test/person-store')
+        personStoreDir: !!js dshHomePath('runtime_data/robot-dog-test/person-store')
         boxColor: red
         boxThickness: 6

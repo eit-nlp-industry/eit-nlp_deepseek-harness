@@ -218,7 +218,7 @@
             config:
               includeDefaultRoots: false
               customSkillDirs:
-                - !!js require('node:path').join(process.env.DSH_HOME, 'modes/.dsh/skills-test')
+                - !!js dshHomePath('modes/.dsh/skills-test')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
@@ -332,9 +332,9 @@
           - id: observation-tools
             name: '@local/dsh-robot-dog-test-preset/observation-tools.js'
             config:
-              ffmpegPath: !!js require('node:path').join(process.env.DSH_HOME, 'modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg')
-              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-test/person-store')
-              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-test/target-frames')
+              ffmpegPath: !!js dshHomePath('modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg')
+              personStoreDir: !!js dshHomePath('runtime_data/robot-dog-test/person-store')
+              targetDir: !!js dshHomePath('runtime_data/robot-dog-test/target-frames')
               frameTtlMs: 600000
               boxColor: red
               boxThickness: 6

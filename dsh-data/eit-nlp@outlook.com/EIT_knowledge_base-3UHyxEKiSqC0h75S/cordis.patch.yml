@@ -5,4 +5,4 @@
       config:
         controlUrl: http://10.37.0.21:8787/v1/harness
         keyFile: /opt/glibc-node/.s2s-control.key
-        statusFile: !!js require('node:path').join(process.env.DSH_HOME, '.s2s-control-status.json')
+        statusFile: !!js dshHomePath('.s2s-control-status.json')
