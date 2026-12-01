@@ -41,14 +41,12 @@ pnpm dsh --profile n8n-web --no-open --host 127.0.0.1 --port 13181
 
 Ctrl+C 结束进程。一个端口只服务一个家目录；另一个家目录换一个端口启动。
 
-## 第一次启动前要改的路径
+## 仓库外面的路径
 
-这些家目录保存时带的是打包机器上的路径。第一次启动前，把这些路径改到本仓库。
+各 profile 里的本地插件链接是相对路径。`documentsDirectory` 和机器狗的数据目录从 `DSH_HOME` 解析。
 
-每个 profile 的 `package.json` 用 `link:/data/dsh/...` 链接本地插件。把 `/data/dsh` 换成本仓库里的 `dsh-data` 目录。
+机器狗、知识库和 `test_lyj` 仍把 `@eit-nlp/dsh-skill2workflow` 链接到 `/opt/skill2workflow/dsh-plugins/skill2workflow`。克隆 `eit-nlp-industry/skill2workflow`，再把这条链接指到克隆目录。
 
-机器狗、知识库和 `test_lyj` 还把 `@eit-nlp/dsh-skill2workflow` 链接到 `/opt/skill2workflow/dsh-plugins/skill2workflow`。克隆 `eit-nlp-industry/skill2workflow`，再把这条链接指到克隆目录。
-
-`cordis.patch.yml` 把 `documentsDirectory` 写成 `/data/dsh/...` 家目录。把它改成本地的 `DSH_HOME`。
+知识库 profile 把 EST 预设链到 `/data/dsh/est_knowledge_base`，把 WeKnora 插件链到 `/opt/deepseek-harness/integrations/weknora`。财务和人事预设调用 `/opt/feishu-mcp/node_modules/@larksuiteoapi/lark-mcp/dist/cli.js`。把这些路径改到运行 `dsh` 的机器上的安装位置。
 
 `test_lyj` 连接 `http://10.37.0.21:8889/mcp/default/` 上的 Hindsight。`failOnStartupError` 为 true，所以这台服务不在时启动会失败。

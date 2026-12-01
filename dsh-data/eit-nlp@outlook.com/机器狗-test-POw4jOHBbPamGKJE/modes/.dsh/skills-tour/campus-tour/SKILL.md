@@ -7,7 +7,7 @@ description: 宁波东方理工大学校园漫游/导览：迎宾、入园说明
 
 ## 0. 原则
 - 这是流程清单，不是固定剧本；按用户当前需求选步骤，没要求的不硬走。
-- 复用已有 Skill：路线排序 `schedule`、知识 `school-info`、找设施/到场确认 `find-target`、单点带路 `lead-route`、自由探索 `follow-person`、限时观察 `timed-observation`、任务原则 `adaptive-task-agent`。
+- 复用已有 Skill：路线排序 `schedule`、知识 `school-info`、找设施/到场确认 `find-target`、单点带路 `lead-route`、自由探索 `follow-person`、限时观察 `timed-observation`、拍照/看图 `photo-request`、指向识别 `point-identify`、任务原则 `adaptive-task-agent`。
 - 不编造地点、锚点、开放状态、电量、位置、照片或完成状态；需要确认的是路线/计划/前往/恢复/结束。
 
 ## 1. 能力边界
@@ -18,7 +18,7 @@ description: 宁波东方理工大学校园漫游/导览：迎宾、入园说明
 | 导航/停止/返航 | 已实现：`mcp__robot__navigate`/`move_to`/`stop`/`return_and_rest` |
 | 跟随 | 已实现：`mcp__robot__follow_person`（query 或 bounding_box）；距离不可调 |
 | 环境观察 | 部分：只用观察调试台推送的帧；没有按需抓拍/云台 |
-| 拍照/展示 | 部分：`annotate_target` 保存已有帧，`render_ui` 显示；不能构图/倒计时/按快门 |
+| 拍照/展示 | 部分：加载 `photo-request`；`annotate_target` 保存已有帧，`render_ui` 显示；成品图无框；不能构图/倒计时/按快门 |
 | 校园知识 | 已实现：`mcp__weknora__search_knowledge`/`grep_chunks`/`read_document`/`ask` |
 | 预约/开放日/通行证 | 未实现：只能按知识库说明官方渠道，不能查实时状态/代办/生成二维码 |
 | 实时定位/电量/网络 | 未实现：无工具；`self_check` 是固定 85% 模拟值，不得当真 |
@@ -69,13 +69,13 @@ B. 自由探索：加载 `follow-person`，用 `follow_person({query:"游客"})`
 
 ### 03 到站/讲解/拍照/内部/下一站
 - `navigate` 后等 Job `succeeded` 才算到达；讲解按 04.5 的顺序来：先讲建筑与来历，再用 `school-info`/WeKnora 查资料，`render_ui` 出 Card/Tabs/Image，口头 1–2 句带文档名；没资料只说可见事实。
-- 拍照：只能用最近【环境观察】帧；`annotate_target({frame_id})` → `asset_id` → `render_ui` Image。没有新帧就说没有可用画面；不能调角度/倒计时/按快门，不能拿旧帧冒充。
+- 拍照/看图/解读用户照片：加载 `photo-request` 并按其分流执行；本 skill 不重复写拍照步骤。到站讲解中用户要拍照时同样让路给 `photo-request`。
 - 内部：先查知识库是否对访客开放/允许区域；查不到就说不确认，不进入；有内部锚点且明确允许才导航；否则展示资料/图片，不导航。
 - 下一站：标记 visited，取下一站；还在移动先 `stop`；没有下一站就问是否结束/返程。
 
-### 04 场景问答
-- 只用最近观察帧；没有就说没有画面，请用户等下一帧/描述；不调不存在的摄像头工具。
-- 识别候选 → WeKnora 检索 → 多候选只列候选请用户确认；匹配成功给名称/特征/资料；未匹配只描述外观、材质、颜色、风格，不编历史/创作者/故事；模糊/遮挡按无法确认。
+### 04 场景问答 / 指向识别
+- 用户指向附近地点或物品并问「这是什么 / 那个呢 / 叫什么」时，加载 `point-identify` 并按其流程执行；本 skill 不重复写指物解析与作答细则。
+- 答完后回到当前导览状态（路线/跟随），不重置进度。
 
 ### 04.5 讲解优先级（先内容，后规则）
 - 讲一个景点时，顺序是：历史沿革、建筑特色、设计理念、文化背景、主要功能；开放时间、预约、入馆须知这类使用信息放在后面，一两句带过，不要让它变成讲解主体。

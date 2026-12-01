@@ -1,0 +1,19 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@local/dsh-aris-acceptance-preset':
+        specifier: link:../../modes/aris-acceptance-preset
+        version: link:../../modes/aris-acceptance-preset
+      '@local/dsh-dev-acceptance-flow':
+        specifier: link:../../modes/dev-acceptance-flow
+        version: link:../../modes/dev-acceptance-flow
+      '@local/dsh-development-preset':
+        specifier: link:../../modes/development-preset
+        version: link:../../modes/development-preset

@@ -534,4 +534,4 @@
 - id: workspace-controller
   name: "@deepseek-ai/dsh-api-workspace-controller"
   config:
-    documentsDirectory: "/data/dsh/eit-nlp@outlook.com/EIT_knowledge_base-3UHyxEKiSqC0h75S"
+    documentsDirectory: !!js process.env.DSH_HOME

@@ -19,7 +19,7 @@ const DEFAULT_CONFIG_PATH = join(
   './campus-open-day.json',
 )
 
-const DEFAULT_STORE_DIR = '/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-v03/inspection'
+const DEFAULT_STORE_DIR = join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/inspection')
 
 /** @type {Map<string, object>} */
 const liveBySession = new Map()

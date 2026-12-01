@@ -41,14 +41,12 @@ Open `http://127.0.0.1:13181`. Add `--trusted-host` only when the browser uses a
 
 Ctrl+C stops the process. One port serves one home; start another home on another port.
 
-## Paths to retarget before the first start
+## Paths outside this checkout
 
-The homes were saved with paths from the machine that packaged them. Point those paths at this checkout before the first start.
+Local plugin links are relative to each profile. `documentsDirectory` and the robot-dog data directories resolve from `DSH_HOME`.
 
-Each profile `package.json` links local plugins with `link:/data/dsh/...`. Replace `/data/dsh` with the `dsh-data` directory in this checkout.
+The robot-dog, knowledge-base, and `test_lyj` profiles link `@eit-nlp/dsh-skill2workflow` to `/opt/skill2workflow/dsh-plugins/skill2workflow`. Clone `eit-nlp-industry/skill2workflow` and point that link at the clone.
 
-The robot-dog, knowledge-base, and `test_lyj` profiles also link `@eit-nlp/dsh-skill2workflow` to `/opt/skill2workflow/dsh-plugins/skill2workflow`. Clone `eit-nlp-industry/skill2workflow` and point that link at the clone.
-
-`cordis.patch.yml` sets `documentsDirectory` to a `/data/dsh/...` home. Change it to the local `DSH_HOME`.
+The knowledge-base profile links EST presets under `/data/dsh/est_knowledge_base` and WeKnora plugins under `/opt/deepseek-harness/integrations/weknora`. The finance and HR presets call `/opt/feishu-mcp/node_modules/@larksuiteoapi/lark-mcp/dist/cli.js`. Point each path at the installation on the machine that runs `dsh`.
 
 `test_lyj` connects to Hindsight at `http://10.37.0.21:8889/mcp/default/` and fails startup when that server is down, because `failOnStartupError` is true.

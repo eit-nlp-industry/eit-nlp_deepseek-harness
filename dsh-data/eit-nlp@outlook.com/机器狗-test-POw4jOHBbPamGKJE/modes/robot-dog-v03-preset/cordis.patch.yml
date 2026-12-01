@@ -428,7 +428,7 @@
 
           - id: robot-job-result
 
-            name: '@local/dsh-robot-dog-a-preset/index.js'
+            name: '@local/dsh-robot-job-plugin/index.js'
 
             config:
 
@@ -506,7 +506,7 @@
 
               customSkillDirs:
 
-                - /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/.dsh/skills-v03
+                - !!js require('node:path').join(process.env.DSH_HOME, 'modes/.dsh/skills-v03')
 
           - id: tool-skill
 
@@ -738,11 +738,11 @@
 
             config:
 
-              ffmpegPath: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg
+              ffmpegPath: !!js require('node:path').join(process.env.DSH_HOME, 'modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg')
 
-              personStoreDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-v03/person-store
+              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/person-store')
 
-              targetDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-v03/target-frames
+              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/target-frames')
 
               frameTtlMs: 600000
 
@@ -758,7 +758,7 @@
 
             config:
 
-              catalogRoot: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data
+              catalogRoot: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data')
 
           # 活动开场准备检查：宿主保存任务状态，Skill 只提交结构化观察。
 
@@ -768,9 +768,9 @@
 
             config:
 
-              configPath: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-v03-preset/campus-open-day.json
+              configPath: !!js require('node:path').join(process.env.DSH_HOME, 'modes/robot-dog-v03-preset/campus-open-day.json')
 
-              storeDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-v03/inspection
+              storeDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/inspection')
 
           # 演示用的预约提交：默认成功并返回预约编号；四明书院的晚间时段固定失败。
 
@@ -792,11 +792,11 @@
 
             config:
 
-              personStoreDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-v03/person-store
+              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/person-store')
 
-              targetDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-v03/target-frames
+              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-v03/target-frames')
 
-              catalogRoot: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data
+              catalogRoot: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data')
 
           # Removed for this copy: camera-tools (get_camera_frame / camera_look),
 

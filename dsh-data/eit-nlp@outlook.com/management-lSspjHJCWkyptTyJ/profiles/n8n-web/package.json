@@ -2,8 +2,8 @@
   "name": "dsh-profile-n8n-web",
   "private": true,
   "dependencies": {
-    "@local/dsh-finance-preset": "link:/data/dsh/eit-nlp@outlook.com/management-lSspjHJCWkyptTyJ/modes/finance-preset",
-    "@local/dsh-hr-preset": "link:/data/dsh/eit-nlp@outlook.com/management-lSspjHJCWkyptTyJ/modes/hr-preset"
+    "@local/dsh-finance-preset": "link:../../modes/finance-preset",
+    "@local/dsh-hr-preset": "link:../../modes/hr-preset"
   },
   "dsh": {
     "profile": {

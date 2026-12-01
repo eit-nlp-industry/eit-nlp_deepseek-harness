@@ -93,13 +93,19 @@ function ffmpegCrop(ffmpeg, jpeg, crop) {
   })
 }
 
-export function apply(ctx, config = {}) {
+/**
+ * 创建按相机视图裁剪并保存人物的工具定义。
+ * @param {object} ctx 提供图片附件存储的 Cordis 上下文。
+ * @param {object} config 人物目录和可选的 ffmpeg 路径。
+ * @returns {object} 供单独挂载或与观察帧工具组合的定义。
+ */
+export function createSnapshotPersonTool(ctx, config = {}) {
   const ffmpeg = resolveFfmpeg(config.ffmpegPath)
   const personsDir = typeof config.personsDir === 'string' && config.personsDir.startsWith('/')
     ? config.personsDir
     : null
 
-  ctx.tools.register({
+  return {
     name: 'remember_person',
     description: '裁剪并保存 camera_look 返回的某张视图里的一个人。优先用 view_id（形如 v3），'
       + '也接受完整的 image 引用对象；bbox 用 0~1 的比例坐标（占图宽/图高），工具内部换算成像素后裁剪。',
@@ -207,5 +213,14 @@ export function apply(ctx, config = {}) {
 
       return { saved: true, path: file, crop: { x, y, w, h } }
     },
-  })
+  }
+}
+
+/**
+ * 挂载仅处理相机视图的记人工具。
+ * @param {object} ctx 当前预设的 Cordis 上下文。
+ * @param {object} config 人物目录和可选的 ffmpeg 路径。
+ */
+export function apply(ctx, config = {}) {
+  ctx.effect(() => ctx.tools.register(createSnapshotPersonTool(ctx, config)))
 }

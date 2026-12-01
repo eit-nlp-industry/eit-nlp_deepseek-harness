@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@local/dsh-finance-preset':
-        specifier: link:/data/dsh/eit-nlp@outlook.com/management-lSspjHJCWkyptTyJ/modes/finance-preset
+        specifier: link:../../modes/finance-preset
         version: link:../../modes/finance-preset
       '@local/dsh-hr-preset':
-        specifier: link:/data/dsh/eit-nlp@outlook.com/management-lSspjHJCWkyptTyJ/modes/hr-preset
+        specifier: link:../../modes/hr-preset
         version: link:../../modes/hr-preset

@@ -7,6 +7,7 @@
 // (unique trackId); allocating a new one freezes other one-shot tracks.
 
 import { randomBytes } from 'node:crypto'
+import { join } from 'node:path'
 
 export const name = 'location-api'
 export const inject = ['webServer']
@@ -258,7 +259,7 @@ export function apply(ctx) {
       try {
         const fs = await import('node:fs')
         fs.appendFileSync(
-          '/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/scripts/location-api/connect.log',
+          join(process.env.DSH_HOME, 'modes/scripts/location-api/connect.log'),
           `${new Date().toISOString()} ua=${req.headers['user-agent'] ?? ''} trackId=${trackId}\n`,
         )
       } catch { /* ignore logging failures */ }

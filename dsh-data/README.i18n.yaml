@@ -14,6 +14,6 @@
 /eit-agent-homes/start-one-home:
   en: c9a22c2d41a87eca
   zh: 228eb4553f0e853e
-/eit-agent-homes/paths-to-retarget-before-the-first-start:
-  en: 5a527727425dfec4
-  zh: 35426f33cc9fb0a1
+/eit-agent-homes/paths-outside-this-checkout:
+  en: 0b0742315d1453d6
+  zh: 5fd5d5bf1643e103

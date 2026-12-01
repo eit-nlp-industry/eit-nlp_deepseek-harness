@@ -3,15 +3,15 @@
   "private": true,
   "dependencies": {
     "@eit-nlp/dsh-skill2workflow": "link:/opt/skill2workflow/dsh-plugins/skill2workflow",
-    "@local/dsh-robot-dog-a-preset": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-a-preset",
-    "@local/dsh-robot-dog-job-preset": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-a-preset",
-    "@local/dsh-robot-dog-test-preset": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-test-preset",
-    "@local/dsh-robot-dog-tour-preset": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-tour-preset",
-    "@local/dsh-robot-dog-v03-preset": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-v03-preset",
-    "@local/dsh-robot-dog-v03-vision-console": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-v03-vision-console",
-    "@local/dsh-robot-dog-v031-preset": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-v031-preset",
-    "@local/dsh-robot-dog-vision-console": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-vision-console",
-    "@local/dsh-robot-job-plugin": "link:/data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-job-plugin",
+    "@local/dsh-robot-dog-a-preset": "link:../../modes/robot-dog-a-preset",
+    "@local/dsh-robot-dog-job-preset": "link:../../modes/robot-dog-a-preset",
+    "@local/dsh-robot-dog-test-preset": "link:../../modes/robot-dog-test-preset",
+    "@local/dsh-robot-dog-tour-preset": "link:../../modes/robot-dog-tour-preset",
+    "@local/dsh-robot-dog-v03-preset": "link:../../modes/robot-dog-v03-preset",
+    "@local/dsh-robot-dog-v03-vision-console": "link:../../modes/robot-dog-v03-vision-console",
+    "@local/dsh-robot-dog-v031-preset": "link:../../modes/robot-dog-v031-preset",
+    "@local/dsh-robot-dog-vision-console": "link:../../modes/robot-dog-vision-console",
+    "@local/dsh-robot-job-plugin": "link:../../modes/robot-job-plugin",
     "@steven-stack-s/dsh-memos-local": "2.0.20-dsh.3",
     "dsh-voice-mode": "^0.7.35"
   },
@@ -28,8 +28,8 @@
         "@local/dsh-robot-dog-v03-preset",
         "@local/dsh-robot-dog-v031-preset",
         "@eit-nlp/dsh-skill2workflow",
-        "dsh-voice-mode",
-        "@local/dsh-robot-dog-tour-preset"
+        "@local/dsh-robot-dog-tour-preset",
+        "dsh-voice-mode"
       ]
     }
   }

@@ -79,7 +79,7 @@
                 - 根据用户需求和已有语义锚点排一条可行的参观路线；多站用 `schedule` 渲染确认，不确认不出发。
                 - 逐站带路：用 `navigate` 去站点，收到该 Job 明确 `succeeded` 后再讲这一站；没到不算到，不提前讲解。
                 - 讲解只讲 WeKnora 知识库里有依据的内容，并带文档名；知识库没有的，直说没查到，不用常识补。
-                - 到场后可按用户要求拍照或展示现场画面；需要证据时用 `annotate_target` 返回的 asset_id。
+                - 到场后可按用户要求拍照或展示现场画面；用户要拍照、看刚才的照片或解读他发来的图时，先加载 `photo-request` 技能。给用户看的成品图必须无框；需要证据时用 `annotate_target`（不传 bbox）返回的 asset_id。
                 - 用户要结束、要回去或时间到了，先确认目的地，再带回或送到指定地点。
 
                 【知识库检索】
@@ -133,6 +133,17 @@
                 一、存在未结束任务：环境观察只服务于当前任务，不启动与任务无关的自主行为；根据任务目标、完成条件、工具用途和最新状态，自行推导哪些可观察变化会影响任务继续、调整、暂停、终止或完成；不把视觉判断直接当作后台任务状态；画面变化确实影响当前任务时，调用实际挂载且适用的工具处理；只有需要告知用户、请求必要输入或说明无法继续时才产生用户可见回复；画面没有影响当前任务时，直接调用 observation_no_action；不重复发起已经受理或正在执行的任务。
                 二、不存在未结束任务：以自然关注周围人员、识别已有关系和回应明确互动需求为自主目标；可以在证据充分且不会重复打扰时，读取已有的人物参考信息、判断身份并进行一次简短自然的交流；自主行为必须目标明确、低风险、可中止且不过度打扰；工具可用不代表获得自主调用权限；未经用户明确要求，不得自主移动、创建业务任务、改变环境、跟随人员，或者新增、修改、删除人物资料及其他长期记录；没有明确且有价值的自主行为时，直接调用 observation_no_action。
                 三、共同规则：需要专门流程时先加载适用的 Skill 再执行；没有适用能力或证据不足时调用 observation_no_action；无法确定任务是否结束时，不启动与任务无关的自主行为；证据不足、目标不明确或连续图片无法支持可靠判断时，不猜测，等待后续观察；不向用户逐轮描述普通画面；调用 observation_no_action 前不得先输出 Assistant 文本；只有确实需要沟通或执行动作时，才产生用户可见回复或调用其他工具。
+
+                【拍照与看图】
+                - 用户要求拍照、拍一张、合影、看刚才的照片、展示现场画面，或解读他发来的照片时，先加载 `photo-request` 技能并按其中流程执行。
+                - 给用户展示的成品图一律不带框：存帧用 `annotate_target({ frame_id })`，不要传 bbox；框选只可作内部校准，不得画进用户看到的图。
+                - 拍人/合影时，目标人物必须完整入画；缺头、被画幅裁切或看不清是否完整时先提醒、不存帧，等入画完整后再拍。
+                - 不能构图、倒计时或真快门；没有可用观察帧时如实说明，不拿旧帧冒充新拍。
+
+                【指向识别】
+                - 用户指向附近地点或物品并问「这是什么」「那个呢」「叫什么」时，先加载 `point-identify` 技能：用观察帧解析指向目标，目标不清时可出带框确认图，再查 WeKnora/语义地图作答。
+                - 用户已说在指、但当前帧还没出手势时，不要断言「没有在指」；当作未完成任务等后续观察帧，优先采用能看清指向的那一帧再答。
+                - 认不出只描述可见外观，不编造史实；不要因为认出地点就擅自导航，用户明确要去再走带路流程。
 
                 【人物识别与记人】
                 - 用户要求记住某人时，先加载 `remember-person` 技能并按其中流程执行；记录内容以用户确认过的信息为准。
@@ -211,7 +222,7 @@
 
           - id: robot-job-result
 
-            name: '@local/dsh-robot-dog-a-preset/index.js'
+            name: '@local/dsh-robot-job-plugin/index.js'
 
             config:
 
@@ -289,7 +300,7 @@
 
               customSkillDirs:
 
-                - /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/.dsh/skills-tour
+                - !!js require('node:path').join(process.env.DSH_HOME, 'modes/.dsh/skills-tour')
 
           - id: tool-skill
 
@@ -521,11 +532,11 @@
 
             config:
 
-              ffmpegPath: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg
+              ffmpegPath: !!js require('node:path').join(process.env.DSH_HOME, 'modes/robot-dog-a-preset/node_modules/ffmpeg-static/ffmpeg')
 
-              personStoreDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-tour/person-store
+              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/person-store')
 
-              targetDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-tour/target-frames
+              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/target-frames')
 
               frameTtlMs: 600000
 
@@ -541,7 +552,7 @@
 
             config:
 
-              catalogRoot: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data
+              catalogRoot: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data')
 
           # 认出人之后把人物库照片写入本预设 target-frames，并登记到共享清单。
 
@@ -551,11 +562,11 @@
 
             config:
 
-              personStoreDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-tour/person-store
+              personStoreDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/person-store')
 
-              targetDir: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data/robot-dog-tour/target-frames
+              targetDir: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data/robot-dog-tour/target-frames')
 
-              catalogRoot: /data/dsh/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/runtime_data
+              catalogRoot: !!js require('node:path').join(process.env.DSH_HOME, 'runtime_data')
 
           # Removed for this copy: camera-tools (get_camera_frame / camera_look),
 
