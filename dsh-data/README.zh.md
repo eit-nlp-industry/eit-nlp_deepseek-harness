@@ -41,12 +41,14 @@ pnpm dsh --profile n8n-web --no-open --host 127.0.0.1 --port 13181
 
 Ctrl+C 结束进程。一个端口只服务一个家目录；另一个家目录换一个端口启动。
 
+启动时会登记家目录下的 `workspace` 和 `modes`。同一目录已经登记过时，沿用原来的记录。
+
 ## 仓库外面的路径
 
 各 profile 里的本地插件链接是相对路径。`documentsDirectory` 和机器狗的数据目录从 `DSH_HOME` 解析。
 
 机器狗、知识库和 `test_lyj` 仍把 `@eit-nlp/dsh-skill2workflow` 链接到 `/opt/skill2workflow/dsh-plugins/skill2workflow`。克隆 `eit-nlp-industry/skill2workflow`，再把这条链接指到克隆目录。
 
-知识库 profile 把 EST 预设链到 `/data/dsh/est_knowledge_base`，把 WeKnora 插件链到 `/opt/deepseek-harness/integrations/weknora`。财务和人事预设调用 `/opt/feishu-mcp/node_modules/@larksuiteoapi/lark-mcp/dist/cli.js`。把这些路径改到运行 `dsh` 的机器上的安装位置。
+知识库 profile 把 EST 预设链到 `/data/dsh/est_knowledge_base`，把 WeKnora 插件链到 `/opt/deepseek-harness/integrations/weknora`。把这些路径改到运行 `dsh` 的机器上的安装位置。财务和人事预设从 `integrations/feishu-mcp` 启动飞书 MCP。启动管理家目录之前，先在该目录执行 `npm install`。
 
 `test_lyj` 连接 `http://10.37.0.21:8889/mcp/default/` 上的 Hindsight。`failOnStartupError` 为 true，所以这台服务不在时启动会失败。

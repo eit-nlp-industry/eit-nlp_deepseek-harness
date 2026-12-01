@@ -140,7 +140,19 @@
               transport: stdio
               command: node
               args:
-                - "/opt/feishu-mcp/node_modules/@larksuiteoapi/lark-mcp/dist/cli.js"
+                - !!js |
+                  (() => {
+                    const fs = process.getBuiltinModule('node:fs')
+                    const path = process.getBuiltinModule('node:path')
+                    const profile = ctx.get('profileContext')
+                    const roots = [path.join(process.cwd(), 'integrations/feishu-mcp')]
+                    if (profile !== undefined) roots.push(path.join(profile.dir, '../../../../../integrations/feishu-mcp'))
+                    const root = roots.find((candidate) => fs.existsSync(path.join(candidate, 'package.json')))
+                    if (root === undefined) throw new Error('integrations/feishu-mcp is not in this checkout')
+                    const launcher = path.join(root, 'bin/mcp.mjs')
+                    if (!fs.existsSync(launcher)) throw new Error('integrations/feishu-mcp/bin/mcp.mjs is missing')
+                    return launcher
+                  })()
                 - mcp
                 - "-l"
                 - zh

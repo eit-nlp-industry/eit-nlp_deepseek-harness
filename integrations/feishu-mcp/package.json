@@ -1,0 +1,13 @@
+{
+  "name": "@eit-nlp/dsh-feishu-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stdio launcher for the Feishu OpenAPI MCP server.",
+  "bin": {
+    "feishu-mcp": "./bin/mcp.mjs"
+  },
+  "dependencies": {
+    "@larksuiteoapi/lark-mcp": "0.5.1"
+  }
+}

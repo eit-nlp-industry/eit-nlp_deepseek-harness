@@ -17,6 +17,9 @@
     intervalMs: 2000
     projectRoots:
       - /projects
+# Register the home directories workspace and modes. Keep this ahead of the n8n workspace marker.
+- id: register-home-workspaces
+  name: ../../../../register-home-workspaces.mjs
 # n8n-managed workspace directory
 - id: workspace-controller
   name: "@deepseek-ai/dsh-api-workspace-controller"

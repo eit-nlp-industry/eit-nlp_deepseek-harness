@@ -41,12 +41,14 @@ Open `http://127.0.0.1:13181`. Add `--trusted-host` only when the browser uses a
 
 Ctrl+C stops the process. One port serves one home; start another home on another port.
 
+Startup registers the home directories `workspace` and `modes`. A directory that is already registered keeps that record.
+
 ## Paths outside this checkout
 
 Local plugin links are relative to each profile. `documentsDirectory` and the robot-dog data directories resolve from `DSH_HOME`.
 
 The robot-dog, knowledge-base, and `test_lyj` profiles link `@eit-nlp/dsh-skill2workflow` to `/opt/skill2workflow/dsh-plugins/skill2workflow`. Clone `eit-nlp-industry/skill2workflow` and point that link at the clone.
 
-The knowledge-base profile links EST presets under `/data/dsh/est_knowledge_base` and WeKnora plugins under `/opt/deepseek-harness/integrations/weknora`. The finance and HR presets call `/opt/feishu-mcp/node_modules/@larksuiteoapi/lark-mcp/dist/cli.js`. Point each path at the installation on the machine that runs `dsh`.
+The knowledge-base profile links EST presets under `/data/dsh/est_knowledge_base` and WeKnora plugins under `/opt/deepseek-harness/integrations/weknora`. Point each path at the installation on the machine that runs `dsh`. The finance and HR presets launch Feishu MCP from `integrations/feishu-mcp`. Run `npm install` in that directory before starting the management home.
 
 `test_lyj` connects to Hindsight at `http://10.37.0.21:8889/mcp/default/` and fails startup when that server is down, because `failOnStartupError` is true.
