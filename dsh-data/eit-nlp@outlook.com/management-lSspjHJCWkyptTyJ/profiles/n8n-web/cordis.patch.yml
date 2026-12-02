@@ -12,8 +12,7 @@
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
     provider: deepseek-official
-    model: deepseek-flash
-    reasoningEffort: low
+    model: deepseek-v4-pro
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
   config:

@@ -11,9 +11,9 @@ description: 财务费用报销与项目经费的记账规则。用户要记账�
 
 账本只有这一份飞书多维表格。费用和项目不在工作区、会话目录或任何本地文件里。bash、读文件和搜索只用于用户刚刚交出的那一个文件，例如要上传的发票，或用户指定的 Excel。不要用它们去目录里找历史账，也不要因为工作区里有表格文件就把那份当成账本。
 
-- base：`NnbxbUcP8a439PsErXncrAnkn6c`（财务费用报销管理）
-- `项目预算表` `tblYHdK4DXS6SfvD` — 一个项目一条记录
-- `费用清单表` `tbltFK7P9AwzGqvZ` — 一笔费用一条记录
+- base：`VFYwb2xtVaxRFpsIum2c4dRPnTg`（财务费用报销管理，租户 fo3ssbxjlq）
+- `项目预算表` `tblcoiJJ4FeLZr9X` — 一个项目一条记录（链接默认打开的就是这张，视图 `vewEEubxAl`）
+- `费用清单表` `tbl1BvdZOeSl1b4v` — 一笔费用一条记录
 
 直接用上面的 table id。读失败再 `bitableV1AppTableList`。本轮用 `bitableV1AppTableFieldList` 读一次字段和单选选项，后面复用。字段名和选项以这次读到的为准。规则和手册里的名称是在说明口径；和这次列表对不上时，用含义相同的线上字段，没有就停下来说明缺哪一项。不要沿用记得的旧选项，也不要现编。
 
