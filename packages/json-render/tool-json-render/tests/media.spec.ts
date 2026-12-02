@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-registry-native'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import type { Config } from '../src/index.ts'
 import * as toolJsonRender from '../src/index.ts'
@@ -425,6 +426,7 @@ describe('render_ui media mount', () => {
     }[] = []
     const disposeRoute = vi.fn()
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)
@@ -541,6 +543,7 @@ describe('render_ui media mount', () => {
     const root = await tempRoot()
     await writeFile(join(root, 'index.json'), '{')
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)
@@ -565,6 +568,7 @@ describe('render_ui media mount', () => {
     process.env.JSON_RENDER_MEDIA_ROOT = root
     process.env.JSON_RENDER_MEDIA_OWNER = 'from-env'
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)

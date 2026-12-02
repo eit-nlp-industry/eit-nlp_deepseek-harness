@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-通过运行中的 v0.2.9 服务，使用 `render_ui` 展示完整内容或可编辑表单。展示调用继续当前回合，成功表单等待用户操作。表单支持默认提交或声明的一组独立操作按钮。共享呈现 Skill 在普通 Agent 选择工具前提供指引。生成失败保留文字兜底，并提供纠错诊断。
+通过运行中的 v0.2.10 服务，使用 `render_ui` 展示完整内容或可编辑表单。展示调用继续当前回合，成功表单等待用户操作。表单支持默认提交或声明的一组独立操作按钮。共享呈现 Skill 在普通 Agent 选择工具前提供指引。生成失败保留文字兜底，并提供纠错诊断。
 
 ## 目录
 
@@ -57,7 +57,7 @@ kind: "package-reference"
 
 设置 `mediaRoot` 且存在 Web 服务时，插件在页面同源注册 `GET /api/media/<id>/content`。读取文件前，连接服务应用与其他 `/api` 路由相同的登录 Cookie 及 Host/Origin 校验。响应为图片字节和图片 `Content-Type`，或简短的文字状态。PNG、JPEG、GIF、WebP 只有在扩展名与开头字节一致时才被接受。处理器解析真实路径，拒绝目录穿越和离开目录的链接，且不接受查询字符串中的路径。`/api/file` 仍是独立的认证文件路由，不是 Image 的 `src`。已将 `/api` 代理到本宿主的部署覆盖此媒体路径；前后端异源部署须将 `GET /api/media/` 代理到同一宿主，使浏览器能发送登录 Cookie。不要将 bearer token 放入 URL。
 
-json-render 服务须已运行 v0.2.9，与安装的 `@eit/json-render-*` 包版本一致。本包调用 `POST /v1/render`，发送 `format` 为 `json-render-v1`、`user_query`、`business_data`、可选 `prompt_mode`（`full` 或 `progressive`），以及 `context.locale` / `context.intent`。不会发送 `mode`、`profile`、`catalog` 或 `framework`。普通展示省略 `intent` 以使用 base；`generic_filters` 和 `generic_pick_one` 选择表单目录。在 `components` 中列出 `Image`、`ImageUpload`、`Tabs`、`MapPreview`、`SortableSequence`、`Collapsible`、`CodeBlock` 或 `Workflow`，会为整页选择 `rich_content`，并将请求的组件名加入 `user_query`。直接调用 Generation SDK 时，使用 `baseRenderProfile`、`formsRenderProfile` 或 `richRenderProfile` 做同样选择，不复用 HTTP 字段。图片调用发送 `context.intent` 为 `rich_content`、`context.locale` 为 `zh-CN`。`image.src` 原样取自已存入 `business_data` 的目录路径，不加域名或编码。`ImageUpload` 只指定 `uploadTarget`。
+json-render 服务须已运行 v0.2.10，与安装的 `@eit/json-render-*` 包版本一致。本包调用 `POST /v1/render`，发送 `format` 为 `json-render-v1`、`user_query`、`business_data`、可选 `prompt_mode`（`full` 或 `progressive`），以及 `context.locale` / `context.intent`。不会发送 `mode`、`profile`、`catalog` 或 `framework`。普通展示省略 `intent` 以使用 base；`generic_filters` 和 `generic_pick_one` 选择表单目录。在 `components` 中列出 `Image`、`ImageUpload`、`Tabs`、`MapPreview`、`SortableSequence`、`Collapsible`、`CodeBlock` 或 `Workflow`，会为整页选择 `rich_content`，并将请求的组件名加入 `user_query`。直接调用 Generation SDK 时，使用 `baseRenderProfile`、`formsRenderProfile` 或 `richRenderProfile` 做同样选择，不复用 HTTP 字段。图片调用发送 `context.intent` 为 `rich_content`、`context.locale` 为 `zh-CN`。`image.src` 原样取自已存入 `business_data` 的目录路径，不加域名或编码。`ImageUpload` 只指定 `uploadTarget`。
 
 展示调用默认使用 `answer_presentation: replace`，界面须包含完整答案。必要解释留在文字中时使用 `supplement`。模型仍生成完整的文字兜底，浏览器依据持久化结果元数据选择可见答案。表单始终作为补充。失败调用不会声明替换。
 
@@ -86,7 +86,7 @@ json-render 服务须已运行 v0.2.9，与安装的 `@eit/json-render-*` 包版
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- 服务须单独启动 v0.2.9，本工具不会启动它。旧服务没有 `rich_content` 目录，Image 及其他富组件会生成失败。
+- 服务须单独启动 v0.2.10，本工具不会启动它。旧服务没有 `rich_content` 目录，Image 及其他富组件会生成失败。
 - 只有 `mediaRoot` 或 `JSON_RENDER_MEDIA_ROOT` 指向绝对目录时才挂载图片路由。内置 Web profile 的页面和 API 同源；分离前端须携带登录 Cookie 代理 `GET /api/media/`。图片加载失败留在浏览器中。
 - 表单选项为 `generic_filters` 和 `generic_pick_one`。富布局使用 `rich_content`，已包含基础及表单组件。
 - 程序化工具调用接收包含成功 payload 或结构化失败的完整结果；原生函数调用接收短句和可用的失败诊断 JSON。

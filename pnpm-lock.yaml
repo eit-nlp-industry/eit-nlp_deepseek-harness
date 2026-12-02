@@ -5,11 +5,11 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/protocol
-  '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/runtime-core
-  '@eit/json-render-catalog': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/catalog
-  '@eit/json-render-react': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/react
-  '@eit/json-render-antd': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/antd
+  '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/protocol
+  '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/runtime-core
+  '@eit/json-render-catalog': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/catalog
+  '@eit/json-render-react': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/react
+  '@eit/json-render-antd': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/antd
   extract-zip>yauzl: 3.4.0
   undici@^6: 6.29.1
   undici@^7: 7.30.2
@@ -5689,14 +5689,14 @@ importers:
         specifier: workspace:*
         version: link:../../util/crypto
       '@eit/json-render-antd':
-        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/antd
-        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/antd(antd@5.29.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(zod@4.6.6)
+        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/antd
+        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/antd(antd@5.29.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(zod@4.6.6)
       '@eit/json-render-protocol':
-        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/protocol
-        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/protocol
+        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/protocol
+        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/protocol
       '@eit/json-render-react':
-        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/react
-        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/react(react@19.3.1)(zod@4.6.6)
+        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/react
+        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/react(react@19.3.1)(zod@4.6.6)
       '@types/react':
         specifier: ~19.3.2
         version: 19.3.2
@@ -16320,8 +16320,8 @@ importers:
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
       '@eit/json-render-catalog':
-        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.9&path:packages/catalog
-        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/catalog
+        specifier: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#v0.2.10&path:packages/catalog
+        version: git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/catalog
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -16332,6 +16332,9 @@ importers:
       '@deepseek-ai/dsh-scope':
         specifier: workspace:*
         version: link:../../core/scope
+      '@deepseek-ai/dsh-session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
       '@deepseek-ai/dsh-system-prompt':
         specifier: workspace:*
         version: link:../../core/system-prompt
@@ -23432,33 +23435,33 @@ packages:
     resolution: {integrity: sha512-AlKvEwEWyVtnuw7SVb4N/mUhlfIohyFslUNWarZVdLHHSdt3ca5EhMLwTzblBpDpaofSz+f+tAHie6CfxVrWKA==}
     engines: {node: '>=22.19.0'}
 
-  '@eit/json-render-antd@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/antd':
-    resolution: {commit: 2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367, path: packages/antd, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
+  '@eit/json-render-antd@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/antd':
+    resolution: {commit: 27e46aa467d35f40a2f3879e6a902b233134809e, path: packages/antd, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
     version: 0.2.0
     engines: {node: '>=18'}
     peerDependencies:
       antd: '>=5.0.0'
       react: '>=18.0.0'
 
-  '@eit/json-render-catalog@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/catalog':
-    resolution: {commit: 2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367, path: packages/catalog, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
+  '@eit/json-render-catalog@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/catalog':
+    resolution: {commit: 27e46aa467d35f40a2f3879e6a902b233134809e, path: packages/catalog, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
     version: 0.2.0
     engines: {node: '>=18'}
 
-  '@eit/json-render-protocol@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/protocol':
-    resolution: {commit: 2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367, path: packages/protocol, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
+  '@eit/json-render-protocol@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/protocol':
+    resolution: {commit: 27e46aa467d35f40a2f3879e6a902b233134809e, path: packages/protocol, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
     version: 0.2.0
     engines: {node: '>=18'}
 
-  '@eit/json-render-react@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/react':
-    resolution: {commit: 2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367, path: packages/react, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
+  '@eit/json-render-react@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/react':
+    resolution: {commit: 27e46aa467d35f40a2f3879e6a902b233134809e, path: packages/react, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
     version: 0.2.0
     engines: {node: '>=18'}
     peerDependencies:
       react: '>=18.0.0'
 
-  '@eit/json-render-runtime-core@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/runtime-core':
-    resolution: {commit: 2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367, path: packages/runtime-core, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
+  '@eit/json-render-runtime-core@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/runtime-core':
+    resolution: {commit: 27e46aa467d35f40a2f3879e6a902b233134809e, path: packages/runtime-core, repo: git@github.com:eit-nlp-industry/eit-json-render.git, type: git}
     version: 0.2.0
     engines: {node: '>=18'}
 
@@ -31986,12 +31989,12 @@ snapshots:
       get-east-asian-width: 1.6.0
       marked: 18.0.11
 
-  '@eit/json-render-antd@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/antd(antd@5.29.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(zod@4.6.6)':
+  '@eit/json-render-antd@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/antd(antd@5.29.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(zod@4.6.6)':
     dependencies:
-      '@eit/json-render-catalog': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/catalog
-      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/protocol
-      '@eit/json-render-react': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/react(react@19.3.1)(zod@4.6.6)
-      '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/runtime-core(zod@4.6.6)
+      '@eit/json-render-catalog': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/catalog
+      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/protocol
+      '@eit/json-render-react': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/react(react@19.3.1)(zod@4.6.6)
+      '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/runtime-core(zod@4.6.6)
       '@json-render/react': 0.19.0(react@19.3.1)(zod@4.6.6)
       antd: 5.29.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       echarts: 6.1.0
@@ -31999,31 +32002,31 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@eit/json-render-catalog@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/catalog':
+  '@eit/json-render-catalog@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/catalog':
     dependencies:
-      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/protocol
-      '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/runtime-core(zod@4.6.6)
+      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/protocol
+      '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/runtime-core(zod@4.6.6)
       '@json-render/core': 0.19.0(zod@4.6.6)
       zod: 4.6.6
 
-  '@eit/json-render-protocol@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/protocol':
+  '@eit/json-render-protocol@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/protocol':
     dependencies:
       uuid: 9.0.1
       zod: 4.6.6
 
-  '@eit/json-render-react@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/react(react@19.3.1)(zod@4.6.6)':
+  '@eit/json-render-react@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/react(react@19.3.1)(zod@4.6.6)':
     dependencies:
-      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/protocol
-      '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/runtime-core(zod@4.6.6)
+      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/protocol
+      '@eit/json-render-runtime-core': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/runtime-core(zod@4.6.6)
       '@json-render/core': 0.19.0(zod@4.6.6)
       '@json-render/react': 0.19.0(react@19.3.1)(zod@4.6.6)
       react: 19.3.1
     transitivePeerDependencies:
       - zod
 
-  '@eit/json-render-runtime-core@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/runtime-core(zod@4.6.6)':
+  '@eit/json-render-runtime-core@git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/runtime-core(zod@4.6.6)':
     dependencies:
-      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#2d8d568e1ca7366a263d59dc43fc4f5d5aaa0367&path:packages/protocol
+      '@eit/json-render-protocol': git+ssh://git@github.com/eit-nlp-industry/eit-json-render.git#27e46aa467d35f40a2f3879e6a902b233134809e&path:packages/protocol
       '@json-render/core': 0.19.0(zod@4.6.6)
     transitivePeerDependencies:
       - zod
