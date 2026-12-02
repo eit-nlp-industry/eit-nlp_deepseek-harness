@@ -135,6 +135,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         <span
           aria-hidden="true"
           class="brandIdentity"
+          data-dsh-brand-identity=""
         >
           <span
             class="brandMark"
@@ -161,6 +162,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
           </span>
           <span
             class="brandName"
+            data-dsh-brand-name=""
           >
             <div
               data-plugin=""
@@ -440,6 +442,7 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
         <span
           aria-hidden="true"
           class="brandIdentity"
+          data-dsh-brand-identity=""
         >
           <span
             class="brandMark"
@@ -466,6 +469,7 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
           </span>
           <span
             class="brandName"
+            data-dsh-brand-name=""
           >
             <div
               data-plugin=""
@@ -613,6 +617,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         <span
           aria-hidden="true"
           class="brandIdentity"
+          data-dsh-brand-identity=""
         >
           <span
             class="brandMark"
@@ -639,6 +644,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
           </span>
           <span
             class="brandName"
+            data-dsh-brand-name=""
           >
             <div
               data-plugin=""

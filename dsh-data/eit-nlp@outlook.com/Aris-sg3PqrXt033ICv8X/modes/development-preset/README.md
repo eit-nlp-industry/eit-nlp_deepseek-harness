@@ -1,27 +1,27 @@
-# 研发模式
+# Development mode
 
-Preset ID：`development`。显示名称：研发模式。
+English | [中文](README.zh.md)
 
-这是 Aris 这个 home 的 profile bundle，不是仓库自带的 standard preset，也不改动已有的「监管与验收」预设。当前 DeepSeek Harness 不再读取 `$DSH_HOME/.agent-presets/`。本目录通过 `cordis.patch.yml` 插入一条 `@deepseek-ai/dsh-agent-preset` 声明，并由 `profiles/n8n-web/package.json` 的 `dsh.profile.bundles` 挂上。
+Preset ID: `development`. Display name: 研发模式.
 
-## 选择
+This is a profile bundle for the Aris home. It does not replace the repository’s standard preset or change the existing supervision and acceptance preset. DeepSeek Harness does not read `$DSH_HOME/.agent-presets/`. This directory inserts an `@deepseek-ai/dsh-agent-preset` declaration through `cordis.patch.yml`, mounted by `dsh.profile.bundles` in `profiles/n8n-web/package.json`.
 
-重启该 home 的 Harness 后，在新会话的模式列表里选择「研发模式」。已打开的旧会话不会改挂这个预设。
+## Selection
 
-## 卸载
+Restart the Harness for this home, then select “研发模式” in the new-session mode list. Existing open sessions retain their preset.
 
-从 `profiles/n8n-web/package.json` 去掉 `@local/dsh-development-preset` 的依赖和 bundle 项，删掉 `node_modules/@local/dsh-development-preset` 链接，再重启 Harness。本目录可以整份删除。不要动 `aris-acceptance-preset`。
+## Removal
 
-## 挂载的插件
+Remove the `@local/dsh-development-preset` dependency and bundle entry from `profiles/n8n-web/package.json`, remove the `node_modules/@local/dsh-development-preset` link, and restart Harness. This directory can then be deleted. Leave `aris-acceptance-preset` intact.
 
-persona、time-context、tool-bash、tool-pwsh、tool-fs、tool-fs-search、skill-filesystem、tool-skill、command-goal、tool-goal、tool-todo、tool-web、compaction。
+## Mounted plugins
 
-没有 ask_user、审批、子 Agent、插件管理器。Skill 只从本目录 `skills/` 加载（`includeDefaultRoots: false`）。Git 通过 shell。这个 profile 没有 Playwright MCP；Web 验证使用目标项目自己的 Playwright，否则把缺口写入最终报告。
+persona, time-context, tool-bash, tool-pwsh, tool-fs, tool-fs-search, skill-filesystem, tool-skill, command-goal, tool-goal, tool-todo, tool-web, compaction.
 
-PRD 是唯一规格。预设不安装 OpenSpec，也不在目标项目创建 `openspec/`。任务和追踪写在 `.development/`，审查和验证结果写在 `artifacts/`。界面进度是 `tasks.json` 的全量 `todo_write` 镜像，同时只有一项 `in_progress`。
+There is no ask_user, approval, subagent, or plugin manager. Skills load only from this directory’s `skills/` (`includeDefaultRoots: false`). Git runs through shell. This profile has no Playwright MCP; use the target project’s Playwright for Web verification, or report the verification gap in the final report.
 
-## 验收闸门
+The PRD is the sole specification. The preset does not install OpenSpec or create `openspec/` in the target project. Tasks and tracking go in `.development/`; review and verification results go in `artifacts/`. UI progress is a complete `todo_write` mirror of `tasks.json`, with exactly one item `in_progress`.
 
-`FINAL_VERIFICATION` 之后进入 `ACCEPTANCE_GATE`（`status=AWAITING_ACCEPTANCE`），写出 `.flow/submissions/` 后停止；**未获宿主验收放行前不得 `PACKAGE`**。
-交接细节见 skill `flow-acceptance-handoff`。宿主协调协议见 `../dev-acceptance-flow/`。
-`AWAITING_ACCEPTANCE` 不是人工审批，与禁止的 `WAITING_FOR_APPROVAL` 不同。
+## Acceptance gate
+
+After `FINAL_VERIFICATION`, enter `ACCEPTANCE_GATE` (`status=AWAITING_ACCEPTANCE`), write `.flow/submissions/`, and stop; **do not enter `PACKAGE` before host acceptance authorizes release**. See skill `flow-acceptance-handoff` for handoff details and `../dev-acceptance-flow/` for the host protocol. `AWAITING_ACCEPTANCE` is not human approval and differs from the prohibited `WAITING_FOR_APPROVAL`.

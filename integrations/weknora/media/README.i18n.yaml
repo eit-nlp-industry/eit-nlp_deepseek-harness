@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write integrations/weknora/media/README.md
+/weknora-media-component:
+  en: 51612055e30a433a
+  zh: b00eabfe49521d02
+/weknora-media-component/components-and-data-flow:
+  en: 5a089b86a69aa423
+  zh: 22380453b25036da
+/weknora-media-component/enabling-in-a-profile:
+  en: ff11248143e6a366
+  zh: ab5ecc7fd18ef8eb
+/weknora-media-component/user-workflow:
+  en: 09d9e09f7a5996ec
+  zh: 475dae898cf14008
+/weknora-media-component/supported-formats-and-permissions:
+  en: 352ca5a9c18acecd
+  zh: f28af19314efd761
+/weknora-media-component/build-and-checks:
+  en: 1bcc97d9a96b6dc8
+  zh: 709aa39857adb338

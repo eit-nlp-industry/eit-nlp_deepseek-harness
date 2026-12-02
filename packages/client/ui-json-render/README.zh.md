@@ -58,6 +58,8 @@ kind: "package-reference"
 <details>
 <summary>维护者工作上下文</summary>
 
-无。
+SDK 适配器使用 React Fragment 包裹回退节点，使 SDK 的 React 18 类型声明能够接受 React 19 宿主的回调，且不增加 DOM 元素。
+
+悬停样式仅在主输入设备支持悬停时启用。下拉浮层将共享滚动条颜色绑定到高层级表面 token。
 
 </details>

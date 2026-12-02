@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write integrations/weknora/README.md
+/general-weknora-integration-for-dsh:
+  en: 0af0eece1f45d090
+  zh: 1b693adc78c375ae
+/general-weknora-integration-for-dsh/installation-and-activation:
+  en: 70b6f92096c0b517
+  zh: f49bc727e51ccd31
+/general-weknora-integration-for-dsh/parameters:
+  en: a437825f649658dd
+  zh: ff05cd5eace9f3cc
+/general-weknora-integration-for-dsh/tools-and-model-guidance:
+  en: faec31a71adc69f8
+  zh: 381b383ef07c20ea
+/general-weknora-integration-for-dsh/references-sessions-and-limitations:
+  en: 95aa16fc347f8e2b
+  zh: 956a7ce23e7a6517
+/general-weknora-integration-for-dsh/maintenance-and-verification:
+  en: e13a6769b5bd63b2
+  zh: d12080bbd03e315a
+/general-weknora-integration-for-dsh/ordinary-users-ask-normally:
+  en: b797af5fa42541e8
+  zh: dc1e1b80fe774dd4
+/general-weknora-integration-for-dsh/optional-image-and-video-cards:
+  en: 88d0bf03eacafc63
+  zh: e737e099f438551d

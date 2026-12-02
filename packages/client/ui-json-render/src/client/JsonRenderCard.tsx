@@ -58,7 +58,7 @@ class AnswerRenderBoundary extends Component<{
 
 /**
  * Render one payload with failure state isolated to its tool-call instance.
- * @param props - parsed payload, instance identity, submit callback, and optional written fallback.
+ * @param props - parsed payload, instance identity, submit callback, and optional fallback returning any host React node.
  * @returns the interface, or its fallback when a component fails or is unsupported.
  */
 export function JsonRenderCard(props: JsonRenderCardProps) {
@@ -129,7 +129,7 @@ function JsonRenderSurface({
             instanceId={instanceId}
             {...stateUpdate === undefined ? {} : { stateUpdate }}
             registry={registry}
-            fallbackRender={renderFallback}
+            fallbackRender={() => <>{renderFallback()}</>}
             onJsonRenderEvent={(event) => {
               const decision = decideJsonRenderSubmit(event, { payload, businessData })
               if (decision.action === 'ignore') return

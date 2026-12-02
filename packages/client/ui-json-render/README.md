@@ -58,6 +58,8 @@ The row only reads a recorded tool result and does not change the prompt prefix.
 <details>
 <summary>Maintainer context</summary>
 
-None.
+The SDK adapter wraps fallback nodes in a React fragment so its React 18 declarations accept callbacks from the React 19 host without an additional DOM element.
+
+Hover treatments require a hover-capable primary input. Dropdown surfaces bind the shared scrollbar colors to the elevated-surface tokens.
 
 </details>

@@ -7,7 +7,7 @@ kind: "package-reference"
 
 [English](README.md) | 中文
 
-## 摘要
+## 概述
 
 当会话文本以回执和流程标记开头时，用户文本规则只显示「我已提交编辑后的流程」。已存储的文本不变。
 
@@ -16,6 +16,7 @@ kind: "package-reference"
 - [使用本包](#use-this-package)
 - [模型体验](#model-experience)
 - [已知限制与后续工作](#known-limitations-and-deferred-work)
+- [开发备注](#dev-note)
 
 <a id="use-this-package"></a>
 ## 使用本包
@@ -25,13 +26,24 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-None, as the receipt rule changes displayed text and leaves the Session text unchanged.
+无，因为回执规则只改变显示文本，Session 文本保持不变。
 
-#### KV Cache effect
+#### KV 缓存影响
 
-None; the plugin does not change model requests.
+无；本插件不改变模型请求。
 
-<a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与后续工作
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - 规则只匹配以回执标记开头的消息。
+
+<a id="dev-note"></a>
+### 开发备注
+
+<details>
+<summary>维护者上下文</summary>
+
+无。
+
+</details>

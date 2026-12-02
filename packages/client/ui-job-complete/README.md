@@ -16,6 +16,7 @@ Registers a complete button on `jobs.row.action` when the jobs section offers a 
 - [Use this package](#use-this-package)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
+- [Dev Note](#dev-note)
 
 <a id="use-this-package"></a>
 ## Use this package
@@ -31,7 +32,18 @@ None, as the complete button calls the jobs service and adds no model input.
 
 None; the plugin does not change model requests.
 
-<a id="known-limitations-and-deferred-work"></a>
 ## Known Limitations and Deferred Work
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - A row without a complete callback renders no button.
+
+<a id="dev-note"></a>
+### Dev Note
+
+<details>
+<summary>Maintainer context</summary>
+
+None.
+
+</details>

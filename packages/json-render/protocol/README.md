@@ -1,6 +1,6 @@
 ---
 description: "Shared map position decoding and location adapter identities for DSH rendering tools and clients."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @deepseek-ai/dsh-json-render-protocol
@@ -26,6 +26,7 @@ Import `MAP_POSITION_PATH` when assembling or subscribing to a live map. Decode 
 
 The live and campus demo source identifiers name existing DSH adapters. Other render hosts supply their own path and tracking identifiers through eit-json-render's structured map binding request; that SDK does not import this package. See the [rendering tool](../tool-json-render/README.md) for requests and failure handling.
 
+<a id="known-limitations-and-deferred-work"></a>
 ## Known Limitations and Deferred Work
 
 - The current DSH subscription adapter uses one shared position path per rendered payload. Independent position stores require extending the consumer protocol together.

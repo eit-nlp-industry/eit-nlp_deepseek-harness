@@ -4,7 +4,7 @@ import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-c
  * Mobile devices preserve the header control's identity; desktops release
  * its header space while open.
  */
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { useSyncExternalStore } from 'react'
 import type { GlobalStandardProps, SessionStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
@@ -16,7 +16,7 @@ import type { ExpandButtonProps } from '../src/client/shell/ExpandButton.tsx'
 import { createSidebarRightStore } from '../src/client/stores.ts'
 
 const SESSION = 's-test' as SessionId
-afterEach(cleanup)
+afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 const unused = (): never => { throw new Error('This isolated component does not consume framework hooks') }
 const standard: GlobalStandardProps & SessionStandardProps = {
   sessionId: SESSION, useSession: unused, useProjection: unused, useConversation: unused,
@@ -57,11 +57,28 @@ function mountButton(shortcuts: readonly ShortcutCatalogEntry[] = [], mobile = f
 
 describe('ExpandButton', () => {
   it('advertises the configured expand binding', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(any-hover: hover)' }))
+    // jsdom emits no border-box measurements for tooltip placement.
+    let measure = () => {}
+    vi.stubGlobal('ResizeObserver', class implements ResizeObserver {
+      constructor(private readonly notify: ResizeObserverCallback) {}
+      observe(target: Element): void {
+        const size = { inlineSize: 120, blockSize: 24 }
+        measure = () => this.notify([{
+          target, borderBoxSize: [size], contentBoxSize: [size], devicePixelContentBoxSize: [size],
+          contentRect: new DOMRect(0, 0, size.inlineSize, size.blockSize),
+        }], this)
+      }
+      unobserve(): void {}
+      disconnect(): void {}
+    })
     const { instance, control, view } = mountButton([{ id: 'sidebar.right.toggle' as never, label: 'Toggle', aliases: [],
       binding: null, keys: ['Ctrl', 'B'], aria: 'Control+B', modified: true, conflicts: [], issue: null }], true)
     expect(control()?.getAttribute('aria-keyshortcuts')).toBe('Control+B')
-    fireEvent.pointerEnter(control()!)
-    const tooltip = await view.findByRole('tooltip')
+    fireEvent.pointerEnter(control()!, { pointerType: 'mouse' })
+    await view.findByRole('tooltip', { hidden: true })
+    act(() => { measure() })
+    const tooltip = view.getByRole('tooltip')
     expect(tooltip.textContent).toContain('chrome.expand')
     expect(Array.from(tooltip.querySelectorAll('kbd'), key => key.textContent)).toEqual(['Ctrl', 'B'])
     act(() => { instance.actions.setExpanded(SESSION, true) })

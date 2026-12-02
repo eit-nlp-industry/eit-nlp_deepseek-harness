@@ -16,6 +16,7 @@ Listens to `agent/pre-step` and writes `prefix` at the start of the first user q
 - [Use this package](#use-this-package)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
+- [Dev Note](#dev-note)
 
 <a id="use-this-package"></a>
 ## Use this package
@@ -39,7 +40,18 @@ Conditional. Each step's first user message grows by the prefix.
 
 Replacing. A changed prefix replaces that user message and invalidates reuse from the message onward.
 
-<a id="known-limitations-and-deferred-work"></a>
 ## Known Limitations and Deferred Work
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - A question that already contains the cue is left unchanged.
+
+<a id="dev-note"></a>
+### Dev Note
+
+<details>
+<summary>Maintainer context</summary>
+
+None.
+
+</details>

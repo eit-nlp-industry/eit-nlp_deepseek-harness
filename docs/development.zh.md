@@ -156,6 +156,8 @@ pi-ai 检查会在内存中重新生成预期元数据。数据过期时，检�
 
 除限定范围的配对和提供方元数据检查外，这些钩子有意不运行测试、快照、文档检查、构建或 `hygiene`。贡献者只运行一次[与改动行为相关的检查](../AGENTS.md#run-relevant-checks-locally)；CI 负责全量覆盖率门禁、构建产物冒烟测试，以及 Node 24.22.3、最新的 24 和 26 兼容性矩阵。本地钩子可以被跳过，也可能没有安装，因此 CI 的静态 lane 会重复空白检查：对拉取请求自它与基础分支的合并基点（merge base）以来的改动运行 `git diff --check`。
 
+具体术语检查只为[检查器](../scripts/verify-concrete-terms.ts)中固定路径与 SHA-256 摘要同时匹配的导入 skill 文件、部署版本快照和已保存运行记录保留原标识符。摘要为 Git checkout 将 CRLF 归一为 LF；其他内容变动恢复常规检查。维护这些文件时应使用具体的替代名称，并移除相应固定记录。
+
 贡献者可以选择运行 `pnpm run check:all`，执行全面的本地门禁集。该命令独立于 Git 钩子，也不是对 agent 的指令。
 
 在 CI 之外（`CI` 不为 `true`），默认 worker 数遵循[本地 worker 预算](../scripts/parallelism.ts)：门禁调度器、`build`、`typecheck`、Oxlint 与 publint 为 12，Vitest fork 与本地覆盖率为 48。`doc-sync`、`test:docs`、`hygiene` 与 `check:all` 最多同时运行 8 个门禁，CI 中同样如此。`os.availableParallelism()` 报告的是宿主 CPU 数而不是容器的 CPU 配额，因此不设上限的默认值会在共享主机上超额订阅。CI 仍使用 runner 的 CPU 数。`DSH_GATE_CONCURRENCY`、`DSH_OXLINT_THREADS`、`DSH_COVERAGE_MAX_WORKERS` 与 Vitest 的 `--maxWorkers` 可覆盖这些默认值。

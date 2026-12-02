@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write dsh-data/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/dsh-namespace-tools/automation/README.md
+/weekly-automatic-dsh-tool-classification:
+  en: 616bbddea16aa0c1
+  zh: 3517ccc5fab77d50
+/weekly-automatic-dsh-tool-classification/data-scope-and-automatic-mapping:
+  en: 4c114f9621227eb7
+  zh: 1d4b45d120f45580
+/weekly-automatic-dsh-tool-classification/tool-calls:
+  en: 9faaedaacd33a780
+  zh: 59c4da4ca02bcc2b
+/weekly-automatic-dsh-tool-classification/state-directory:
+  en: e3b0f8faf379ecd3
+  zh: f7611ab69f84a7ee
+/weekly-automatic-dsh-tool-classification/compatible-cli:
+  en: 2a2b8befb0cbc7f0
+  zh: b057675e6899d4c4
+/weekly-automatic-dsh-tool-classification/tests:
+  en: 2e9143d7c9cefaf5
+  zh: d951c2de998aa01d
