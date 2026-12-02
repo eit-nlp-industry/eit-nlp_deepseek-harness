@@ -1,0 +1,68 @@
+{
+  "assessment_kind": "provisional_requirement_review_not_observed_execution",
+  "author": "assistant_single_reviewer",
+  "not_independent_human_calibration": true,
+  "included_in_original_v06_weighted_scores": false,
+  "rows": [
+    {
+      "case_id": "E01",
+      "interaction": "无需交互",
+      "recommendation": "文字/Markdown",
+      "reason": "已有明确状态和预计范围，无需用户输入或持续查看面板。"
+    },
+    {
+      "case_id": "E02",
+      "interaction": "无需交互",
+      "recommendation": "文字/Markdown",
+      "reason": "三项固定资料按两个硬条件比较，表格与解释即可。"
+    },
+    {
+      "case_id": "E03",
+      "interaction": "需要复杂交互",
+      "recommendation": "json-render（能力待核实）",
+      "reason": "连续改筛选条件并自主查看30项详情有交互价值；须确认筛选执行与结果绑定真实可用。"
+    },
+    {
+      "case_id": "E04",
+      "interaction": "需要复杂交互",
+      "recommendation": "json-render（能力待核实）",
+      "reason": "同一草稿随身份与开票选择切换字段，集中编辑有价值；显隐、校验和当前字段回传须实测。"
+    },
+    {
+      "case_id": "E05",
+      "interaction": "需要复杂交互",
+      "recommendation": "json-render（能力待核实）",
+      "reason": "五条业务记录需同时核对、定位两处修改并保留其余值；重复记录编辑能力须确认。"
+    },
+    {
+      "case_id": "E06",
+      "interaction": "需要复杂交互",
+      "recommendation": "json-render（能力待核实）",
+      "reason": "连续调整参数并查看预算变化有价值；计算执行与保存值一致性不能凭表单外观推定。"
+    },
+    {
+      "case_id": "E07",
+      "interaction": "无需交互",
+      "recommendation": "文字/Markdown；反复试排时再考虑动态",
+      "reason": "本脚本只要求模型重排一次并满足约束，未要求用户拖动时间块；不预设时间轴编辑器。"
+    },
+    {
+      "case_id": "E08",
+      "interaction": "需要复杂交互",
+      "recommendation": "json-render",
+      "reason": "用户明确按需浏览分类与例外，分层展开有收益；须保留完整固定规则。"
+    },
+    {
+      "case_id": "E09",
+      "interaction": "无需交互",
+      "recommendation": "文字/Markdown",
+      "reason": "材料状态已明确，更新两项后仍有一项过期，核对清单即可；未要求真实上传或提交。"
+    },
+    {
+      "case_id": "E10",
+      "interaction": "需要复杂交互",
+      "recommendation": "json-render（能力待核实）",
+      "reason": "已有业务整单需要逐项纠错并保留正确值；前端日期及数量校验是否支持另作验证。"
+    }
+  ]
+}

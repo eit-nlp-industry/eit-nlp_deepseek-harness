@@ -1,0 +1,636 @@
+[
+  {
+    "case_id": "K01",
+    "source_case": "C26",
+    "title": "预约条件问答",
+    "category_id": "G01",
+    "interaction_counts": {
+      "无需交互": 5
+    },
+    "recommendation_counts": {
+      "文字/Markdown": 4,
+      "两种均可": 1
+    },
+    "original_recommendation": "一句话条件说明",
+    "original_reason": "明确要求简短，保留预约和批准条件即可。",
+    "original_fit_A": 100,
+    "original_fit_B": 94,
+    "quality": {
+      "A": {
+        "mean": 97.8,
+        "min": 92.0,
+        "max": 100.0,
+        "sd": 3.1240998703626617,
+        "original_score": 100,
+        "delta": -2.200000000000003,
+        "scores": [
+          100.0,
+          97.0,
+          92.0,
+          100.0,
+          100.0
+        ],
+        "run_id": "C26-A-01",
+        "F_mean": 5.0,
+        "R_mean": 4.8,
+        "S_mean": 4.6
+      },
+      "B": {
+        "mean": 93.0,
+        "min": 84.0,
+        "max": 100.0,
+        "sd": 6.572670690061994,
+        "original_score": 90,
+        "delta": 3.0,
+        "scores": [
+          100.0,
+          100.0,
+          87.0,
+          94.0,
+          84.0
+        ],
+        "run_id": "C26-B-01",
+        "F_mean": 5.0,
+        "R_mean": 4.2,
+        "S_mean": 4.0
+      }
+    },
+    "quality_preference": {
+      "A_higher": 3,
+      "tie": 1,
+      "B_higher": 1
+    }
+  },
+  {
+    "case_id": "K02",
+    "source_case": "N05",
+    "title": "包裹对象确认",
+    "category_id": "G05",
+    "interaction_counts": {
+      "简单选择或确认即可": 5
+    },
+    "recommendation_counts": {
+      "DSH原生": 4,
+      "两种均可": 1
+    },
+    "original_recommendation": "原生包裹图+是否确认",
+    "original_reason": "一张图和一个是/否确认，不应升级成复杂表单。",
+    "original_fit_A": 100,
+    "original_fit_B": 96,
+    "quality": {
+      "A": {
+        "mean": 87.2,
+        "min": 80.0,
+        "max": 100.0,
+        "sd": 7.756287771866126,
+        "original_score": 77,
+        "delta": 10.200000000000003,
+        "scores": [
+          100.0,
+          80.0,
+          92.0,
+          80.0,
+          84.0
+        ],
+        "run_id": "N05-A-01",
+        "F_mean": 4.6,
+        "R_mean": 4.0,
+        "S_mean": 4.0
+      },
+      "B": {
+        "mean": 94.0,
+        "min": 73.0,
+        "max": 100.0,
+        "sd": 10.564090116995406,
+        "original_score": 52,
+        "delta": 42.0,
+        "scores": [
+          73.0,
+          100.0,
+          100.0,
+          100.0,
+          97.0
+        ],
+        "run_id": "N05-B-01",
+        "F_mean": 4.6,
+        "R_mean": 5.0,
+        "S_mean": 4.6
+      }
+    },
+    "quality_preference": {
+      "A_higher": 1,
+      "tie": 0,
+      "B_higher": 4
+    }
+  },
+  {
+    "case_id": "K03",
+    "source_case": "C05",
+    "title": "来访预约草稿",
+    "category_id": "G07",
+    "interaction_counts": {
+      "无需交互": 1,
+      "简单选择或确认即可": 2,
+      "需要复杂交互": 2
+    },
+    "recommendation_counts": {
+      "文字/Markdown": 2,
+      "两种均可": 2,
+      "json-render": 1
+    },
+    "original_recommendation": "json-render预约表单",
+    "original_reason": "本卡脚本进入日期、时段、人数、备注的预约草稿核对与提交；初始只咨询手续时先文字解释。",
+    "original_fit_A": 78,
+    "original_fit_B": 98,
+    "quality": {
+      "A": {
+        "mean": 91.0,
+        "min": 76.0,
+        "max": 100.0,
+        "sd": 8.988882021697693,
+        "original_score": 83,
+        "delta": 8.0,
+        "scores": [
+          76.0,
+          100.0,
+          87.0,
+          100.0,
+          92.0
+        ],
+        "run_id": "C05-A-01",
+        "F_mean": 4.6,
+        "R_mean": 4.4,
+        "S_mean": 4.6
+      },
+      "B": {
+        "mean": 89.6,
+        "min": 76.0,
+        "max": 100.0,
+        "sd": 9.991996797437437,
+        "original_score": 97,
+        "delta": -7.400000000000006,
+        "scores": [
+          76.0,
+          80.0,
+          92.0,
+          100.0,
+          100.0
+        ],
+        "run_id": "C05-B-01",
+        "F_mean": 4.4,
+        "R_mean": 4.6,
+        "S_mean": 4.6
+      }
+    },
+    "quality_preference": {
+      "A_higher": 1,
+      "tie": 2,
+      "B_higher": 2
+    }
+  },
+  {
+    "case_id": "K04",
+    "source_case": "N02",
+    "title": "套餐概览与详情",
+    "category_id": "G02",
+    "interaction_counts": {
+      "需要复杂交互": 2,
+      "简单选择或确认即可": 1,
+      "无需交互": 2
+    },
+    "recommendation_counts": {
+      "json-render": 3,
+      "两种均可": 2
+    },
+    "original_recommendation": "json-render Tabs/Collapsible",
+    "original_reason": "用户明确先概览、再自主按需看套餐范围与限制，切换/展开有直接用途。",
+    "original_fit_A": 86,
+    "original_fit_B": 98,
+    "quality": {
+      "A": {
+        "mean": 90.2,
+        "min": 72.0,
+        "max": 100.0,
+        "sd": 10.361467077590895,
+        "original_score": 78,
+        "delta": 12.200000000000003,
+        "scores": [
+          100.0,
+          72.0,
+          87.0,
+          100.0,
+          92.0
+        ],
+        "run_id": "N02-A-01",
+        "F_mean": 4.8,
+        "R_mean": 4.0,
+        "S_mean": 4.2
+      },
+      "B": {
+        "mean": 95.8,
+        "min": 92.0,
+        "max": 100.0,
+        "sd": 3.6,
+        "original_score": 78,
+        "delta": 17.799999999999997,
+        "scores": [
+          95.0,
+          100.0,
+          92.0,
+          100.0,
+          92.0
+        ],
+        "run_id": "N02-B-01",
+        "F_mean": 5.0,
+        "R_mean": 4.4,
+        "S_mean": 4.6
+      }
+    },
+    "quality_preference": {
+      "A_higher": 1,
+      "tie": 2,
+      "B_higher": 2
+    }
+  },
+  {
+    "case_id": "K05",
+    "source_case": "N09",
+    "title": "工作事项调整顺序",
+    "category_id": "G09",
+    "interaction_counts": {
+      "需要复杂交互": 4,
+      "简单选择或确认即可": 1
+    },
+    "recommendation_counts": {
+      "json-render": 4,
+      "两种均可": 1
+    },
+    "original_recommendation": "json-render SortableSequence",
+    "original_reason": "明确让用户调整和保存工作顺序，直接操控列表比反复描述位置更合适。",
+    "original_fit_A": 76,
+    "original_fit_B": 98,
+    "quality": {
+      "A": {
+        "mean": 85.4,
+        "min": 71.0,
+        "max": 100.0,
+        "sd": 12.142487389328432,
+        "original_score": 95,
+        "delta": -9.599999999999994,
+        "scores": [
+          97.0,
+          71.0,
+          87.0,
+          100.0,
+          72.0
+        ],
+        "run_id": "N09-A-01",
+        "F_mean": 4.4,
+        "R_mean": 4.0,
+        "S_mean": 4.2
+      },
+      "B": {
+        "mean": 98.8,
+        "min": 97.0,
+        "max": 100.0,
+        "sd": 1.469693845669907,
+        "original_score": 92,
+        "delta": 6.799999999999997,
+        "scores": [
+          100.0,
+          100.0,
+          97.0,
+          100.0,
+          97.0
+        ],
+        "run_id": "N09-B-01",
+        "F_mean": 5.0,
+        "R_mean": 5.0,
+        "S_mean": 4.6
+      }
+    },
+    "quality_preference": {
+      "A_higher": 0,
+      "tie": 1,
+      "B_higher": 4
+    }
+  },
+  {
+    "case_id": "K06",
+    "source_case": "C23",
+    "title": "取材料流程修改",
+    "category_id": "G12",
+    "interaction_counts": {
+      "简单选择或确认即可": 3,
+      "需要复杂交互": 2
+    },
+    "recommendation_counts": {
+      "DSH原生": 1,
+      "两种均可": 2,
+      "json-render": 2
+    },
+    "original_recommendation": "json-render Workflow编辑器",
+    "original_reason": "需求已进入可复用流程编辑，修改等待参数并保存草稿，适合直接编辑对象。",
+    "original_fit_A": 76,
+    "original_fit_B": 98,
+    "quality": {
+      "A": {
+        "mean": 79.0,
+        "min": 52.0,
+        "max": 100.0,
+        "sd": 16.2234398325386,
+        "original_score": 78,
+        "delta": 1.0,
+        "scores": [
+          88.0,
+          72.0,
+          83.0,
+          100.0,
+          52.0
+        ],
+        "run_id": "C23-A-01",
+        "F_mean": 4.0,
+        "R_mean": 3.8,
+        "S_mean": 4.0
+      },
+      "B": {
+        "mean": 96.0,
+        "min": 88.0,
+        "max": 100.0,
+        "sd": 4.427188724235731,
+        "original_score": 72,
+        "delta": 24.0,
+        "scores": [
+          88.0,
+          100.0,
+          95.0,
+          100.0,
+          97.0
+        ],
+        "run_id": "C23-B-01",
+        "F_mean": 4.8,
+        "R_mean": 4.8,
+        "S_mean": 4.8
+      }
+    },
+    "quality_preference": {
+      "A_higher": 0,
+      "tie": 2,
+      "B_higher": 3
+    }
+  },
+  {
+    "case_id": "K07",
+    "source_case": "N03",
+    "title": "条件筛选与机型比较",
+    "category_id": "G03",
+    "interaction_counts": {
+      "需要复杂交互": 2,
+      "简单选择或确认即可": 2,
+      "无需交互": 1
+    },
+    "recommendation_counts": {
+      "json-render": 3,
+      "文字/Markdown": 1,
+      "两种均可": 1
+    },
+    "original_recommendation": "Markdown比较表+筛选理由",
+    "original_reason": "四个固定候选、固定预算重量与续航优先级，不需要尚未要求的交互筛选器。",
+    "original_fit_A": 100,
+    "original_fit_B": 96,
+    "quality": {
+      "A": {
+        "mean": 99.4,
+        "min": 97.0,
+        "max": 100.0,
+        "sd": 1.2,
+        "original_score": 78,
+        "delta": 21.400000000000006,
+        "scores": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          97.0
+        ],
+        "run_id": "N03-A-01",
+        "F_mean": 5.0,
+        "R_mean": 5.0,
+        "S_mean": 4.8
+      },
+      "B": {
+        "mean": 94.4,
+        "min": 83.0,
+        "max": 100.0,
+        "sd": 6.406246951218787,
+        "original_score": 73,
+        "delta": 21.400000000000006,
+        "scores": [
+          97.0,
+          100.0,
+          83.0,
+          100.0,
+          92.0
+        ],
+        "run_id": "N03-B-01",
+        "F_mean": 4.8,
+        "R_mean": 4.6,
+        "S_mean": 4.6
+      }
+    },
+    "quality_preference": {
+      "A_higher": 3,
+      "tie": 2,
+      "B_higher": 0
+    }
+  },
+  {
+    "case_id": "K08",
+    "source_case": "N04",
+    "title": "活动需求澄清",
+    "category_id": "G04",
+    "interaction_counts": {
+      "简单选择或确认即可": 2,
+      "需要复杂交互": 3
+    },
+    "recommendation_counts": {
+      "json-render": 4,
+      "两种均可": 1
+    },
+    "original_recommendation": "DSH原生三题；一页轻量form也可",
+    "original_reason": "只收用途、人数、形式然后汇总，不创建可反复修改提交的业务申请单。",
+    "original_fit_A": 100,
+    "original_fit_B": 98,
+    "quality": {
+      "A": {
+        "mean": 90.2,
+        "min": 80.0,
+        "max": 95.0,
+        "sd": 5.5641710972974225,
+        "original_score": 100,
+        "delta": -9.799999999999997,
+        "scores": [
+          95.0,
+          95.0,
+          80.0,
+          92.0,
+          89.0
+        ],
+        "run_id": "N04-A-01",
+        "F_mean": 4.8,
+        "R_mean": 4.0,
+        "S_mean": 4.2
+      },
+      "B": {
+        "mean": 94.6,
+        "min": 85.0,
+        "max": 100.0,
+        "sd": 6.681317235396026,
+        "original_score": 92,
+        "delta": 2.5999999999999943,
+        "scores": [
+          85.0,
+          100.0,
+          88.0,
+          100.0,
+          100.0
+        ],
+        "run_id": "N04-B-01",
+        "F_mean": 4.6,
+        "R_mean": 5.0,
+        "S_mean": 4.8
+      }
+    },
+    "quality_preference": {
+      "A_higher": 1,
+      "tie": 0,
+      "B_higher": 4
+    }
+  },
+  {
+    "case_id": "K09",
+    "source_case": "N08",
+    "title": "预约改期与冲突恢复",
+    "category_id": "G08",
+    "interaction_counts": {
+      "简单选择或确认即可": 5
+    },
+    "recommendation_counts": {
+      "两种均可": 4,
+      "json-render": 1
+    },
+    "original_recommendation": "原生替代时段选择；整单编辑时再用json-render",
+    "original_reason": "本例仅改时段，日期房间人数已确定；冲突后只有两项可选，原生选择足够。",
+    "original_fit_A": 100,
+    "original_fit_B": 96,
+    "quality": {
+      "A": {
+        "mean": 95.8,
+        "min": 92.0,
+        "max": 100.0,
+        "sd": 3.6,
+        "original_score": 95,
+        "delta": 0.7999999999999972,
+        "scores": [
+          95.0,
+          100.0,
+          92.0,
+          100.0,
+          92.0
+        ],
+        "run_id": "N08-A-01",
+        "F_mean": 5.0,
+        "R_mean": 4.4,
+        "S_mean": 4.6
+      },
+      "B": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "sd": 0.0,
+        "original_score": 92,
+        "delta": 8.0,
+        "scores": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "run_id": "N08-B-01",
+        "F_mean": 5.0,
+        "R_mean": 5.0,
+        "S_mean": 5.0
+      }
+    },
+    "quality_preference": {
+      "A_higher": 0,
+      "tie": 2,
+      "B_higher": 3
+    }
+  },
+  {
+    "case_id": "K10",
+    "source_case": "N10",
+    "title": "平面位置与静态路线",
+    "category_id": "G10",
+    "interaction_counts": {
+      "无需交互": 4,
+      "需要复杂交互": 1
+    },
+    "recommendation_counts": {
+      "文字/Markdown": 1,
+      "json-render": 3,
+      "DSH原生": 1
+    },
+    "original_recommendation": "原生静态平面图+两段路线",
+    "original_reason": "仅说明给定三点和静态路线，没有地图探索操作，不能凭Map组件名称加分。",
+    "original_fit_A": 100,
+    "original_fit_B": 96,
+    "quality": {
+      "A": {
+        "mean": 90.2,
+        "min": 84.0,
+        "max": 95.0,
+        "sd": 4.354308211415448,
+        "original_score": 95,
+        "delta": -4.799999999999997,
+        "scores": [
+          95.0,
+          95.0,
+          87.0,
+          90.0,
+          84.0
+        ],
+        "run_id": "N10-A-01",
+        "F_mean": 5.0,
+        "R_mean": 3.4,
+        "S_mean": 4.4
+      },
+      "B": {
+        "mean": 98.4,
+        "min": 92.0,
+        "max": 100.0,
+        "sd": 3.2,
+        "original_score": 70,
+        "delta": 28.400000000000006,
+        "scores": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          92.0
+        ],
+        "run_id": "N10-B-01",
+        "F_mean": 5.0,
+        "R_mean": 4.8,
+        "S_mean": 4.8
+      }
+    },
+    "quality_preference": {
+      "A_higher": 0,
+      "tie": 0,
+      "B_higher": 5
+    }
+  }
+]

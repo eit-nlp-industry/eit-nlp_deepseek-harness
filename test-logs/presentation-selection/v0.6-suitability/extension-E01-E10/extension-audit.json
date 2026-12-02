@@ -1,0 +1,35 @@
+{
+  "updated_at": "2026-12-01T10:12:16.690180+00:00",
+  "cases": 10,
+  "dataset_cases": 54,
+  "planned_runs": 40,
+  "completed_runs": 40,
+  "actual_sessions": 45,
+  "excluded_environment_attempts": 5,
+  "unique_formal_sessions": 40,
+  "accepted_mock_submissions": 16,
+  "recovered_rejected_submissions": 1,
+  "formal_dynamic_runs_with_json_meta": 20,
+  "formal_screenshots": 118,
+  "original_score_files_unchanged": {
+    "评分明细.json": "7042b9eacf6d7a3f6160382399e0ec0b96a5d63532b7877c4fc9b43339760df8",
+    "评分明细.csv": "58d00c14c49d83f38a4dfbb826243f6e60be9151a8f501fe7811af792ea85ca7",
+    "分类汇总.json": "24b64e9fbba085d32ce6e120a0e831f366c4c261d41889e577676277c1cb3ddb",
+    "44案例_逐项评分.md": "e08198d3075367191890a1c54b8d75cc7e75cb2843da47433af85f51ade38f29",
+    "v0.5运行质量参考.json": "2394379cf65a12c3a25dcd3999a9ca0572da39f524474dada80255035df63dfd"
+  },
+  "broken_report_links": 0,
+  "quality_scores": 40,
+  "reviewer": "assistant_single_reviewer",
+  "human_review_status": "pending",
+  "checks": [
+    "40 canonical positions, 2 repeats per arm",
+    "45 unique sessions including exclusions",
+    "all 40 scripts have final DOM, screenshot and ended turn",
+    "16 accepted submissions match fixed expected fields",
+    "20 dynamic runs have returned JSON meta",
+    "40 weighted scores match 12F+5R+3S",
+    "original five scoring files retain prior hashes",
+    "local Markdown links resolve"
+  ]
+}

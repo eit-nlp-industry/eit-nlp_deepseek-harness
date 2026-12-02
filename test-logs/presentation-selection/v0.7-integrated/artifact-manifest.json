@@ -1,0 +1,45 @@
+{
+  "updated_date": "2026-12-02",
+  "files": [
+    {
+      "path": "216次运行_质量评分.csv",
+      "bytes": 60747,
+      "sha256": "3cde05cd88323a9e992789e0b55aa3453303f20e41ff1410e1a5ab17f5d810e6"
+    },
+    {
+      "path": "216次运行_质量评分.json",
+      "bytes": 127768,
+      "sha256": "20c516508b71b22096d9ca1bf41c4598077c3251e3751d21506a97fb7fd201ac"
+    },
+    {
+      "path": "216次运行_逐项评分.md",
+      "bytes": 51064,
+      "sha256": "d5a0ef403ceb66e9fd0e5974267336e2d6602d42ffd5eecfbfd363d820a64932"
+    },
+    {
+      "path": "54案例_任务与选型.csv",
+      "bytes": 28098,
+      "sha256": "9ad1a70df7d0a90dc2cb7a1cf999f081b374fc531dd763a6e6b32caa6bb250a3"
+    },
+    {
+      "path": "54案例_任务输入与选型清单.md",
+      "bytes": 46410,
+      "sha256": "bb31b1583f7997a694758f129ab9a9c25daba2592f5d1e01aa0891ac798cef5e"
+    },
+    {
+      "path": "54案例_统一索引.json",
+      "bytes": 54742,
+      "sha256": "ed952781e2f5e6c7531d8f3b243667f4126741f0ae0230142dfb23e8b9becbcc"
+    },
+    {
+      "path": "整合审计.json",
+      "bytes": 121809,
+      "sha256": "3c07caec0d0166672661f371b9b906b1963125c968ef9aa31eac1205aba4ae39"
+    },
+    {
+      "path": "组件呈现选型测评报告_v0.7.md",
+      "bytes": 18652,
+      "sha256": "c8f0cff1b1f6b8c622cdaf60e272104a6b978e72737868dbec7f1bb3fa6480ba"
+    }
+  ]
+}

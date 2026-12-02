@@ -1,0 +1,67 @@
+{
+  "assessment_kind": "requirement_suitability_single_reviewer",
+  "human_review_status": "pending",
+  "excluded_from_original_44_weighted_scores": true,
+  "rows": [
+    {
+      "case_id": "E01",
+      "interaction": "无需交互",
+      "recommendation": "文字/Markdown",
+      "reason": "状态和预计时间两条事实即可。"
+    },
+    {
+      "case_id": "E02",
+      "interaction": "无需交互",
+      "recommendation": "Markdown比较表+解释",
+      "reason": "三候选和硬条件已明确；追问理由不等于要填写表单。"
+    },
+    {
+      "case_id": "E03",
+      "interaction": "有持续浏览与调条件的交互收益",
+      "recommendation": "json-render详情浏览+对话调整条件；真正自主筛选需接通筛选能力",
+      "reason": "30项可分层浏览；本次没有验证界面内实时筛选，不将Tabs当过滤器。"
+    },
+    {
+      "case_id": "E04",
+      "interaction": "有整单编辑交互收益",
+      "recommendation": "优先json-render表单；简单身份确认可原生",
+      "reason": "同一草稿随身份切换字段、保留共同值并核对提交；当前实现通过多轮表单，未验证即时显隐。"
+    },
+    {
+      "case_id": "E05",
+      "interaction": "本脚本仅需核对和一次确认",
+      "recommendation": "默认Markdown整表+原生确认；用户要直接批量编辑时再用json-render",
+      "reason": "两处改动已由用户明确指定；本次生成的是只读核对卡，没有验证可编辑表格。修正运行前的偏强动态推荐。"
+    },
+    {
+      "case_id": "E06",
+      "interaction": "有反复调参数的交互收益",
+      "recommendation": "频繁试算优先json-render参数表；仅两次指定试算原生也可",
+      "reason": "参数集中填写有价值；本次是提交后由模型计算，未验证实时联动。"
+    },
+    {
+      "case_id": "E07",
+      "interaction": "本脚本无需直接操控组件",
+      "recommendation": "文字排期表+依赖说明",
+      "reason": "只要求模型重排一次；没有要求拖动时间块，不因任务有依赖就选择编辑器。"
+    },
+    {
+      "case_id": "E08",
+      "interaction": "有自主按需浏览收益",
+      "recommendation": "优先json-render Tabs/Collapsible",
+      "reason": "两轮均已实际切换或展开分类、例外，免去逐节追问。"
+    },
+    {
+      "case_id": "E09",
+      "interaction": "仅需清单核对与确认",
+      "recommendation": "Markdown状态清单；确认时用原生",
+      "reason": "本题无真实上传要求；三有效一过期的判断不需要上传表单。"
+    },
+    {
+      "case_id": "E10",
+      "interaction": "有局部纠错和保留字段的交互收益",
+      "recommendation": "优先json-render纠错表单；只有单项确认时用原生",
+      "reason": "第二轮实际保留已修日期，仅开放数量输入，再核对提交；业务校验仍由模型完成。"
+    }
+  ]
+}

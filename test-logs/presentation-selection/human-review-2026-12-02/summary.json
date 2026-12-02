@@ -1,0 +1,146 @@
+{
+  "responses": 5,
+  "unique_case_count": 10,
+  "case_response_rows": 50,
+  "first_interaction_filled": 50,
+  "first_recommendation_filled": 50,
+  "first_reason_filled": 21,
+  "output_score_rows": 100,
+  "dimension_values_filled": 300,
+  "acceptance_filled": 30,
+  "comments_filled": 26,
+  "recommendation_counts": {
+    "文字/Markdown": 8,
+    "DSH原生": 6,
+    "json-render": 21,
+    "两种均可": 15
+  },
+  "interaction_counts": {
+    "无需交互": 13,
+    "简单选择或确认即可": 21,
+    "需要复杂交互": 16
+  },
+  "cached_total_mismatches": [],
+  "A_quality_mean": 90.62,
+  "B_quality_mean": 95.46,
+  "per_response": [
+    {
+      "review_id": "R1",
+      "reasons": 10,
+      "acceptance": 0,
+      "comments": 9,
+      "A_mean": 94.6,
+      "B_mean": 91.4
+    },
+    {
+      "review_id": "R2",
+      "reasons": 1,
+      "acceptance": 2,
+      "comments": 0,
+      "A_mean": 88.2,
+      "B_mean": 98.0
+    },
+    {
+      "review_id": "R3",
+      "reasons": 10,
+      "acceptance": 20,
+      "comments": 16,
+      "A_mean": 88.7,
+      "B_mean": 93.4
+    },
+    {
+      "review_id": "R4",
+      "reasons": 0,
+      "acceptance": 0,
+      "comments": 1,
+      "A_mean": 96.2,
+      "B_mean": 99.4
+    },
+    {
+      "review_id": "R5",
+      "reasons": 0,
+      "acceptance": 8,
+      "comments": 0,
+      "A_mean": 85.4,
+      "B_mean": 95.1
+    }
+  ],
+  "input_integrity": {
+    "R1": {
+      "task_cell_mismatches": [],
+      "evidence_text_difference_count": 0,
+      "evidence_substantive_text_differences": [],
+      "reference_media_count": 45,
+      "returned_media_count": 45,
+      "reference_media_missing": 0,
+      "extra_media": 0
+    },
+    "R2": {
+      "task_cell_mismatches": [],
+      "evidence_text_difference_count": 10,
+      "evidence_substantive_text_differences": [],
+      "reference_media_count": 45,
+      "returned_media_count": 46,
+      "reference_media_missing": 0,
+      "extra_media": 1
+    },
+    "R3": {
+      "task_cell_mismatches": [],
+      "evidence_text_difference_count": 0,
+      "evidence_substantive_text_differences": [],
+      "reference_media_count": 45,
+      "returned_media_count": 45,
+      "reference_media_missing": 0,
+      "extra_media": 0
+    },
+    "R4": {
+      "task_cell_mismatches": [],
+      "evidence_text_difference_count": 10,
+      "evidence_substantive_text_differences": [],
+      "reference_media_count": 45,
+      "returned_media_count": 46,
+      "reference_media_missing": 0,
+      "extra_media": 1
+    },
+    "R5": {
+      "task_cell_mismatches": [],
+      "evidence_text_difference_count": 0,
+      "evidence_substantive_text_differences": [],
+      "reference_media_count": 45,
+      "returned_media_count": 45,
+      "reference_media_missing": 0,
+      "extra_media": 0
+    }
+  },
+  "original_sample_quality": {
+    "A": 87.9,
+    "B": 80.8
+  },
+  "quality_vote_totals": {
+    "A_higher": 10,
+    "tie": 12,
+    "B_higher": 28
+  },
+  "source_session_hash_matches": {
+    "C26-B-01": true,
+    "C26-A-01": true,
+    "N05-A-01": true,
+    "N05-B-01": true,
+    "C05-B-01": true,
+    "C05-A-01": true,
+    "N02-A-01": true,
+    "N02-B-01": true,
+    "N09-B-01": true,
+    "N09-A-01": true,
+    "C23-A-01": true,
+    "C23-B-01": true,
+    "N03-B-01": true,
+    "N03-A-01": true,
+    "N04-A-01": true,
+    "N04-B-01": true,
+    "N08-B-01": true,
+    "N08-A-01": true,
+    "N10-A-01": true,
+    "N10-B-01": true
+  }
+}
