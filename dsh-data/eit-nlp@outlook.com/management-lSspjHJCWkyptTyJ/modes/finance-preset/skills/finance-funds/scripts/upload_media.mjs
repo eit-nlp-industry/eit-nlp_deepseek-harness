@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // 上传本地文件到飞书多维表格附件字段，输出 {"file_token": "..."}。
 // 用法：node upload_media.mjs <本地文件路径> [parent_node=base token] [file_name]
-// 凭据：优先 process.env，其次读 $DSH_HOME/.env 的 FEISHU_APP_ID / FEISHU_APP_SECRET。人事和财务共用这一组。
+// 凭据：家目录 .env 的 FEISHU_FINANCE_APP_ID / FEISHU_FINANCE_APP_SECRET。
+// 不回落到人事预设的 FEISHU_APP_ID。
 // 需要应用具备 drive:drive（或 bitable:app）权限；缺权限时返回 99991672 并列出所需 scope。
 
 import fs from 'node:fs'
 import path from 'node:path'
 
-const [file, parentNode = 'NnbxbUcP8a439PsErXncrAnkn6c', name] = process.argv.slice(2)
+const [file, parentNode = 'VFYwb2xtVaxRFpsIum2c4dRPnTg', name] = process.argv.slice(2)
 if (!file) {
   console.error('usage: node upload_media.mjs <file> [parent_node] [file_name]')
   process.exit(2)
@@ -30,10 +31,10 @@ function envFromDotEnv() {
 }
 
 const dotenv = envFromDotEnv()
-const appId = process.env.FEISHU_APP_ID || dotenv.FEISHU_APP_ID
-const appSecret = process.env.FEISHU_APP_SECRET || dotenv.FEISHU_APP_SECRET
+const appId = process.env.FEISHU_FINANCE_APP_ID || dotenv.FEISHU_FINANCE_APP_ID
+const appSecret = process.env.FEISHU_FINANCE_APP_SECRET || dotenv.FEISHU_FINANCE_APP_SECRET
 if (!appId || !appSecret) {
-  console.error(JSON.stringify({ error: 'missing FEISHU_APP_ID / FEISHU_APP_SECRET' }))
+  console.error(JSON.stringify({ error: 'missing FEISHU_FINANCE_APP_ID / FEISHU_FINANCE_APP_SECRET' }))
   process.exit(2)
 }
 

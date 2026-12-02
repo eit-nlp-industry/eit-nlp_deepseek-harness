@@ -157,15 +157,16 @@
                 - "-l"
                 - zh
               env:
-                APP_ID: !!js process.env.FEISHU_APP_ID
-                APP_SECRET: !!js process.env.FEISHU_APP_SECRET
+                # 财务专用应用，与人事的 FEISHU_APP_ID 分开。值在家目录 .env。
+                APP_ID: !!js process.env.FEISHU_FINANCE_APP_ID
+                APP_SECRET: !!js process.env.FEISHU_FINANCE_APP_SECRET
                 LARK_TOOLS: preset.base.default
                 LARK_TOKEN_MODE: tenant_access_token
               clientInstructions: |
                 默认数据库是财务专用的这一份飞书多维表格，不是其中的某一张数据表。
-                链接 https://fcn901usir4q.feishu.cn/base/NnbxbUcP8a439PsErXncrAnkn6c ，app_token 是 NnbxbUcP8a439PsErXncrAnkn6c。
-                用户没给链接、也没说另一份表时，就用这个 app_token。表 id 以 finance-funds 技能里写明的为准，不要编造 table_id 或 record_id；技能里的 id 读失败时再列出数据表。用户已经点名要记账、查费或看项目时，不必先把全部表名念一遍。字段和单选选项以本轮读到的线上结果为准。
+                链接 https://fo3ssbxjlq.feishu.cn/base/VFYwb2xtVaxRFpsIum2c4dRPnTg?table=tblcoiJJ4FeLZr9X&view=vewEEubxAl ，app_token 是 VFYwb2xtVaxRFpsIum2c4dRPnTg。
+                链接默认打开的是「项目预算表」tblcoiJJ4FeLZr9X（视图 vewEEubxAl）；「费用清单表」是 tbl1BvdZOeSl1b4v。直接用这两个 table id，读失败再列出数据表；不要编造 table_id 或 record_id。用户已经点名要记账、查费或看项目时，不必先把全部表名念一遍。字段和单选选项以本轮读到的线上结果为准。
                 不要沿用人事预设的多维表格：两个预设访问的是不同的 base。
-                只能操作已经把本应用加为协作者的表格。单次写入是一条记录；需要批量时说明当前工具做不到。
+                只能操作已经把财务专用应用加为协作者、且已开通多维表格应用身份权限的 base。报 99991672 时直接说明缺哪个 scope，不要重试。单次写入是一条记录；需要批量时说明当前工具做不到。
               toolCallTimeoutMs: 60000
               failOnStartupError: false
