@@ -13,7 +13,7 @@
 | `机器狗-test-POw4jOHBbPamGKJE` | 校园机器狗预设，包括 v0.3 和 v0.3.1、观察调试台，以及机器人后台任务。 |
 | `Aris-sg3PqrXt033ICv8X` | 验收和开发预设。外观偏好是 `robotDog`。 |
 | `EIT_knowledge_base-3UHyxEKiSqC0h75S` | 知识库预设，覆盖 EST 检索、WeKnora 和储能助手。 |
-| `management-lSspjHJCWkyptTyJ` | 财务和人事预设。默认选中的预设是 finance。 |
+| `management-lSspjHJCWkyptTyJ` | 智能管理（人事与旧租户财务）以及独立的新租户财务预设。默认选中的预设是 finance。 |
 | `claratest_fyc-3Tjs3gjjIpBRZ9AC` | v0.2 预设。 |
 | `test_lyj-oH4G8va8T3fc8vCo` | Web profile，另外挂了 Hindsight MCP 客户端。 |
 
@@ -49,6 +49,8 @@ Ctrl+C 结束进程。一个端口只服务一个家目录；另一个家目录�
 
 机器狗、知识库和 `test_lyj` 仍把 `@eit-nlp/dsh-skill2workflow` 链接到 `/opt/skill2workflow/dsh-plugins/skill2workflow`。克隆 `eit-nlp-industry/skill2workflow`，再把这条链接指到克隆目录。
 
-知识库 profile 把 EST 预设链到 `/data/dsh/est_knowledge_base`，把 WeKnora 插件链到 `/opt/deepseek-harness/integrations/weknora`。把这些路径改到运行 `dsh` 的机器上的安装位置。财务和人事预设从 `integrations/feishu-mcp` 启动飞书 MCP。启动管理家目录之前，先在该目录执行 `npm install`。
+知识库 profile 把 EST 预设链到 `/data/dsh/est_knowledge_base`，把 WeKnora 插件链到 `/opt/deepseek-harness/integrations/weknora`。把这些路径改到运行 `dsh` 的机器上的安装位置。财务预设从 `integrations/feishu-mcp` 启动飞书 MCP，使用财务前先在该目录执行 `npm install`。管理 profile 为人事加载 `@deepseek-ai/dsh-feishu`，其 `feishu` 技能和 CLI 路径在整个 profile 中可用。使用人事前，在飞书插件页关联人事应用；业务命令使用 `--as bot`，只需应用凭据，无需用户登录。CLI 使用与终端共享的默认应用配置，MCP 环境变量不会配置 CLI。关联的应用必须有权访问人事多维表格。支持平台和账号设置见[飞书插件](../packages/connector/feishu/README.zh.md)。
+
+智能管理使用 `modes/management-preset` 目录，沿用预设 ID `hr`。人事使用飞书 CLI；旧财务使用 `legacy_finance` MCP 服务和 `FEISHU_APP_ID` / `FEISHU_APP_SECRET`，其 `management-finance-funds` 技能指向原财务账本。独立的财务预设使用 `FEISHU_PRODUCTION_APP_ID` / `FEISHU_PRODUCTION_APP_SECRET` 和新租户账本。两个财务服务均使用仓库内的 MCP 集成，应用凭据不会配置人事 CLI。人事与财务共用 `management-form` / `management-text`，字段、计算和写入规则由各业务技能负责。跨业务操作逐项展示目标与授权，分别报告执行结果。
 
 `test_lyj` 连接 `http://10.37.0.21:8889/mcp/default/` 上的 Hindsight。`failOnStartupError` 为 true，所以这台服务不在时启动会失败。

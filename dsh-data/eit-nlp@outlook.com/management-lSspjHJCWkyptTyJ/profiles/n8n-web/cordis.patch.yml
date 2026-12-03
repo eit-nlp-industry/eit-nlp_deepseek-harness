@@ -5,14 +5,8 @@
   name: "@deepseek-ai/dsh-client-ui-settings-general"
   config:
     welcomeNoticeVersion: 2026-09-28.1
-# 飞书多维表格 MCP 已迁移到「人事管理」预设（bundle @local/dsh-hr-preset），Host 层不再挂载，
-# 因此标准模式恢复出厂状态。不要在这里加回 mcp-feishu-bitable，否则所有预设都会再次带上飞书工具。
+# 飞书 CLI 由 profile 的 @deepseek-ai/dsh-feishu bundle 提供，业务数据源和写入规则由人事技能定义。
 # n8n 托管的 workspace-controller 必须留在最后：写在它后面的插件会在启动清理时被删掉。
-- id: agent-default-model
-  name: "@deepseek-ai/dsh-agent-default-model"
-  config:
-    provider: deepseek-official
-    model: deepseek-v4-pro
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
   config:
@@ -26,3 +20,7 @@
   name: "@deepseek-ai/dsh-api-workspace-controller"
   config:
     documentsDirectory: !!js dshHomePath()
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard

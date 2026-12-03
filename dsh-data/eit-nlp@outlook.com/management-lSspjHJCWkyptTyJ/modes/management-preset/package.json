@@ -1,5 +1,5 @@
 {
-  "name": "@local/dsh-hr-preset",
+  "name": "@local/dsh-management-preset",
   "version": "1.0.0",
   "private": true,
   "type": "module",

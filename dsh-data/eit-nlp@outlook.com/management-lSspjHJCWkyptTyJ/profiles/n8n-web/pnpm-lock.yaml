@@ -8,9 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@deepseek-ai/dsh-feishu':
+        specifier: link:../../../../../packages/connector/feishu
+        version: link:../../../../../packages/connector/feishu
       '@local/dsh-finance-preset':
         specifier: link:../../modes/finance-preset
         version: link:../../modes/finance-preset
-      '@local/dsh-hr-preset':
-        specifier: link:../../modes/hr-preset
-        version: link:../../modes/hr-preset
+      '@local/dsh-management-preset':
+        specifier: link:../../modes/management-preset
+        version: link:../../modes/management-preset

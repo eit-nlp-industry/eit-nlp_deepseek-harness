@@ -3,14 +3,16 @@
   "private": true,
   "dependencies": {
     "@local/dsh-finance-preset": "link:../../modes/finance-preset",
-    "@local/dsh-hr-preset": "link:../../modes/hr-preset"
+    "@local/dsh-management-preset": "link:../../modes/management-preset",
+    "@deepseek-ai/dsh-feishu": "link:../../../../../packages/connector/feishu"
   },
   "dsh": {
     "profile": {
       "bundles": [
         "@deepseek-ai/dsh-base",
         "@deepseek-ai/dsh-web-app",
-        "@local/dsh-hr-preset",
+        "@deepseek-ai/dsh-feishu",
+        "@local/dsh-management-preset",
         "@local/dsh-finance-preset"
       ]
     }

@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-This directory provides the launcher for `@larksuiteoapi/lark-mcp`. The calling preset supplies app credentials from the home environment file.
+The finance preset starts `@larksuiteoapi/lark-mcp` through this directory. App credentials come from `FEISHU_PRODUCTION_APP_ID` and `FEISHU_PRODUCTION_APP_SECRET` in the home environment file.
 
 Install dependencies in this directory.
 

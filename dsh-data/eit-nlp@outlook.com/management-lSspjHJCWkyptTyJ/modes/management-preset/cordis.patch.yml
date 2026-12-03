@@ -1,19 +1,17 @@
-# 人事管理 preset: a full copy of the shipped standard plugin list plus the
-# Feishu Bitable MCP server, so the profile (Host) layer and every other
-# preset stay clean. Sync this list when DSH changes the standard preset.
+# 智能管理：人事使用 profile 的飞书 CLI，旧租户财务使用独立 MCP。
 - insert:
     - id: preset-hr
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: hr
-        name: 人事管理
-        description: 标准模式的全部能力，外加飞书多维表格、飞书单聊和人事制度知识库。编码类任务请用标准模式。
+        name: 智能管理
+        description: 人事与旧租户财务的统一管理：员工、考勤、季度考核自动催办，以及费用报销和项目经费，支持 JSON Render 表单和统计展示。最新版财务账本请使用独立的财务管理预设。编码类任务请用标准模式。
         order: 5
         plugins:
           - id: persona
             name: '@deepseek-ai/dsh-persona'
             config:
-              prefix: You are an HR assistant powered by the {{model}} model. Keep the employee master accurate; send coding work to standard mode. Employee records live only in the HR Feishu base. Do not search the filesystem or run shell commands to find them. Policy, rules, and process questions come from the WeKnora knowledge base; answer those only from tool results. Send a Feishu direct message only when the current user has explicitly authorized that send, or a scheduled prompt already records that authorization.
+              prefix: "You are a management assistant for HR and legacy-tenant finance, powered by {{model}}. Send coding tasks to standard mode. Load the matching hr-* business skill for employee, weekly output, attendance, assessment, or messaging tasks; use the Feishu CLI with --as bot after loading feishu. Load management-finance-funds for expenses, reimbursements, invoices, and project funding; use only its declared base and legacy_finance MCP tools. The separate finance preset owns the new-tenant ledger. Use management-form for render_ui, or management-text for plain text and rendering failures. Policy questions require WeKnora results with document names. For a request spanning HR and finance, identify each target base and proposed action before writes; confirmation covers only the displayed operations. Carry only verified, necessary business facts between domains; resolve account identifiers for the destination app. Track each result separately, stop dependent work on failure or an unknown outcome, and report completed and pending steps without automatic rollback or blind retries. Feishu messages and future scheduled sends require explicit authorization; use hr-notify and hr-quarterly for their scope and follow-up rules."
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
@@ -43,7 +41,7 @@
             name: '@deepseek-ai/dsh-skill-filesystem'
             config:
               customSkillDirs:
-                - !!js dshHomePath('modes/hr-preset/skills')
+                - !!js dshHomePath('modes/management-preset/skills')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
@@ -133,10 +131,30 @@
           - id: tool-plugin-market
             name: '@deepseek-ai/dsh-plugin-market/tools'
             disabled: true
-          - id: mcp-feishu-bitable
+          - id: mcp-weknora
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: weknora
+              transport: streamable-http
+              url: !!js process.env.HR_WEKNORA_MCP_URL
+              headers:
+                Authorization: !!js '`Bearer ${process.env.HR_WEKNORA_MCP_TOKEN}`'
+              clientInstructions: |
+                这是人事制度知识库，只读。制度、规章、流程类问题先查这里再回答，只采用工具返回的原文并带上文档名。
+                员工主档、周产出、月考勤的查询和写入走飞书多维表格，不要在这个知识库里找或改人员记录。
+                问答调用 ask，参数是 question，不是 query；同一话题追问保留返回的 session_id，新话题不要复用。
+                找原文用 search_knowledge；缺的片段再用 grep_chunks 或 read_document。没查到就说明没查到，不要用常识补。
+              toolCallTimeoutMs: 300000
+              failOnStartupError: false
+              reconnect:
+                enabled: true
+                initialDelayMs: 500
+                maxDelayMs: 30000
+                maxAttempts: 10
+          - id: mcp-legacy-finance-bitable
             name: "@deepseek-ai/dsh-mcp-client"
             config:
-              serverName: feishu
+              serverName: legacy_finance
               transport: stdio
               command: node
               args:
@@ -159,34 +177,13 @@
               env:
                 APP_ID: !!js process.env.FEISHU_APP_ID
                 APP_SECRET: !!js process.env.FEISHU_APP_SECRET
-                LARK_TOOLS: preset.base.default,im.v1.message.create
+                LARK_TOOLS: preset.base.default
                 LARK_TOKEN_MODE: tenant_access_token
               clientInstructions: |
-                默认数据库是这一份飞书多维表格，不是其中的某一张数据表。
-                链接 https://fcn901usir4q.feishu.cn/base/CE4Xbin7faAeUPsIepncBBGUnSf?table=tbl3LF4aRXl6MqE6&view=vewQyFJPA0 ，app_token 是 CE4Xbin7faAeUPsIepncBBGUnSf。
-                链接默认打开的数据表是「01 员工主档」，table_id 是 tbl3LF4aRXl6MqE6（视图 vewQyFJPA0）；用户没点名别的数据表时，先查这张。
-                用户没给链接、也没说另一份表时，就用这个 app_token。字段以本轮读到的线上结果为准；需要找其他表时再列出数据表清单并说明有哪些表。不要编造 table_id 或 record_id。
-                只能操作已经把本应用加为协作者的表格。单次写入是一条记录；需要批量时说明当前工具做不到。
-                给员工发飞书用 im.v1.message.create，应用身份，不要传 useUAT。params.receive_id_type 固定 open_id。data.receive_id 用员工主档「员工账号」里的用户 id，data.msg_type 用 text，data.content 是 {"text":"..."} 的 JSON 字符串。员工账号为空就不要发。同一条消息的 data.uuid 在一小时内不要复用到不同正文。权限报错 99991672 时说明缺少发消息权限，不要改用别的方式重试。
+                默认数据库是财务专用的这一份飞书多维表格，不是其中的某一张数据表。
+                链接 https://fcn901usir4q.feishu.cn/base/NnbxbUcP8a439PsErXncrAnkn6c ，app_token 是 NnbxbUcP8a439PsErXncrAnkn6c。
+                财务任务只使用这个 app_token；用户提供其他账本链接时先澄清，属于新租户财务时请切换独立的财务管理预设。表 id 以 management-finance-funds 技能里写明的为准，不要编造 table_id 或 record_id；技能里的 id 读失败时再列出数据表。用户已经点名要记账、查费或看项目时，不必先把全部表名念一遍。字段和单选选项以本轮读到的线上结果为准。
+                这是智能管理的旧租户财务数据源。仅使用 mcp__legacy_finance__ 工具操作此账本；人事数据使用 HR 技能与飞书 CLI，不在这里读写。
+                只能操作已经把本应用加为协作者的表格。导入按技能逐条写入，失败即停并回报已写入条数。
               toolCallTimeoutMs: 60000
               failOnStartupError: false
-          - id: mcp-weknora
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: weknora
-              transport: streamable-http
-              url: !!js process.env.HR_WEKNORA_MCP_URL
-              headers:
-                Authorization: !!js '`Bearer ${process.env.HR_WEKNORA_MCP_TOKEN}`'
-              clientInstructions: |
-                这是人事制度知识库，只读。制度、规章、流程类问题先查这里再回答，只采用工具返回的原文并带上文档名。
-                员工主档、周产出、月考勤的查询和写入走飞书多维表格，不要在这个知识库里找或改人员记录。
-                问答调用 ask，参数是 question，不是 query；同一话题追问保留返回的 session_id，新话题不要复用。
-                找原文用 search_knowledge；缺的片段再用 grep_chunks 或 read_document。没查到就说明没查到，不要用常识补。
-              toolCallTimeoutMs: 300000
-              failOnStartupError: false
-              reconnect:
-                enabled: true
-                initialDelayMs: 500
-                maxDelayMs: 30000
-                maxAttempts: 10

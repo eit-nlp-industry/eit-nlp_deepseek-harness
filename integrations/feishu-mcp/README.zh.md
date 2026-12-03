@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-本目录提供 `@larksuiteoapi/lark-mcp` 启动入口。调用方预设从家目录环境文件传入应用凭据。
+财务预设通过这个目录启动 `@larksuiteoapi/lark-mcp`。应用凭据仍在家目录的 `FEISHU_PRODUCTION_APP_ID` 和 `FEISHU_PRODUCTION_APP_SECRET` 里。
 
 在本目录安装依赖：
 

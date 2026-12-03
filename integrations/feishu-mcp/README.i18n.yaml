@@ -3,5 +3,5 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write integrations/feishu-mcp/README.md
 /feishu-openapi-mcp:
-  en: 022aaaf0b79fc79f
-  zh: de3f4a65ddb60613
+  en: 942308d8ac7e3ffe
+  zh: 21c2e9fa18690ff5
