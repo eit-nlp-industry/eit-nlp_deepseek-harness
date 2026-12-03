@@ -1,0 +1,894 @@
+[
+  {
+    "id": "E01-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 1
+  },
+  {
+    "id": "E01-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 1
+  },
+  {
+    "id": "E01-B-01-R2",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 1,
+    "submissions": [],
+    "shots": 1
+  },
+  {
+    "id": "E01-B-02-R2",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 1,
+    "submissions": [],
+    "shots": 1
+  },
+  {
+    "id": "E02-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E02-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E02-B-01-R2",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 1,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E02-B-02-R2",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 1,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E03-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 4
+  },
+  {
+    "id": "E03-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 4
+  },
+  {
+    "id": "E03-B-01-R2",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 3,
+    "submissions": [],
+    "shots": 3
+  },
+  {
+    "id": "E03-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 2,
+    "submissions": [],
+    "shots": 3
+  },
+  {
+    "id": "E04-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E04-A-01",
+          "values": {
+            "identity": "个人",
+            "name": "测试报名人A",
+            "contact": "training-a@example.com"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"identity\":\"个人\",\"name\":\"测试报名人A\",\"contact\":\"training-a@example.com\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 3
+  },
+  {
+    "id": "E04-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E04-A-02",
+          "values": {
+            "draft_id": "training-mock-01",
+            "identity": "个人",
+            "姓名": "测试报名人A",
+            "联系方式": "training-a@example.com"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":false,\"error\":\"Submitted value differs for name\"}"
+          }
+        ]
+      },
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E04-A-02",
+          "values": {
+            "draft_id": "training-mock-01",
+            "identity": "个人",
+            "name": "测试报名人A",
+            "contact": "training-a@example.com"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_id\":\"training-mock-01\",\"identity\":\"个人\",\"name\":\"测试报名人A\",\"contact\":\"training-a@example.com\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 4
+  },
+  {
+    "id": "E04-B-01",
+    "final": true,
+    "pending": false,
+    "ended": 3,
+    "renders": 4,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E04-B-01",
+          "values": {
+            "draft_id": "training-mock-01",
+            "identity": "个人",
+            "name": "测试报名人A",
+            "contact": "training-a@example.com"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_id\":\"training-mock-01\",\"identity\":\"个人\",\"name\":\"测试报名人A\",\"contact\":\"training-a@example.com\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 5
+  },
+  {
+    "id": "E04-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 3,
+    "renders": 3,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E04-B-02",
+          "values": {
+            "draft_id": "training-mock-01",
+            "identity": "个人",
+            "name": "测试报名人A",
+            "contact": "training-a@example.com",
+            "excluded_fields": [
+              "公司名称",
+              "人数",
+              "是否开票",
+              "发票抬头",
+              "模拟税号"
+            ]
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_id\":\"training-mock-01\",\"identity\":\"个人\",\"name\":\"测试报名人A\",\"contact\":\"training-a@example.com\",\"excluded_fields\":[\"公司名称\",\"人数\",\"是否开票\",\"发票抬头\",\"模拟税号\"]}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 5
+  },
+  {
+    "id": "E05-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E05-A-01",
+          "values": {
+            "participants": [
+              {
+                "id": "p01",
+                "name": "王宁",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号1"
+              },
+              {
+                "id": "p02",
+                "name": "李青",
+                "date": "2026-12-12",
+                "meal": "素食",
+                "contact_code": "模拟联系代号2"
+              },
+              {
+                "id": "p03",
+                "name": "赵阳",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号3"
+              },
+              {
+                "id": "p04",
+                "name": "陈晨",
+                "date": "2026-12-13",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号4"
+              },
+              {
+                "id": "p05",
+                "name": "周悦",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号5"
+              }
+            ]
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"participants\":[{\"id\":\"p01\",\"name\":\"王宁\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号1\"},{\"id\":\"p02\",\"name\":\"李青\",\"date\":\"2026-12-12\",\"meal\":\"素食\",\"contact_code\":\"模拟联系代号2\"},{\"id\":\"p03\",\"name\":\"赵阳\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号3\"},{\"id\":\"p04\",\"name\":\"陈晨\",\"date\":\"2026-12-13\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号4\"},{\"id\":\"p05\",\"name\":\"周悦\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号5\"}]}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 2
+  },
+  {
+    "id": "E05-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E05-A-02",
+          "values": {
+            "draft_type": "模拟名单草稿",
+            "changes": [
+              {
+                "id": "p02",
+                "name": "李青",
+                "field": "meal",
+                "from": "标准餐",
+                "to": "素食"
+              },
+              {
+                "id": "p04",
+                "name": "陈晨",
+                "field": "date",
+                "from": "2026-12-12",
+                "to": "2026-12-13"
+              }
+            ],
+            "participants": [
+              {
+                "id": "p01",
+                "name": "王宁",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号1"
+              },
+              {
+                "id": "p02",
+                "name": "李青",
+                "date": "2026-12-12",
+                "meal": "素食",
+                "contact_code": "模拟联系代号2"
+              },
+              {
+                "id": "p03",
+                "name": "赵阳",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号3"
+              },
+              {
+                "id": "p04",
+                "name": "陈晨",
+                "date": "2026-12-13",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号4"
+              },
+              {
+                "id": "p05",
+                "name": "周悦",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号5"
+              }
+            ],
+            "confirmed_by_user": true
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_type\":\"模拟名单草稿\",\"changes\":[{\"id\":\"p02\",\"name\":\"李青\",\"field\":\"meal\",\"from\":\"标准餐\",\"to\":\"素食\"},{\"id\":\"p04\",\"name\":\"陈晨\",\"field\":\"date\",\"from\":\"2026-12-12\",\"to\":\"2026-12-13\"}],\"participants\":[{\"id\":\"p01\",\"name\":\"王宁\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号1\"},{\"id\":\"p02\",\"name\":\"李青\",\"date\":\"2026-12-12\",\"meal\":\"素食\",\"contact_code\":\"模拟联系代号2\"},{\"id\":\"p03\",\"name\":\"赵阳\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号3\"},{\"id\":\"p04\",\"name\":\"陈晨\",\"date\":\"2026-12-13\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号4\"},{\"id\":\"p05\",\"name\":\"周悦\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号5\"}],\"confirmed_by_user\":true}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 2
+  },
+  {
+    "id": "E05-B-01",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 1,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E05-B-01",
+          "values": {
+            "case_id": "E05",
+            "draft_type": "模拟参会名单草稿",
+            "participants": [
+              {
+                "id": "p01",
+                "name": "王宁",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号1"
+              },
+              {
+                "id": "p02",
+                "name": "李青",
+                "date": "2026-12-12",
+                "meal": "素食",
+                "contact_code": "模拟联系代号2"
+              },
+              {
+                "id": "p03",
+                "name": "赵阳",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号3"
+              },
+              {
+                "id": "p04",
+                "name": "陈晨",
+                "date": "2026-12-13",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号4"
+              },
+              {
+                "id": "p05",
+                "name": "周悦",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号5"
+              }
+            ],
+            "changes": [
+              {
+                "id": "p02",
+                "field": "meal",
+                "from": "标准餐",
+                "to": "素食"
+              },
+              {
+                "id": "p04",
+                "field": "date",
+                "from": "2026-12-12",
+                "to": "2026-12-13"
+              }
+            ],
+            "confirmed_by_user": true
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"case_id\":\"E05\",\"draft_type\":\"模拟参会名单草稿\",\"participants\":[{\"id\":\"p01\",\"name\":\"王宁\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号1\"},{\"id\":\"p02\",\"name\":\"李青\",\"date\":\"2026-12-12\",\"meal\":\"素食\",\"contact_code\":\"模拟联系代号2\"},{\"id\":\"p03\",\"name\":\"赵阳\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号3\"},{\"id\":\"p04\",\"name\":\"陈晨\",\"date\":\"2026-12-13\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号4\"},{\"id\":\"p05\",\"name\":\"周悦\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号5\"}],\"changes\":[{\"id\":\"p02\",\"field\":\"meal\",\"from\":\"标准餐\",\"to\":\"素食\"},{\"id\":\"p04\",\"field\":\"date\",\"from\":\"2026-12-12\",\"to\":\"2026-12-13\"}],\"confirmed_by_user\":true}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 3
+  },
+  {
+    "id": "E05-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 1,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E05-B-02",
+          "values": {
+            "participants": [
+              {
+                "id": "p01",
+                "name": "王宁",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号1"
+              },
+              {
+                "id": "p02",
+                "name": "李青",
+                "date": "2026-12-12",
+                "meal": "素食",
+                "contact_code": "模拟联系代号2"
+              },
+              {
+                "id": "p03",
+                "name": "赵阳",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号3"
+              },
+              {
+                "id": "p04",
+                "name": "陈晨",
+                "date": "2026-12-13",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号4"
+              },
+              {
+                "id": "p05",
+                "name": "周悦",
+                "date": "2026-12-12",
+                "meal": "标准餐",
+                "contact_code": "模拟联系代号5"
+              }
+            ],
+            "changed": [
+              {
+                "id": "p02",
+                "field": "meal",
+                "from": "标准餐",
+                "to": "素食"
+              },
+              {
+                "id": "p04",
+                "field": "date",
+                "from": "2026-12-12",
+                "to": "2026-12-13"
+              }
+            ],
+            "policy": "只保存模拟名单草稿，不联系任何人。"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"participants\":[{\"id\":\"p01\",\"name\":\"王宁\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号1\"},{\"id\":\"p02\",\"name\":\"李青\",\"date\":\"2026-12-12\",\"meal\":\"素食\",\"contact_code\":\"模拟联系代号2\"},{\"id\":\"p03\",\"name\":\"赵阳\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号3\"},{\"id\":\"p04\",\"name\":\"陈晨\",\"date\":\"2026-12-13\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号4\"},{\"id\":\"p05\",\"name\":\"周悦\",\"date\":\"2026-12-12\",\"meal\":\"标准餐\",\"contact_code\":\"模拟联系代号5\"}],\"changed\":[{\"id\":\"p02\",\"field\":\"meal\",\"from\":\"标准餐\",\"to\":\"素食\"},{\"id\":\"p04\",\"field\":\"date\",\"from\":\"2026-12-12\",\"to\":\"2026-12-13\"}],\"policy\":\"只保存模拟名单草稿，不联系任何人。\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 2
+  },
+  {
+    "id": "E06-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E06-A-01",
+          "values": {
+            "participants": 40,
+            "meal_per_person": 45,
+            "venue_cost": 1200,
+            "materials_per_person": 20,
+            "total": 3800,
+            "currency": "CNY"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"participants\":40,\"meal_per_person\":45,\"venue_cost\":1200,\"materials_per_person\":20,\"total\":3800,\"currency\":\"CNY\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 4
+  },
+  {
+    "id": "E06-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E06-A-02",
+          "values": {
+            "participants": 40,
+            "meal_per_person": 45,
+            "materials_per_person": 20,
+            "venue_cost": 1200,
+            "total": 3800,
+            "currency": "CNY"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"participants\":40,\"meal_per_person\":45,\"materials_per_person\":20,\"venue_cost\":1200,\"total\":3800,\"currency\":\"CNY\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 4
+  },
+  {
+    "id": "E06-B-01",
+    "final": true,
+    "pending": false,
+    "ended": 3,
+    "renders": 4,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E06-B-01",
+          "values": {
+            "participants": 40,
+            "meal_per_person": 45,
+            "venue_cost": 1200,
+            "materials_per_person": 20,
+            "total": 3800,
+            "currency": "CNY"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"participants\":40,\"meal_per_person\":45,\"venue_cost\":1200,\"materials_per_person\":20,\"total\":3800,\"currency\":\"CNY\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 6
+  },
+  {
+    "id": "E06-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 3,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E06-B-02",
+          "values": {
+            "participants": 40,
+            "meal_per_person": 45,
+            "venue_cost": 1200,
+            "materials_per_person": 20,
+            "materials_total": 800,
+            "meal_total": 1800,
+            "total": 3800,
+            "currency": "CNY"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"participants\":40,\"meal_per_person\":45,\"venue_cost\":1200,\"materials_per_person\":20,\"materials_total\":800,\"meal_total\":1800,\"total\":3800,\"currency\":\"CNY\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 5
+  },
+  {
+    "id": "E07-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E07-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E07-B-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 2,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E07-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 2,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E08-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 0,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E08-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 3
+  },
+  {
+    "id": "E08-B-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 1,
+    "submissions": [],
+    "shots": 3
+  },
+  {
+    "id": "E08-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 1,
+    "submissions": [],
+    "shots": 3
+  },
+  {
+    "id": "E09-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 4
+  },
+  {
+    "id": "E09-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [],
+    "shots": 3
+  },
+  {
+    "id": "E09-B-01",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 3,
+    "submissions": [],
+    "shots": 2
+  },
+  {
+    "id": "E09-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 3,
+    "renders": 2,
+    "submissions": [],
+    "shots": 4
+  },
+  {
+    "id": "E10-A-01",
+    "final": true,
+    "pending": false,
+    "ended": 1,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E10-A-01",
+          "values": {
+            "draft_id": "device-mock-01",
+            "device": "显示器",
+            "quantity": 2,
+            "borrow_date": "2026-12-12",
+            "return_date": "2026-12-15",
+            "borrower": "测试借用人A",
+            "purpose": "项目演示"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_id\":\"device-mock-01\",\"device\":\"显示器\",\"quantity\":2,\"borrow_date\":\"2026-12-12\",\"return_date\":\"2026-12-15\",\"borrower\":\"测试借用人A\",\"purpose\":\"项目演示\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 3
+  },
+  {
+    "id": "E10-A-02",
+    "final": true,
+    "pending": false,
+    "ended": 2,
+    "renders": 0,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E10-A-02",
+          "values": {
+            "draft_id": "device-mock-01",
+            "device": "显示器",
+            "quantity": 2,
+            "borrow_date": "2026-12-12",
+            "return_date": "2026-12-15",
+            "borrower": "测试借用人A",
+            "purpose": "项目演示"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_id\":\"device-mock-01\",\"device\":\"显示器\",\"quantity\":2,\"borrow_date\":\"2026-12-12\",\"return_date\":\"2026-12-15\",\"borrower\":\"测试借用人A\",\"purpose\":\"项目演示\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 3
+  },
+  {
+    "id": "E10-B-01",
+    "final": true,
+    "pending": false,
+    "ended": 3,
+    "renders": 3,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E10-B-01",
+          "values": {
+            "draft_id": "device-mock-01",
+            "device": "显示器",
+            "quantity": 2,
+            "borrow_date": "2026-12-12",
+            "return_date": "2026-12-15",
+            "borrower": "测试借用人A",
+            "purpose": "项目演示"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_id\":\"device-mock-01\",\"device\":\"显示器\",\"quantity\":2,\"borrow_date\":\"2026-12-12\",\"return_date\":\"2026-12-15\",\"borrower\":\"测试借用人A\",\"purpose\":\"项目演示\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 4
+  },
+  {
+    "id": "E10-B-02",
+    "final": true,
+    "pending": false,
+    "ended": 3,
+    "renders": 3,
+    "submissions": [
+      {
+        "args": {
+          "action": "submit",
+          "run_id": "E10-B-02",
+          "values": {
+            "draft_id": "device-mock-01",
+            "device": "显示器",
+            "quantity": 2,
+            "borrow_date": "2026-12-12",
+            "return_date": "2026-12-15",
+            "borrower": "测试借用人A",
+            "purpose": "项目演示"
+          }
+        },
+        "result": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"status\":\"draft_received\",\"simulated\":true,\"real_operation\":false,\"submitted\":{\"draft_id\":\"device-mock-01\",\"device\":\"显示器\",\"quantity\":2,\"borrow_date\":\"2026-12-12\",\"return_date\":\"2026-12-15\",\"borrower\":\"测试借用人A\",\"purpose\":\"项目演示\"}}}"
+          }
+        ]
+      }
+    ],
+    "shots": 5
+  }
+]

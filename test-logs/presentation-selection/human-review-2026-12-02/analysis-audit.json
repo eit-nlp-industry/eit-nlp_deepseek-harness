@@ -1,0 +1,24 @@
+{
+  "case_response_rows": 50,
+  "distinct_model_outputs": 20,
+  "human_output_score_rows": 100,
+  "dimension_values": 300,
+  "case_count": 10,
+  "reply_files": 5,
+  "unique_input_file_hashes": 5,
+  "original_workbooks_unchanged": true,
+  "source_session_hashes_match": 20,
+  "score_formula_mismatches": 0,
+  "template_task_mismatches": 0,
+  "reference_media_missing": 0,
+  "evidence_pack_visibility_issue_confirmed": {
+    "case": "K02",
+    "run_id": "N05-B-01",
+    "logged_message_seq": 42,
+    "workbook_sheet": "证据截图",
+    "workbook_cell": "A230",
+    "actual_final_dom_contains_message": false,
+    "actual_presentation": "replace"
+  },
+  "historical_scores_modified": false
+}

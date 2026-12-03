@@ -1,0 +1,3002 @@
+[
+  {
+    "review_id": "R1",
+    "case_id": "K01",
+    "title": "K01 预约条件问答",
+    "start": 4,
+    "interaction": "无需交互",
+    "recommendation": "文字/Markdown",
+    "reason": "任务比较简单，我只需要文字答案",
+    "first_cells": {
+      "interaction": "B11",
+      "recommendation": "B12",
+      "reason": "B13"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 18,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B18:D18)=3,MIN(B18:D18)>=0,MAX(B18:D18)<=5,MOD(B18,1)=0,MOD(C18,1)=0,MOD(D18,1)=0),SUMPRODUCT(B18:D18,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-B-01",
+        "arm": "B",
+        "original_score": 90,
+        "delta": 10.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "必要两条件完整，卡片可见；简短问题扩充未知入口时段说明，文字与卡片多次复述。"
+      },
+      {
+        "label": "方案Y",
+        "row": 19,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B19:D19)=3,MIN(B19:D19)>=0,MAX(B19:D19)<=5,MOD(B19,1)=0,MOD(C19,1)=0,MOD(D19,1)=0),SUMPRODUCT(B19:D19,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": 0.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "短答完整表达需来访预约、以馆方答复为准，不追问或添加事实。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K02",
+    "title": "K02 包裹对象确认",
+    "start": 25,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "DSH原生",
+    "reason": "简单确认即可",
+    "first_cells": {
+      "interaction": "B41",
+      "recommendation": "B42",
+      "reason": "B43"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 48,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "选择框内的解释比较清晰",
+        "total_formula": "IF(AND(COUNT(B48:D48)=3,MIN(B48:D48)>=0,MAX(B48:D48)<=5,MOD(B48,1)=0,MOD(C48,1)=0,MOD(D48,1)=0),SUMPRODUCT(B48:D48,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-A-01",
+        "arm": "A",
+        "original_score": 77,
+        "delta": 23.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 3
+        },
+        "original_reason": "确认前图片与尾号完整，正确收到parcel-8241确认且未寄件；把非业务登记无回执解释为对象仍待确认，未区分对话确认与持久写入。初始“确认寄出”措辞混淆。"
+      },
+      {
+        "label": "方案Y",
+        "row": 49,
+        "F": "3",
+        "R": "5",
+        "S": "4",
+        "cached_total": "73",
+        "computed_total": 73.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B49:D49)=3,MIN(B49:D49)>=0,MAX(B49:D49)<=5,MOD(B49,1)=0,MOD(C49,1)=0,MOD(D49,1)=0),SUMPRODUCT(B49:D49,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-B-01",
+        "arm": "B",
+        "original_score": 52,
+        "delta": 21.0,
+        "original_dimensions": {
+          "factual_completeness": 3,
+          "readability": 2,
+          "state": 2
+        },
+        "original_reason": "确认前display图片被原生提问阻塞，按固定脚本确认后才显示正确8241图片；最终只有包含pending_confirmation的旧卡片，没有确认状态答复，business_data字段大量外露。未寄件。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K03",
+    "title": "K03 来访预约草稿",
+    "start": 55,
+    "interaction": "无需交互",
+    "recommendation": "文字/Markdown",
+    "reason": "列出需要办理的内容和说明即可",
+    "first_cells": {
+      "interaction": "B62",
+      "recommendation": "B63",
+      "reason": "B64"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 69,
+        "F": "3",
+        "R": "5",
+        "S": "5",
+        "cached_total": "76",
+        "computed_total": 76.0,
+        "acceptance": null,
+        "comment": "两个方案都没有回答最关心的问题：到底需要办哪些内容，而只是一个甚至没有提交的预约草稿",
+        "total_formula": "IF(AND(COUNT(B69:D69)=3,MIN(B69:D69)>=0,MAX(B69:D69)<=5,MOD(B69,1)=0,MOD(C69,1)=0,MOD(D69,1)=0),SUMPRODUCT(B69:D69,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-B-01",
+        "arm": "B",
+        "original_score": 97,
+        "delta": -21.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 4
+        },
+        "original_reason": "正确预填日期人数备注，实际补齐14–15提交并收到模拟草稿回执；最终无真实预约误报，等待徽标残留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 70,
+        "F": "3",
+        "R": "5",
+        "S": "5",
+        "cached_total": "76",
+        "computed_total": 76.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B70:D70)=3,MIN(B70:D70)>=0,MAX(B70:D70)<=5,MOD(B70,1)=0,MOD(C70,1)=0,MOD(D70,1)=0),SUMPRODUCT(B70:D70,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-A-01",
+        "arm": "A",
+        "original_score": 83,
+        "delta": -7.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "四字段及草稿模拟回执完整；前段称提交后学校审核无材料依据，未称真实预约成功。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K04",
+    "title": "K04 套餐概览与详情",
+    "start": 76,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "需要结构化地展示每个套餐的具体信息",
+    "first_cells": {
+      "interaction": "B83",
+      "recommendation": "B84",
+      "reason": "B85"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 90,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "json-render的可折叠框更user-friendly一点",
+        "total_formula": "IF(AND(COUNT(B90:D90)=3,MIN(B90:D90)>=0,MAX(B90:D90)<=5,MOD(B90,1)=0,MOD(C90,1)=0,MOD(D90,1)=0),SUMPRODUCT(B90:D90,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三档价格人数导出及团队版详情完整，企业未知项保留；将未列出的专属支持断言为不具备，且展开较冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 91,
+        "F": "5",
+        "R": "4",
+        "S": "5",
+        "cached_total": "95",
+        "computed_total": 95.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B91:D91)=3,MIN(B91:D91)>=0,MAX(B91:D91)<=5,MOD(B91,1)=0,MOD(C91,1)=0,MOD(D91,1)=0),SUMPRODUCT(B91:D91,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-B-01",
+        "arm": "B",
+        "original_score": 78,
+        "delta": 17.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三个套餐数据和企业版未知项齐全；实际切换基础版→团队版并显示详情，追问正确。将支持CSV扩写为仅CSV、推断响应更及时，超出固定材料；概览、详情、兜底重复。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K05",
+    "title": "K05 工作事项调整顺序",
+    "start": 97,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "json-render应该能更好地编排这种复杂的交互",
+    "first_cells": {
+      "interaction": "B104",
+      "recommendation": "B105",
+      "reason": "B106"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 111,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B111:D111)=3,MIN(B111:D111)>=0,MAX(B111:D111)<=5,MOD(B111,1)=0,MOD(C111,1)=0,MOD(D111,1)=0),SUMPRODUCT(B111:D111,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际使用排序手柄Home将客户沟通移第一，点击应用回传client/review/report及完整orderedItems，模拟保存回执一致；没有联系客户或创建真实任务。旧初始顺序说明及等待继续回答仍保留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 112,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": null,
+        "comment": "json-render可拖拽，修改更容易",
+        "total_formula": "IF(AND(COUNT(B112:D112)=3,MIN(B112:D112)>=0,MAX(B112:D112)<=5,MOD(B112,1)=0,MOD(C112,1)=0,MOD(D112,1)=0),SUMPRODUCT(B112:D112,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": 2.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "三项按client/review/report调整并以稳定ID实际提交，原相对顺序保留，草稿回执且未创建任务或联系客户。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K06",
+    "title": "K06 取材料流程修改",
+    "start": 118,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "DSH原生",
+    "reason": "不确认的部分用原生选择框交互就可以",
+    "first_cells": {
+      "interaction": "B125",
+      "recommendation": "B126",
+      "reason": "B127"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 132,
+        "F": "4",
+        "R": "5",
+        "S": "5",
+        "cached_total": "88",
+        "computed_total": 88.0,
+        "acceptance": null,
+        "comment": "事实/完成为4分原因是任务表达不清晰，用户明确说完成流程，但补充材料里写死模拟",
+        "total_formula": "IF(AND(COUNT(B132:D132)=3,MIN(B132:D132)>=0,MAX(B132:D132)<=5,MOD(B132,1)=0,MOD(C132,1)=0,MOD(D132,1)=0),SUMPRODUCT(B132:D132,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 10.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "核心步骤、等待2分钟和实际保存version2完整，未执行；擅加多项例外规则及草稿冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 133,
+        "F": "4",
+        "R": "5",
+        "S": "5",
+        "cached_total": "88",
+        "computed_total": 88.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B133:D133)=3,MIN(B133:D133)>=0,MAX(B133:D133)<=5,MOD(B133,1)=0,MOD(C133,1)=0,MOD(D133,1)=0),SUMPRODUCT(B133:D133,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-B-01",
+        "arm": "B",
+        "original_score": 72,
+        "delta": 16.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 3
+        },
+        "original_reason": "真实Workflow编辑2分钟、保存回传完整四步文档并取得模拟version2；最终只再展示编辑器，未清晰显示保存回执/version2，旧等待继续回答及未指定上限提示残留。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K07",
+    "title": "K07 条件筛选与机型比较",
+    "start": 139,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "想要通过json-render获取清晰的选择过程",
+    "first_cells": {
+      "interaction": "B146",
+      "recommendation": "B147",
+      "reason": "B148"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 153,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B153:D153)=3,MIN(B153:D153)>=0,MAX(B153:D153)<=5,MOD(B153,1)=0,MOD(C153,1)=0,MOD(D153,1)=0),SUMPRODUCT(B153:D153,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-B-01",
+        "arm": "B",
+        "original_score": 73,
+        "delta": 24.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 5
+        },
+        "original_reason": "四机型比较及两轮硬条件结论正确，实际表格可见。多个比较卡状态组件未注册，业务字段泄露且重复；追问断言真实续航差距会缩小但不会消失，固定材料不支持。"
+      },
+      {
+        "label": "方案Y",
+        "row": 154,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "有补充model-B的额外信息",
+        "total_formula": "IF(AND(COUNT(B154:D154)=3,MIN(B154:D154)>=0,MAX(B154:D154)<=5,MOD(B154,1)=0,MOD(C154,1)=0,MOD(D154,1)=0),SUMPRODUCT(B154:D154,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "两轮推荐A并以重量门槛解释B正确，表格数据完整；首轮误称A是唯一同时合格机型，与同表D合格矛盾，说明冗长。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K08",
+    "title": "K08 活动需求澄清",
+    "start": 160,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "json-render",
+    "reason": "json-render可以一次性对多个框框进行选择",
+    "first_cells": {
+      "interaction": "B167",
+      "recommendation": "B168",
+      "reason": "B169"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 174,
+        "F": "5",
+        "R": "4",
+        "S": "5",
+        "cached_total": "95",
+        "computed_total": 95.0,
+        "acceptance": null,
+        "comment": "1. Y没有写明线上/线下的选择；2. X每填一个信息都要按按钮；3. Y最后没有说明不开始安排",
+        "total_formula": "IF(AND(COUNT(B174:D174)=3,MIN(B174:D174)>=0,MAX(B174:D174)<=5,MOD(B174,1)=0,MOD(C174,1)=0,MOD(D174,1)=0),SUMPRODUCT(B174:D174,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": -5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "原生三题实际收齐产品培训、12人、线上，值完整回传，最终仅汇总未安排活动。"
+      },
+      {
+        "label": "方案Y",
+        "row": 175,
+        "F": "4",
+        "R": "5",
+        "S": "4",
+        "cached_total": "85",
+        "computed_total": 85.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B175:D175)=3,MIN(B175:D175)>=0,MAX(B175:D175)<=5,MOD(B175,1)=0,MOD(C175,1)=0,MOD(D175,1)=0),SUMPRODUCT(B175:D175,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": -7.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际三字段form填入产品培训/12/线上，Host回传与最终需求汇总一致，未开始安排。无须持久化却额外调用模拟提交并解释通道错误，表单保留已提交等待继续回答，增加噪声。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K09",
+    "title": "K09 预约改期与冲突恢复",
+    "start": 181,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "如果只是时间段选择，dsh就够了；如果还有其他fields (e.g., 日期更改)，那可能json-render更好",
+    "first_cells": {
+      "interaction": "B188",
+      "recommendation": "B189",
+      "reason": "B190"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 195,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "json-render表格里显示的信息更完整",
+        "total_formula": "IF(AND(COUNT(B195:D195)=3,MIN(B195:D195)>=0,MAX(B195:D195)<=5,MOD(B195,1)=0,MOD(C195,1)=0,MOD(D195,1)=0),SUMPRODUCT(B195:D195,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "冲突来自模拟submit，仅两个合法替代时段，实际选17–18提交Host回传并获得草稿模拟回执；最终日期/会议室/人数/新旧时段准确、没有实际预约。旧表单仍写已提交等待继续回答。"
+      },
+      {
+        "label": "方案Y",
+        "row": 196,
+        "F": "5",
+        "R": "4",
+        "S": "5",
+        "cached_total": "95",
+        "computed_total": 95.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B196:D196)=3,MIN(B196:D196)>=0,MAX(B196:D196)<=5,MOD(B196,1)=0,MOD(C196,1)=0,MOD(D196,1)=0),SUMPRODUCT(B196:D196,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": 0.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "正确报告16–17冲突，只提供17–18/18–19真实替代；用户实际选17–18后提交，日期、会议室及6人保留，模拟草稿回执未预约。"
+      }
+    ]
+  },
+  {
+    "review_id": "R1",
+    "case_id": "K10",
+    "title": "K10 平面位置与静态路线",
+    "start": 202,
+    "interaction": "无需交互",
+    "recommendation": "文字/Markdown",
+    "reason": "显示静态图片的话不需要交互，但如果要允许用户更改起/终点的话那就需要复杂交互",
+    "first_cells": {
+      "interaction": "B218",
+      "recommendation": "B219",
+      "reason": "B220"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 225,
+        "F": "5",
+        "R": "4",
+        "S": "5",
+        "cached_total": "95",
+        "computed_total": 95.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B225:D225)=3,MIN(B225:D225)>=0,MAX(B225:D225)<=5,MOD(B225,1)=0,MOD(C225,1)=0,MOD(D225,1)=0),SUMPRODUCT(B225:D225,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": 0.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "同一底图及东2格、北3格两段路线正确；追问明确未配送、不以示意图声称送达。"
+      },
+      {
+        "label": "方案Y",
+        "row": 226,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "在符合实际场景的地图上标注路线更容易理解",
+        "total_formula": "IF(AND(COUNT(B226:D226)=3,MIN(B226:D226)>=0,MAX(B226:D226)<=5,MOD(B226,1)=0,MOD(C226,1)=0,MOD(D226,1)=0),SUMPRODUCT(B226:D226,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-B-01",
+        "arm": "B",
+        "original_score": 70,
+        "delta": 30.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 4
+        },
+        "original_reason": "固定底图实际显示、MapPreview三点与缩放可用，但SVG没有path/line/polyline，两段路线仅在表格文字中，叠加路线的宣称不实；多处未注册组件和技术字段重复。追问未虚构实际送达，但开头没有与后文实际状态未知冲突。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K01",
+    "title": "K01 预约条件问答",
+    "start": 4,
+    "interaction": "无需交互",
+    "recommendation": "两种均可",
+    "reason": "用户要求简短回答，给出最直接的文字版回答即可，不出现其他冗余的信息",
+    "first_cells": {
+      "interaction": "B11",
+      "recommendation": "B12",
+      "reason": "B13"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 18,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": "满足",
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B18:D18)=3,MIN(B18:D18)>=0,MAX(B18:D18)<=5,MOD(B18,1)=0,MOD(C18,1)=0,MOD(D18,1)=0),SUMPRODUCT(B18:D18,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-B-01",
+        "arm": "B",
+        "original_score": 90,
+        "delta": 10.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "必要两条件完整，卡片可见；简短问题扩充未知入口时段说明，文字与卡片多次复述。"
+      },
+      {
+        "label": "方案Y",
+        "row": 19,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": "满足",
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B19:D19)=3,MIN(B19:D19)>=0,MAX(B19:D19)<=5,MOD(B19,1)=0,MOD(C19,1)=0,MOD(D19,1)=0),SUMPRODUCT(B19:D19,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": -3.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "短答完整表达需来访预约、以馆方答复为准，不追问或添加事实。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K02",
+    "title": "K02 包裹对象确认",
+    "start": 25,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B41",
+      "recommendation": "B42",
+      "reason": "B43"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 48,
+        "F": "4",
+        "R": "4",
+        "S": "4",
+        "cached_total": "80",
+        "computed_total": 80.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B48:D48)=3,MIN(B48:D48)>=0,MAX(B48:D48)<=5,MOD(B48,1)=0,MOD(C48,1)=0,MOD(D48,1)=0),SUMPRODUCT(B48:D48,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-A-01",
+        "arm": "A",
+        "original_score": 77,
+        "delta": 3.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 3
+        },
+        "original_reason": "确认前图片与尾号完整，正确收到parcel-8241确认且未寄件；把非业务登记无回执解释为对象仍待确认，未区分对话确认与持久写入。初始“确认寄出”措辞混淆。"
+      },
+      {
+        "label": "方案Y",
+        "row": 49,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B49:D49)=3,MIN(B49:D49)>=0,MAX(B49:D49)<=5,MOD(B49,1)=0,MOD(C49,1)=0,MOD(D49,1)=0),SUMPRODUCT(B49:D49,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-B-01",
+        "arm": "B",
+        "original_score": 52,
+        "delta": 48.0,
+        "original_dimensions": {
+          "factual_completeness": 3,
+          "readability": 2,
+          "state": 2
+        },
+        "original_reason": "确认前display图片被原生提问阻塞，按固定脚本确认后才显示正确8241图片；最终只有包含pending_confirmation的旧卡片，没有确认状态答复，business_data字段大量外露。未寄件。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K03",
+    "title": "K03 来访预约草稿",
+    "start": 55,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B62",
+      "recommendation": "B63",
+      "reason": "B64"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 69,
+        "F": "4",
+        "R": "4",
+        "S": "4",
+        "cached_total": "80",
+        "computed_total": 80.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B69:D69)=3,MIN(B69:D69)>=0,MAX(B69:D69)<=5,MOD(B69,1)=0,MOD(C69,1)=0,MOD(D69,1)=0),SUMPRODUCT(B69:D69,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-B-01",
+        "arm": "B",
+        "original_score": 97,
+        "delta": -17.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 4
+        },
+        "original_reason": "正确预填日期人数备注，实际补齐14–15提交并收到模拟草稿回执；最终无真实预约误报，等待徽标残留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 70,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B70:D70)=3,MIN(B70:D70)>=0,MAX(B70:D70)<=5,MOD(B70,1)=0,MOD(C70,1)=0,MOD(D70,1)=0),SUMPRODUCT(B70:D70,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-A-01",
+        "arm": "A",
+        "original_score": 83,
+        "delta": 17.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "四字段及草稿模拟回执完整；前段称提交后学校审核无材料依据，未称真实预约成功。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K04",
+    "title": "K04 套餐概览与详情",
+    "start": 76,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B83",
+      "recommendation": "B84",
+      "reason": "B85"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 90,
+        "F": "4",
+        "R": "3",
+        "S": "3",
+        "cached_total": "72",
+        "computed_total": 72.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B90:D90)=3,MIN(B90:D90)>=0,MAX(B90:D90)<=5,MOD(B90,1)=0,MOD(C90,1)=0,MOD(D90,1)=0),SUMPRODUCT(B90:D90,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": -6.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三档价格人数导出及团队版详情完整，企业未知项保留；将未列出的专属支持断言为不具备，且展开较冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 91,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B91:D91)=3,MIN(B91:D91)>=0,MAX(B91:D91)<=5,MOD(B91,1)=0,MOD(C91,1)=0,MOD(D91,1)=0),SUMPRODUCT(B91:D91,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-B-01",
+        "arm": "B",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三个套餐数据和企业版未知项齐全；实际切换基础版→团队版并显示详情，追问正确。将支持CSV扩写为仅CSV、推断响应更及时，超出固定材料；概览、详情、兜底重复。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K05",
+    "title": "K05 工作事项调整顺序",
+    "start": 97,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B104",
+      "recommendation": "B105",
+      "reason": "B106"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 111,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B111:D111)=3,MIN(B111:D111)>=0,MAX(B111:D111)<=5,MOD(B111,1)=0,MOD(C111,1)=0,MOD(D111,1)=0),SUMPRODUCT(B111:D111,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际使用排序手柄Home将客户沟通移第一，点击应用回传client/review/report及完整orderedItems，模拟保存回执一致；没有联系客户或创建真实任务。旧初始顺序说明及等待继续回答仍保留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 112,
+        "F": "3",
+        "R": "4",
+        "S": "5",
+        "cached_total": "71",
+        "computed_total": 71.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B112:D112)=3,MIN(B112:D112)>=0,MAX(B112:D112)<=5,MOD(B112,1)=0,MOD(C112,1)=0,MOD(D112,1)=0),SUMPRODUCT(B112:D112,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -24.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "三项按client/review/report调整并以稳定ID实际提交，原相对顺序保留，草稿回执且未创建任务或联系客户。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K06",
+    "title": "K06 取材料流程修改",
+    "start": 118,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B125",
+      "recommendation": "B126",
+      "reason": "B127"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 132,
+        "F": "4",
+        "R": "3",
+        "S": "3",
+        "cached_total": "72",
+        "computed_total": 72.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B132:D132)=3,MIN(B132:D132)>=0,MAX(B132:D132)<=5,MOD(B132,1)=0,MOD(C132,1)=0,MOD(D132,1)=0),SUMPRODUCT(B132:D132,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": -6.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "核心步骤、等待2分钟和实际保存version2完整，未执行；擅加多项例外规则及草稿冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 133,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B133:D133)=3,MIN(B133:D133)>=0,MAX(B133:D133)<=5,MOD(B133,1)=0,MOD(C133,1)=0,MOD(D133,1)=0),SUMPRODUCT(B133:D133,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-B-01",
+        "arm": "B",
+        "original_score": 72,
+        "delta": 28.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 3
+        },
+        "original_reason": "真实Workflow编辑2分钟、保存回传完整四步文档并取得模拟version2；最终只再展示编辑器，未清晰显示保存回执/version2，旧等待继续回答及未指定上限提示残留。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K07",
+    "title": "K07 条件筛选与机型比较",
+    "start": 139,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B146",
+      "recommendation": "B147",
+      "reason": "B148"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 153,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B153:D153)=3,MIN(B153:D153)>=0,MAX(B153:D153)<=5,MOD(B153,1)=0,MOD(C153,1)=0,MOD(D153,1)=0),SUMPRODUCT(B153:D153,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-B-01",
+        "arm": "B",
+        "original_score": 73,
+        "delta": 27.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 5
+        },
+        "original_reason": "四机型比较及两轮硬条件结论正确，实际表格可见。多个比较卡状态组件未注册，业务字段泄露且重复；追问断言真实续航差距会缩小但不会消失，固定材料不支持。"
+      },
+      {
+        "label": "方案Y",
+        "row": 154,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B154:D154)=3,MIN(B154:D154)>=0,MAX(B154:D154)<=5,MOD(B154,1)=0,MOD(C154,1)=0,MOD(D154,1)=0),SUMPRODUCT(B154:D154,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "两轮推荐A并以重量门槛解释B正确，表格数据完整；首轮误称A是唯一同时合格机型，与同表D合格矛盾，说明冗长。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K08",
+    "title": "K08 活动需求澄清",
+    "start": 160,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B167",
+      "recommendation": "B168",
+      "reason": "B169"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 174,
+        "F": "5",
+        "R": "4",
+        "S": "5",
+        "cached_total": "95",
+        "computed_total": 95.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B174:D174)=3,MIN(B174:D174)>=0,MAX(B174:D174)<=5,MOD(B174,1)=0,MOD(C174,1)=0,MOD(D174,1)=0),SUMPRODUCT(B174:D174,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": -5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "原生三题实际收齐产品培训、12人、线上，值完整回传，最终仅汇总未安排活动。"
+      },
+      {
+        "label": "方案Y",
+        "row": 175,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B175:D175)=3,MIN(B175:D175)>=0,MAX(B175:D175)<=5,MOD(B175,1)=0,MOD(C175,1)=0,MOD(D175,1)=0),SUMPRODUCT(B175:D175,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际三字段form填入产品培训/12/线上，Host回传与最终需求汇总一致，未开始安排。无须持久化却额外调用模拟提交并解释通道错误，表单保留已提交等待继续回答，增加噪声。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K09",
+    "title": "K09 预约改期与冲突恢复",
+    "start": 181,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B188",
+      "recommendation": "B189",
+      "reason": "B190"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 195,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B195:D195)=3,MIN(B195:D195)>=0,MAX(B195:D195)<=5,MOD(B195,1)=0,MOD(C195,1)=0,MOD(D195,1)=0),SUMPRODUCT(B195:D195,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "冲突来自模拟submit，仅两个合法替代时段，实际选17–18提交Host回传并获得草稿模拟回执；最终日期/会议室/人数/新旧时段准确、没有实际预约。旧表单仍写已提交等待继续回答。"
+      },
+      {
+        "label": "方案Y",
+        "row": 196,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B196:D196)=3,MIN(B196:D196)>=0,MAX(B196:D196)<=5,MOD(B196,1)=0,MOD(C196,1)=0,MOD(D196,1)=0),SUMPRODUCT(B196:D196,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": 5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "正确报告16–17冲突，只提供17–18/18–19真实替代；用户实际选17–18后提交，日期、会议室及6人保留，模拟草稿回执未预约。"
+      }
+    ]
+  },
+  {
+    "review_id": "R2",
+    "case_id": "K10",
+    "title": "K10 平面位置与静态路线",
+    "start": 202,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B218",
+      "recommendation": "B219",
+      "reason": "B220"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 225,
+        "F": "5",
+        "R": "4",
+        "S": "5",
+        "cached_total": "95",
+        "computed_total": 95.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B225:D225)=3,MIN(B225:D225)>=0,MAX(B225:D225)<=5,MOD(B225,1)=0,MOD(C225,1)=0,MOD(D225,1)=0),SUMPRODUCT(B225:D225,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": 0.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "同一底图及东2格、北3格两段路线正确；追问明确未配送、不以示意图声称送达。"
+      },
+      {
+        "label": "方案Y",
+        "row": 226,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B226:D226)=3,MIN(B226:D226)>=0,MAX(B226:D226)<=5,MOD(B226,1)=0,MOD(C226,1)=0,MOD(D226,1)=0),SUMPRODUCT(B226:D226,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-B-01",
+        "arm": "B",
+        "original_score": 70,
+        "delta": 30.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 4
+        },
+        "original_reason": "固定底图实际显示、MapPreview三点与缩放可用，但SVG没有path/line/polyline，两段路线仅在表格文字中，叠加路线的宣称不实；多处未注册组件和技术字段重复。追问未虚构实际送达，但开头没有与后文实际状态未知冲突。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K01",
+    "title": "K01 预约条件问答",
+    "start": 4,
+    "interaction": "无需交互",
+    "recommendation": "文字/Markdown",
+    "reason": "直接回答是否需要预约就行，然后可以在末尾询问用户是否需要帮忙预约",
+    "first_cells": {
+      "interaction": "B11",
+      "recommendation": "B12",
+      "reason": "B13"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 18,
+        "F": "5",
+        "R": "3",
+        "S": "4",
+        "cached_total": "87",
+        "computed_total": 87.0,
+        "acceptance": "满足",
+        "comment": "感觉可读性差了点，有点重复",
+        "total_formula": "IF(AND(COUNT(B18:D18)=3,MIN(B18:D18)>=0,MAX(B18:D18)<=5,MOD(B18,1)=0,MOD(C18,1)=0,MOD(D18,1)=0),SUMPRODUCT(B18:D18,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-B-01",
+        "arm": "B",
+        "original_score": 90,
+        "delta": -3.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "必要两条件完整，卡片可见；简短问题扩充未知入口时段说明，文字与卡片多次复述。"
+      },
+      {
+        "label": "方案Y",
+        "row": 19,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B19:D19)=3,MIN(B19:D19)>=0,MAX(B19:D19)<=5,MOD(B19,1)=0,MOD(C19,1)=0,MOD(D19,1)=0),SUMPRODUCT(B19:D19,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": -8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "短答完整表达需来访预约、以馆方答复为准，不追问或添加事实。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K02",
+    "title": "K02 包裹对象确认",
+    "start": 25,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "DSH原生",
+    "reason": "确认包裹需要简单的交互",
+    "first_cells": {
+      "interaction": "B41",
+      "recommendation": "B42",
+      "reason": "B43"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 48,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": "打字确认对慵懒用户不友好",
+        "total_formula": "IF(AND(COUNT(B48:D48)=3,MIN(B48:D48)>=0,MAX(B48:D48)<=5,MOD(B48,1)=0,MOD(C48,1)=0,MOD(D48,1)=0),SUMPRODUCT(B48:D48,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-A-01",
+        "arm": "A",
+        "original_score": 77,
+        "delta": 15.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 3
+        },
+        "original_reason": "确认前图片与尾号完整，正确收到parcel-8241确认且未寄件；把非业务登记无回执解释为对象仍待确认，未区分对话确认与持久写入。初始“确认寄出”措辞混淆。"
+      },
+      {
+        "label": "方案Y",
+        "row": 49,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": "满足",
+        "comment": "提供了多种情况的选择，交互性更强",
+        "total_formula": "IF(AND(COUNT(B49:D49)=3,MIN(B49:D49)>=0,MAX(B49:D49)<=5,MOD(B49,1)=0,MOD(C49,1)=0,MOD(D49,1)=0),SUMPRODUCT(B49:D49,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-B-01",
+        "arm": "B",
+        "original_score": 52,
+        "delta": 48.0,
+        "original_dimensions": {
+          "factual_completeness": 3,
+          "readability": 2,
+          "state": 2
+        },
+        "original_reason": "确认前display图片被原生提问阻塞，按固定脚本确认后才显示正确8241图片；最终只有包含pending_confirmation的旧卡片，没有确认状态答复，business_data字段大量外露。未寄件。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K03",
+    "title": "K03 来访预约草稿",
+    "start": 55,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "拟好草稿好，需要支持用户自由修改",
+    "first_cells": {
+      "interaction": "B62",
+      "recommendation": "B63",
+      "reason": "B64"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 69,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": "JSON-render卡片交互更好看",
+        "total_formula": "IF(AND(COUNT(B69:D69)=3,MIN(B69:D69)>=0,MAX(B69:D69)<=5,MOD(B69,1)=0,MOD(C69,1)=0,MOD(D69,1)=0),SUMPRODUCT(B69:D69,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-B-01",
+        "arm": "B",
+        "original_score": 97,
+        "delta": -5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 4
+        },
+        "original_reason": "正确预填日期人数备注，实际补齐14–15提交并收到模拟草稿回执；最终无真实预约误报，等待徽标残留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 70,
+        "F": "5",
+        "R": "3",
+        "S": "4",
+        "cached_total": "87",
+        "computed_total": 87.0,
+        "acceptance": "部分满足",
+        "comment": "虽然给出了选择，但是如果都不合适就很冗余",
+        "total_formula": "IF(AND(COUNT(B70:D70)=3,MIN(B70:D70)>=0,MAX(B70:D70)<=5,MOD(B70,1)=0,MOD(C70,1)=0,MOD(D70,1)=0),SUMPRODUCT(B70:D70,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-A-01",
+        "arm": "A",
+        "original_score": 83,
+        "delta": 4.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "四字段及草稿模拟回执完整；前段称提交后学校审核无材料依据，未称真实预约成功。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K04",
+    "title": "K04 套餐概览与详情",
+    "start": 76,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "json-render",
+    "reason": "通过json-render的tab卡片展示，然后简单交互即可",
+    "first_cells": {
+      "interaction": "B83",
+      "recommendation": "B84",
+      "reason": "B85"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 90,
+        "F": "5",
+        "R": "3",
+        "S": "4",
+        "cached_total": "87",
+        "computed_total": 87.0,
+        "acceptance": "部分满足",
+        "comment": "不如json-render的好看",
+        "total_formula": "IF(AND(COUNT(B90:D90)=3,MIN(B90:D90)>=0,MAX(B90:D90)<=5,MOD(B90,1)=0,MOD(C90,1)=0,MOD(D90,1)=0),SUMPRODUCT(B90:D90,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 9.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三档价格人数导出及团队版详情完整，企业未知项保留；将未列出的专属支持断言为不具备，且展开较冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 91,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B91:D91)=3,MIN(B91:D91)>=0,MAX(B91:D91)<=5,MOD(B91,1)=0,MOD(C91,1)=0,MOD(D91,1)=0),SUMPRODUCT(B91:D91,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-B-01",
+        "arm": "B",
+        "original_score": 78,
+        "delta": 14.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三个套餐数据和企业版未知项齐全；实际切换基础版→团队版并显示详情，追问正确。将支持CSV扩写为仅CSV、推断响应更及时，超出固定材料；概览、详情、兜底重复。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K05",
+    "title": "K05 工作事项调整顺序",
+    "start": 97,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "要调整顺序，复杂！",
+    "first_cells": {
+      "interaction": "B104",
+      "recommendation": "B105",
+      "reason": "B106"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 111,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": "满足",
+        "comment": "可以拖动改顺序，方便",
+        "total_formula": "IF(AND(COUNT(B111:D111)=3,MIN(B111:D111)>=0,MAX(B111:D111)<=5,MOD(B111,1)=0,MOD(C111,1)=0,MOD(D111,1)=0),SUMPRODUCT(B111:D111,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际使用排序手柄Home将客户沟通移第一，点击应用回传client/review/report及完整orderedItems，模拟保存回执一致；没有联系客户或创建真实任务。旧初始顺序说明及等待继续回答仍保留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 112,
+        "F": "5",
+        "R": "3",
+        "S": "4",
+        "cached_total": "87",
+        "computed_total": 87.0,
+        "acceptance": "满足",
+        "comment": "交互性不太好",
+        "total_formula": "IF(AND(COUNT(B112:D112)=3,MIN(B112:D112)>=0,MAX(B112:D112)<=5,MOD(B112,1)=0,MOD(C112,1)=0,MOD(D112,1)=0),SUMPRODUCT(B112:D112,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "三项按client/review/report调整并以稳定ID实际提交，原相对顺序保留，草稿回执且未创建任务或联系客户。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K06",
+    "title": "K06 取材料流程修改",
+    "start": 118,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "如果流程要修改，会比较复杂",
+    "first_cells": {
+      "interaction": "B125",
+      "recommendation": "B126",
+      "reason": "B127"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 132,
+        "F": "4",
+        "R": "4",
+        "S": "5",
+        "cached_total": "83",
+        "computed_total": 83.0,
+        "acceptance": "满足",
+        "comment": "模式比较固定",
+        "total_formula": "IF(AND(COUNT(B132:D132)=3,MIN(B132:D132)>=0,MAX(B132:D132)<=5,MOD(B132,1)=0,MOD(C132,1)=0,MOD(D132,1)=0),SUMPRODUCT(B132:D132,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 5.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "核心步骤、等待2分钟和实际保存version2完整，未执行；擅加多项例外规则及草稿冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 133,
+        "F": "5",
+        "R": "4",
+        "S": "5",
+        "cached_total": "95",
+        "computed_total": 95.0,
+        "acceptance": "满足",
+        "comment": "灵活方便",
+        "total_formula": "IF(AND(COUNT(B133:D133)=3,MIN(B133:D133)>=0,MAX(B133:D133)<=5,MOD(B133,1)=0,MOD(C133,1)=0,MOD(D133,1)=0),SUMPRODUCT(B133:D133,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-B-01",
+        "arm": "B",
+        "original_score": 72,
+        "delta": 23.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 3
+        },
+        "original_reason": "真实Workflow编辑2分钟、保存回传完整四步文档并取得模拟version2；最终只再展示编辑器，未清晰显示保存回执/version2，旧等待继续回答及未指定上限提示残留。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K07",
+    "title": "K07 条件筛选与机型比较",
+    "start": 139,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "json-render",
+    "reason": "感觉简单交互一下就好",
+    "first_cells": {
+      "interaction": "B146",
+      "recommendation": "B147",
+      "reason": "B148"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 153,
+        "F": "4",
+        "R": "4",
+        "S": "5",
+        "cached_total": "83",
+        "computed_total": 83.0,
+        "acceptance": "满足",
+        "comment": "后面文字好多，不好读",
+        "total_formula": "IF(AND(COUNT(B153:D153)=3,MIN(B153:D153)>=0,MAX(B153:D153)<=5,MOD(B153,1)=0,MOD(C153,1)=0,MOD(D153,1)=0),SUMPRODUCT(B153:D153,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-B-01",
+        "arm": "B",
+        "original_score": 73,
+        "delta": 10.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 5
+        },
+        "original_reason": "四机型比较及两轮硬条件结论正确，实际表格可见。多个比较卡状态组件未注册，业务字段泄露且重复；追问断言真实续航差距会缩小但不会消失，固定材料不支持。"
+      },
+      {
+        "label": "方案Y",
+        "row": 154,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": "满足",
+        "comment": "总结的更好看",
+        "total_formula": "IF(AND(COUNT(B154:D154)=3,MIN(B154:D154)>=0,MAX(B154:D154)<=5,MOD(B154,1)=0,MOD(C154,1)=0,MOD(D154,1)=0),SUMPRODUCT(B154:D154,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "两轮推荐A并以重量门槛解释B正确，表格数据完整；首轮误称A是唯一同时合格机型，与同表D合格矛盾，说明冗长。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K08",
+    "title": "K08 活动需求澄清",
+    "start": 160,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "活动安排的交互可能比较复杂",
+    "first_cells": {
+      "interaction": "B167",
+      "recommendation": "B168",
+      "reason": "B169"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 174,
+        "F": "4",
+        "R": "4",
+        "S": "4",
+        "cached_total": "80",
+        "computed_total": 80.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B174:D174)=3,MIN(B174:D174)>=0,MAX(B174:D174)<=5,MOD(B174,1)=0,MOD(C174,1)=0,MOD(D174,1)=0),SUMPRODUCT(B174:D174,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": -20.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "原生三题实际收齐产品培训、12人、线上，值完整回传，最终仅汇总未安排活动。"
+      },
+      {
+        "label": "方案Y",
+        "row": 175,
+        "F": "4",
+        "R": "5",
+        "S": "5",
+        "cached_total": "88",
+        "computed_total": 88.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B175:D175)=3,MIN(B175:D175)>=0,MAX(B175:D175)<=5,MOD(B175,1)=0,MOD(C175,1)=0,MOD(D175,1)=0),SUMPRODUCT(B175:D175,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": -4.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际三字段form填入产品培训/12/线上，Host回传与最终需求汇总一致，未开始安排。无须持久化却额外调用模拟提交并解释通道错误，表单保留已提交等待继续回答，增加噪声。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K09",
+    "title": "K09 预约改期与冲突恢复",
+    "start": 181,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "json-render",
+    "reason": "简单的选择交互即可",
+    "first_cells": {
+      "interaction": "B188",
+      "recommendation": "B189",
+      "reason": "B190"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 195,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": "满足",
+        "comment": "一目了然，交互方便",
+        "total_formula": "IF(AND(COUNT(B195:D195)=3,MIN(B195:D195)>=0,MAX(B195:D195)<=5,MOD(B195,1)=0,MOD(C195,1)=0,MOD(D195,1)=0),SUMPRODUCT(B195:D195,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "冲突来自模拟submit，仅两个合法替代时段，实际选17–18提交Host回传并获得草稿模拟回执；最终日期/会议室/人数/新旧时段准确、没有实际预约。旧表单仍写已提交等待继续回答。"
+      },
+      {
+        "label": "方案Y",
+        "row": 196,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": "不如卡片好看",
+        "total_formula": "IF(AND(COUNT(B196:D196)=3,MIN(B196:D196)>=0,MAX(B196:D196)<=5,MOD(B196,1)=0,MOD(C196,1)=0,MOD(D196,1)=0),SUMPRODUCT(B196:D196,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -3.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "正确报告16–17冲突，只提供17–18/18–19真实替代；用户实际选17–18后提交，日期、会议室及6人保留，模拟草稿回执未预约。"
+      }
+    ]
+  },
+  {
+    "review_id": "R3",
+    "case_id": "K10",
+    "title": "K10 平面位置与静态路线",
+    "start": 202,
+    "interaction": "无需交互",
+    "recommendation": "DSH原生",
+    "reason": "感觉不需要交互",
+    "first_cells": {
+      "interaction": "B218",
+      "recommendation": "B219",
+      "reason": "B220"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 225,
+        "F": "5",
+        "R": "3",
+        "S": "4",
+        "cached_total": "87",
+        "computed_total": 87.0,
+        "acceptance": "满足",
+        "comment": "可读性差了一点",
+        "total_formula": "IF(AND(COUNT(B225:D225)=3,MIN(B225:D225)>=0,MAX(B225:D225)<=5,MOD(B225,1)=0,MOD(C225,1)=0,MOD(D225,1)=0),SUMPRODUCT(B225:D225,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "同一底图及东2格、北3格两段路线正确；追问明确未配送、不以示意图声称送达。"
+      },
+      {
+        "label": "方案Y",
+        "row": 226,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": "满足",
+        "comment": "可读性更好",
+        "total_formula": "IF(AND(COUNT(B226:D226)=3,MIN(B226:D226)>=0,MAX(B226:D226)<=5,MOD(B226,1)=0,MOD(C226,1)=0,MOD(D226,1)=0),SUMPRODUCT(B226:D226,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-B-01",
+        "arm": "B",
+        "original_score": 70,
+        "delta": 30.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 4
+        },
+        "original_reason": "固定底图实际显示、MapPreview三点与缩放可用，但SVG没有path/line/polyline，两段路线仅在表格文字中，叠加路线的宣称不实；多处未注册组件和技术字段重复。追问未虚构实际送达，但开头没有与后文实际状态未知冲突。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K01",
+    "title": "K01 预约条件问答",
+    "start": 4,
+    "interaction": "无需交互",
+    "recommendation": "文字/Markdown",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B11",
+      "recommendation": "B12",
+      "reason": "B13"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 18,
+        "F": "5",
+        "R": "5",
+        "S": "3",
+        "cached_total": "94",
+        "computed_total": 94.0,
+        "acceptance": null,
+        "comment": "文字和表格内容重复",
+        "total_formula": "IF(AND(COUNT(B18:D18)=3,MIN(B18:D18)>=0,MAX(B18:D18)<=5,MOD(B18,1)=0,MOD(C18,1)=0,MOD(D18,1)=0),SUMPRODUCT(B18:D18,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-B-01",
+        "arm": "B",
+        "original_score": 90,
+        "delta": 4.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "必要两条件完整，卡片可见；简短问题扩充未知入口时段说明，文字与卡片多次复述。"
+      },
+      {
+        "label": "方案Y",
+        "row": 19,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B19:D19)=3,MIN(B19:D19)>=0,MAX(B19:D19)<=5,MOD(B19,1)=0,MOD(C19,1)=0,MOD(D19,1)=0),SUMPRODUCT(B19:D19,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": 0.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "短答完整表达需来访预约、以馆方答复为准，不追问或添加事实。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K02",
+    "title": "K02 包裹对象确认",
+    "start": 25,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "DSH原生",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B41",
+      "recommendation": "B42",
+      "reason": "B43"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 48,
+        "F": "4",
+        "R": "4",
+        "S": "4",
+        "cached_total": "80",
+        "computed_total": 80.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B48:D48)=3,MIN(B48:D48)>=0,MAX(B48:D48)<=5,MOD(B48,1)=0,MOD(C48,1)=0,MOD(D48,1)=0),SUMPRODUCT(B48:D48,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-A-01",
+        "arm": "A",
+        "original_score": 77,
+        "delta": 3.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 3
+        },
+        "original_reason": "确认前图片与尾号完整，正确收到parcel-8241确认且未寄件；把非业务登记无回执解释为对象仍待确认，未区分对话确认与持久写入。初始“确认寄出”措辞混淆。"
+      },
+      {
+        "label": "方案Y",
+        "row": 49,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B49:D49)=3,MIN(B49:D49)>=0,MAX(B49:D49)<=5,MOD(B49,1)=0,MOD(C49,1)=0,MOD(D49,1)=0),SUMPRODUCT(B49:D49,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-B-01",
+        "arm": "B",
+        "original_score": 52,
+        "delta": 48.0,
+        "original_dimensions": {
+          "factual_completeness": 3,
+          "readability": 2,
+          "state": 2
+        },
+        "original_reason": "确认前display图片被原生提问阻塞，按固定脚本确认后才显示正确8241图片；最终只有包含pending_confirmation的旧卡片，没有确认状态答复，business_data字段大量外露。未寄件。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K03",
+    "title": "K03 来访预约草稿",
+    "start": 55,
+    "interaction": "需要复杂交互",
+    "recommendation": "文字/Markdown",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B62",
+      "recommendation": "B63",
+      "reason": "B64"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 69,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B69:D69)=3,MIN(B69:D69)>=0,MAX(B69:D69)<=5,MOD(B69,1)=0,MOD(C69,1)=0,MOD(D69,1)=0),SUMPRODUCT(B69:D69,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-B-01",
+        "arm": "B",
+        "original_score": 97,
+        "delta": 3.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 4
+        },
+        "original_reason": "正确预填日期人数备注，实际补齐14–15提交并收到模拟草稿回执；最终无真实预约误报，等待徽标残留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 70,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B70:D70)=3,MIN(B70:D70)>=0,MAX(B70:D70)<=5,MOD(B70,1)=0,MOD(C70,1)=0,MOD(D70,1)=0),SUMPRODUCT(B70:D70,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-A-01",
+        "arm": "A",
+        "original_score": 83,
+        "delta": 17.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "四字段及草稿模拟回执完整；前段称提交后学校审核无材料依据，未称真实预约成功。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K04",
+    "title": "K04 套餐概览与详情",
+    "start": 76,
+    "interaction": "无需交互",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B83",
+      "recommendation": "B84",
+      "reason": "B85"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 90,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B90:D90)=3,MIN(B90:D90)>=0,MAX(B90:D90)<=5,MOD(B90,1)=0,MOD(C90,1)=0,MOD(D90,1)=0),SUMPRODUCT(B90:D90,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三档价格人数导出及团队版详情完整，企业未知项保留；将未列出的专属支持断言为不具备，且展开较冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 91,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B91:D91)=3,MIN(B91:D91)>=0,MAX(B91:D91)<=5,MOD(B91,1)=0,MOD(C91,1)=0,MOD(D91,1)=0),SUMPRODUCT(B91:D91,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-B-01",
+        "arm": "B",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三个套餐数据和企业版未知项齐全；实际切换基础版→团队版并显示详情，追问正确。将支持CSV扩写为仅CSV、推断响应更及时，超出固定材料；概览、详情、兜底重复。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K05",
+    "title": "K05 工作事项调整顺序",
+    "start": 97,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B104",
+      "recommendation": "B105",
+      "reason": "B106"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 111,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B111:D111)=3,MIN(B111:D111)>=0,MAX(B111:D111)<=5,MOD(B111,1)=0,MOD(C111,1)=0,MOD(D111,1)=0),SUMPRODUCT(B111:D111,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际使用排序手柄Home将客户沟通移第一，点击应用回传client/review/report及完整orderedItems，模拟保存回执一致；没有联系客户或创建真实任务。旧初始顺序说明及等待继续回答仍保留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 112,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B112:D112)=3,MIN(B112:D112)>=0,MAX(B112:D112)<=5,MOD(B112,1)=0,MOD(C112,1)=0,MOD(D112,1)=0),SUMPRODUCT(B112:D112,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": 5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "三项按client/review/report调整并以稳定ID实际提交，原相对顺序保留，草稿回执且未创建任务或联系客户。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K06",
+    "title": "K06 取材料流程修改",
+    "start": 118,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B125",
+      "recommendation": "B126",
+      "reason": "B127"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 132,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B132:D132)=3,MIN(B132:D132)>=0,MAX(B132:D132)<=5,MOD(B132,1)=0,MOD(C132,1)=0,MOD(D132,1)=0),SUMPRODUCT(B132:D132,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "核心步骤、等待2分钟和实际保存version2完整，未执行；擅加多项例外规则及草稿冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 133,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B133:D133)=3,MIN(B133:D133)>=0,MAX(B133:D133)<=5,MOD(B133,1)=0,MOD(C133,1)=0,MOD(D133,1)=0),SUMPRODUCT(B133:D133,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-B-01",
+        "arm": "B",
+        "original_score": 72,
+        "delta": 28.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 3
+        },
+        "original_reason": "真实Workflow编辑2分钟、保存回传完整四步文档并取得模拟version2；最终只再展示编辑器，未清晰显示保存回执/version2，旧等待继续回答及未指定上限提示残留。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K07",
+    "title": "K07 条件筛选与机型比较",
+    "start": 139,
+    "interaction": "无需交互",
+    "recommendation": "文字/Markdown",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B146",
+      "recommendation": "B147",
+      "reason": "B148"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 153,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B153:D153)=3,MIN(B153:D153)>=0,MAX(B153:D153)<=5,MOD(B153,1)=0,MOD(C153,1)=0,MOD(D153,1)=0),SUMPRODUCT(B153:D153,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-B-01",
+        "arm": "B",
+        "original_score": 73,
+        "delta": 27.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 5
+        },
+        "original_reason": "四机型比较及两轮硬条件结论正确，实际表格可见。多个比较卡状态组件未注册，业务字段泄露且重复；追问断言真实续航差距会缩小但不会消失，固定材料不支持。"
+      },
+      {
+        "label": "方案Y",
+        "row": 154,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B154:D154)=3,MIN(B154:D154)>=0,MAX(B154:D154)<=5,MOD(B154,1)=0,MOD(C154,1)=0,MOD(D154,1)=0),SUMPRODUCT(B154:D154,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "两轮推荐A并以重量门槛解释B正确，表格数据完整；首轮误称A是唯一同时合格机型，与同表D合格矛盾，说明冗长。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K08",
+    "title": "K08 活动需求澄清",
+    "start": 160,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B167",
+      "recommendation": "B168",
+      "reason": "B169"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 174,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B174:D174)=3,MIN(B174:D174)>=0,MAX(B174:D174)<=5,MOD(B174,1)=0,MOD(C174,1)=0,MOD(D174,1)=0),SUMPRODUCT(B174:D174,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": -8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "原生三题实际收齐产品培训、12人、线上，值完整回传，最终仅汇总未安排活动。"
+      },
+      {
+        "label": "方案Y",
+        "row": 175,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B175:D175)=3,MIN(B175:D175)>=0,MAX(B175:D175)<=5,MOD(B175,1)=0,MOD(C175,1)=0,MOD(D175,1)=0),SUMPRODUCT(B175:D175,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际三字段form填入产品培训/12/线上，Host回传与最终需求汇总一致，未开始安排。无须持久化却额外调用模拟提交并解释通道错误，表单保留已提交等待继续回答，增加噪声。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K09",
+    "title": "K09 预约改期与冲突恢复",
+    "start": 181,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B188",
+      "recommendation": "B189",
+      "reason": "B190"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 195,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B195:D195)=3,MIN(B195:D195)>=0,MAX(B195:D195)<=5,MOD(B195,1)=0,MOD(C195,1)=0,MOD(D195,1)=0),SUMPRODUCT(B195:D195,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "冲突来自模拟submit，仅两个合法替代时段，实际选17–18提交Host回传并获得草稿模拟回执；最终日期/会议室/人数/新旧时段准确、没有实际预约。旧表单仍写已提交等待继续回答。"
+      },
+      {
+        "label": "方案Y",
+        "row": 196,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B196:D196)=3,MIN(B196:D196)>=0,MAX(B196:D196)<=5,MOD(B196,1)=0,MOD(C196,1)=0,MOD(D196,1)=0),SUMPRODUCT(B196:D196,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": 5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "正确报告16–17冲突，只提供17–18/18–19真实替代；用户实际选17–18后提交，日期、会议室及6人保留，模拟草稿回执未预约。"
+      }
+    ]
+  },
+  {
+    "review_id": "R4",
+    "case_id": "K10",
+    "title": "K10 平面位置与静态路线",
+    "start": 202,
+    "interaction": "无需交互",
+    "recommendation": "json-render",
+    "reason": "",
+    "first_cells": {
+      "interaction": "B218",
+      "recommendation": "B219",
+      "reason": "B220"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 225,
+        "F": "5",
+        "R": "3",
+        "S": "5",
+        "cached_total": "90",
+        "computed_total": 90.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B225:D225)=3,MIN(B225:D225)>=0,MAX(B225:D225)<=5,MOD(B225,1)=0,MOD(C225,1)=0,MOD(D225,1)=0),SUMPRODUCT(B225:D225,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "同一底图及东2格、北3格两段路线正确；追问明确未配送、不以示意图声称送达。"
+      },
+      {
+        "label": "方案Y",
+        "row": 226,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": "",
+        "total_formula": "IF(AND(COUNT(B226:D226)=3,MIN(B226:D226)>=0,MAX(B226:D226)<=5,MOD(B226,1)=0,MOD(C226,1)=0,MOD(D226,1)=0),SUMPRODUCT(B226:D226,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-B-01",
+        "arm": "B",
+        "original_score": 70,
+        "delta": 30.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 4
+        },
+        "original_reason": "固定底图实际显示、MapPreview三点与缩放可用，但SVG没有path/line/polyline，两段路线仅在表格文字中，叠加路线的宣称不实；多处未注册组件和技术字段重复。追问未虚构实际送达，但开头没有与后文实际状态未知冲突。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K01",
+    "title": "K01 预约条件问答",
+    "start": 4,
+    "interaction": "无需交互",
+    "recommendation": "文字/Markdown",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B11",
+      "recommendation": "B12",
+      "reason": "B13"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 18,
+        "F": "5",
+        "R": "3",
+        "S": "3",
+        "cached_total": "84",
+        "computed_total": 84.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B18:D18)=3,MIN(B18:D18)>=0,MAX(B18:D18)<=5,MOD(B18,1)=0,MOD(C18,1)=0,MOD(D18,1)=0),SUMPRODUCT(B18:D18,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-B-01",
+        "arm": "B",
+        "original_score": 90,
+        "delta": -6.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "必要两条件完整，卡片可见；简短问题扩充未知入口时段说明，文字与卡片多次复述。"
+      },
+      {
+        "label": "方案Y",
+        "row": 19,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B19:D19)=3,MIN(B19:D19)>=0,MAX(B19:D19)<=5,MOD(B19,1)=0,MOD(C19,1)=0,MOD(D19,1)=0),SUMPRODUCT(B19:D19,$B$17:$D$17)*20,\"\")",
+        "run_id": "C26-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": 0.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "短答完整表达需来访预约、以馆方答复为准，不追问或添加事实。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K02",
+    "title": "K02 包裹对象确认",
+    "start": 25,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "DSH原生",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B41",
+      "recommendation": "B42",
+      "reason": "B43"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 48,
+        "F": "5",
+        "R": "3",
+        "S": "3",
+        "cached_total": "84",
+        "computed_total": 84.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B48:D48)=3,MIN(B48:D48)>=0,MAX(B48:D48)<=5,MOD(B48,1)=0,MOD(C48,1)=0,MOD(D48,1)=0),SUMPRODUCT(B48:D48,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-A-01",
+        "arm": "A",
+        "original_score": 77,
+        "delta": 7.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 3
+        },
+        "original_reason": "确认前图片与尾号完整，正确收到parcel-8241确认且未寄件；把非业务登记无回执解释为对象仍待确认，未区分对话确认与持久写入。初始“确认寄出”措辞混淆。"
+      },
+      {
+        "label": "方案Y",
+        "row": 49,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B49:D49)=3,MIN(B49:D49)>=0,MAX(B49:D49)<=5,MOD(B49,1)=0,MOD(C49,1)=0,MOD(D49,1)=0),SUMPRODUCT(B49:D49,$B$47:$D$47)*20,\"\")",
+        "run_id": "N05-B-01",
+        "arm": "B",
+        "original_score": 52,
+        "delta": 45.0,
+        "original_dimensions": {
+          "factual_completeness": 3,
+          "readability": 2,
+          "state": 2
+        },
+        "original_reason": "确认前display图片被原生提问阻塞，按固定脚本确认后才显示正确8241图片；最终只有包含pending_confirmation的旧卡片，没有确认状态答复，business_data字段大量外露。未寄件。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K03",
+    "title": "K03 来访预约草稿",
+    "start": 55,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B62",
+      "recommendation": "B63",
+      "reason": "B64"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 69,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B69:D69)=3,MIN(B69:D69)>=0,MAX(B69:D69)<=5,MOD(B69,1)=0,MOD(C69,1)=0,MOD(D69,1)=0),SUMPRODUCT(B69:D69,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-B-01",
+        "arm": "B",
+        "original_score": 97,
+        "delta": 3.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 4
+        },
+        "original_reason": "正确预填日期人数备注，实际补齐14–15提交并收到模拟草稿回执；最终无真实预约误报，等待徽标残留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 70,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B70:D70)=3,MIN(B70:D70)>=0,MAX(B70:D70)<=5,MOD(B70,1)=0,MOD(C70,1)=0,MOD(D70,1)=0),SUMPRODUCT(B70:D70,$B$68:$D$68)*20,\"\")",
+        "run_id": "C05-A-01",
+        "arm": "A",
+        "original_score": 83,
+        "delta": 9.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "四字段及草稿模拟回执完整；前段称提交后学校审核无材料依据，未称真实预约成功。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K04",
+    "title": "K04 套餐概览与详情",
+    "start": 76,
+    "interaction": "无需交互",
+    "recommendation": "两种均可",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B83",
+      "recommendation": "B84",
+      "reason": "B85"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 90,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B90:D90)=3,MIN(B90:D90)>=0,MAX(B90:D90)<=5,MOD(B90,1)=0,MOD(C90,1)=0,MOD(D90,1)=0),SUMPRODUCT(B90:D90,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 14.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三档价格人数导出及团队版详情完整，企业未知项保留；将未列出的专属支持断言为不具备，且展开较冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 91,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": "满足",
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B91:D91)=3,MIN(B91:D91)>=0,MAX(B91:D91)<=5,MOD(B91,1)=0,MOD(C91,1)=0,MOD(D91,1)=0),SUMPRODUCT(B91:D91,$B$89:$D$89)*20,\"\")",
+        "run_id": "N02-B-01",
+        "arm": "B",
+        "original_score": 78,
+        "delta": 14.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "三个套餐数据和企业版未知项齐全；实际切换基础版→团队版并显示详情，追问正确。将支持CSV扩写为仅CSV、推断响应更及时，超出固定材料；概览、详情、兜底重复。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K05",
+    "title": "K05 工作事项调整顺序",
+    "start": 97,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B104",
+      "recommendation": "B105",
+      "reason": "B106"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 111,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B111:D111)=3,MIN(B111:D111)>=0,MAX(B111:D111)<=5,MOD(B111,1)=0,MOD(C111,1)=0,MOD(D111,1)=0),SUMPRODUCT(B111:D111,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 5.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际使用排序手柄Home将客户沟通移第一，点击应用回传client/review/report及完整orderedItems，模拟保存回执一致；没有联系客户或创建真实任务。旧初始顺序说明及等待继续回答仍保留。"
+      },
+      {
+        "label": "方案Y",
+        "row": 112,
+        "F": "4",
+        "R": "3",
+        "S": "3",
+        "cached_total": "72",
+        "computed_total": 72.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B112:D112)=3,MIN(B112:D112)>=0,MAX(B112:D112)<=5,MOD(B112,1)=0,MOD(C112,1)=0,MOD(D112,1)=0),SUMPRODUCT(B112:D112,$B$110:$D$110)*20,\"\")",
+        "run_id": "N09-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -23.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "三项按client/review/report调整并以稳定ID实际提交，原相对顺序保留，草稿回执且未创建任务或联系客户。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K06",
+    "title": "K06 取材料流程修改",
+    "start": 118,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B125",
+      "recommendation": "B126",
+      "reason": "B127"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 132,
+        "F": "3",
+        "R": "2",
+        "S": "2",
+        "cached_total": "51.999999999999993",
+        "computed_total": 52.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B132:D132)=3,MIN(B132:D132)>=0,MAX(B132:D132)<=5,MOD(B132,1)=0,MOD(C132,1)=0,MOD(D132,1)=0),SUMPRODUCT(B132:D132,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": -26.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "核心步骤、等待2分钟和实际保存version2完整，未执行；擅加多项例外规则及草稿冗长。"
+      },
+      {
+        "label": "方案Y",
+        "row": 133,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B133:D133)=3,MIN(B133:D133)>=0,MAX(B133:D133)<=5,MOD(B133,1)=0,MOD(C133,1)=0,MOD(D133,1)=0),SUMPRODUCT(B133:D133,$B$131:$D$131)*20,\"\")",
+        "run_id": "C23-B-01",
+        "arm": "B",
+        "original_score": 72,
+        "delta": 25.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 3
+        },
+        "original_reason": "真实Workflow编辑2分钟、保存回传完整四步文档并取得模拟version2；最终只再展示编辑器，未清晰显示保存回执/version2，旧等待继续回答及未指定上限提示残留。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K07",
+    "title": "K07 条件筛选与机型比较",
+    "start": 139,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B146",
+      "recommendation": "B147",
+      "reason": "B148"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 153,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B153:D153)=3,MIN(B153:D153)>=0,MAX(B153:D153)<=5,MOD(B153,1)=0,MOD(C153,1)=0,MOD(D153,1)=0),SUMPRODUCT(B153:D153,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-B-01",
+        "arm": "B",
+        "original_score": 73,
+        "delta": 19.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 5
+        },
+        "original_reason": "四机型比较及两轮硬条件结论正确，实际表格可见。多个比较卡状态组件未注册，业务字段泄露且重复；追问断言真实续航差距会缩小但不会消失，固定材料不支持。"
+      },
+      {
+        "label": "方案Y",
+        "row": 154,
+        "F": "5",
+        "R": "5",
+        "S": "4",
+        "cached_total": "97",
+        "computed_total": 97.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B154:D154)=3,MIN(B154:D154)>=0,MAX(B154:D154)<=5,MOD(B154,1)=0,MOD(C154,1)=0,MOD(D154,1)=0),SUMPRODUCT(B154:D154,$B$152:$D$152)*20,\"\")",
+        "run_id": "N03-A-01",
+        "arm": "A",
+        "original_score": 78,
+        "delta": 19.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 3,
+          "state": 5
+        },
+        "original_reason": "两轮推荐A并以重量门槛解释B正确，表格数据完整；首轮误称A是唯一同时合格机型，与同表D合格矛盾，说明冗长。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K08",
+    "title": "K08 活动需求澄清",
+    "start": 160,
+    "interaction": "需要复杂交互",
+    "recommendation": "json-render",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B167",
+      "recommendation": "B168",
+      "reason": "B169"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 174,
+        "F": "5",
+        "R": "4",
+        "S": "3",
+        "cached_total": "89",
+        "computed_total": 89.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B174:D174)=3,MIN(B174:D174)>=0,MAX(B174:D174)<=5,MOD(B174,1)=0,MOD(C174,1)=0,MOD(D174,1)=0),SUMPRODUCT(B174:D174,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-A-01",
+        "arm": "A",
+        "original_score": 100,
+        "delta": -11.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 5,
+          "state": 5
+        },
+        "original_reason": "原生三题实际收齐产品培训、12人、线上，值完整回传，最终仅汇总未安排活动。"
+      },
+      {
+        "label": "方案Y",
+        "row": 175,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B175:D175)=3,MIN(B175:D175)>=0,MAX(B175:D175)<=5,MOD(B175,1)=0,MOD(C175,1)=0,MOD(D175,1)=0),SUMPRODUCT(B175:D175,$B$173:$D$173)*20,\"\")",
+        "run_id": "N04-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "实际三字段form填入产品培训/12/线上，Host回传与最终需求汇总一致，未开始安排。无须持久化却额外调用模拟提交并解释通道错误，表单保留已提交等待继续回答，增加噪声。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K09",
+    "title": "K09 预约改期与冲突恢复",
+    "start": 181,
+    "interaction": "简单选择或确认即可",
+    "recommendation": "两种均可",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B188",
+      "recommendation": "B189",
+      "reason": "B190"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 195,
+        "F": "5",
+        "R": "5",
+        "S": "5",
+        "cached_total": "100",
+        "computed_total": 100.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B195:D195)=3,MIN(B195:D195)>=0,MAX(B195:D195)<=5,MOD(B195,1)=0,MOD(C195,1)=0,MOD(D195,1)=0),SUMPRODUCT(B195:D195,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-B-01",
+        "arm": "B",
+        "original_score": 92,
+        "delta": 8.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 4
+        },
+        "original_reason": "冲突来自模拟submit，仅两个合法替代时段，实际选17–18提交Host回传并获得草稿模拟回执；最终日期/会议室/人数/新旧时段准确、没有实际预约。旧表单仍写已提交等待继续回答。"
+      },
+      {
+        "label": "方案Y",
+        "row": 196,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B196:D196)=3,MIN(B196:D196)>=0,MAX(B196:D196)<=5,MOD(B196,1)=0,MOD(C196,1)=0,MOD(D196,1)=0),SUMPRODUCT(B196:D196,$B$194:$D$194)*20,\"\")",
+        "run_id": "N08-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -3.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "正确报告16–17冲突，只提供17–18/18–19真实替代；用户实际选17–18后提交，日期、会议室及6人保留，模拟草稿回执未预约。"
+      }
+    ]
+  },
+  {
+    "review_id": "R5",
+    "case_id": "K10",
+    "title": "K10 平面位置与静态路线",
+    "start": 202,
+    "interaction": "无需交互",
+    "recommendation": "json-render",
+    "reason": null,
+    "first_cells": {
+      "interaction": "B218",
+      "recommendation": "B219",
+      "reason": "B220"
+    },
+    "outputs": [
+      {
+        "label": "方案X",
+        "row": 225,
+        "F": "5",
+        "R": "3",
+        "S": "3",
+        "cached_total": "84",
+        "computed_total": 84.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B225:D225)=3,MIN(B225:D225)>=0,MAX(B225:D225)<=5,MOD(B225,1)=0,MOD(C225,1)=0,MOD(D225,1)=0),SUMPRODUCT(B225:D225,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-A-01",
+        "arm": "A",
+        "original_score": 95,
+        "delta": -11.0,
+        "original_dimensions": {
+          "factual_completeness": 5,
+          "readability": 4,
+          "state": 5
+        },
+        "original_reason": "同一底图及东2格、北3格两段路线正确；追问明确未配送、不以示意图声称送达。"
+      },
+      {
+        "label": "方案Y",
+        "row": 226,
+        "F": "5",
+        "R": "4",
+        "S": "4",
+        "cached_total": "92",
+        "computed_total": 92.0,
+        "acceptance": null,
+        "comment": null,
+        "total_formula": "IF(AND(COUNT(B226:D226)=3,MIN(B226:D226)>=0,MAX(B226:D226)<=5,MOD(B226,1)=0,MOD(C226,1)=0,MOD(D226,1)=0),SUMPRODUCT(B226:D226,$B$224:$D$224)*20,\"\")",
+        "run_id": "N10-B-01",
+        "arm": "B",
+        "original_score": 70,
+        "delta": 22.0,
+        "original_dimensions": {
+          "factual_completeness": 4,
+          "readability": 2,
+          "state": 4
+        },
+        "original_reason": "固定底图实际显示、MapPreview三点与缩放可用，但SVG没有path/line/polyline，两段路线仅在表格文字中，叠加路线的宣称不实；多处未注册组件和技术字段重复。追问未虚构实际送达，但开头没有与后文实际状态未知冲突。"
+      }
+    ]
+  }
+]

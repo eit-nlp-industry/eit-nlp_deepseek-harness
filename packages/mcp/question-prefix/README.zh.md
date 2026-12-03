@@ -7,7 +7,7 @@ kind: "package-reference"
 
 [English](README.md) | 中文
 
-## 摘要
+## 概述
 
 监听 `agent/pre-step`，把 `prefix` 写到第一条用户问题的开头。空前缀不安装监听器。
 
@@ -16,6 +16,7 @@ kind: "package-reference"
 - [使用本包](#use-this-package)
 - [模型体验](#model-experience)
 - [已知限制与后续工作](#known-limitations-and-deferred-work)
+- [开发备注](#dev-note)
 
 <a id="use-this-package"></a>
 ## 使用本包
@@ -39,7 +40,18 @@ kind: "package-reference"
 
 替换。前缀变化会替换该用户消息，并使从该消息起的复用失效。
 
-<a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与后续工作
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - 已经包含该提示的问题保持不变。
+
+<a id="dev-note"></a>
+### 开发备注
+
+<details>
+<summary>维护者上下文</summary>
+
+无。
+
+</details>

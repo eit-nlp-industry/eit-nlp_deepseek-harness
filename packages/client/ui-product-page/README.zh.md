@@ -7,7 +7,7 @@ kind: "package-reference"
 
 [English](README.md) | 中文
 
-## 摘要
+## 概述
 
 在 `body` 带有 `data-dsh-product-theme` 时注册本地页面。浅色、深色和跟随系统保持上游页面。
 
@@ -16,6 +16,7 @@ kind: "package-reference"
 - [使用本包](#use-this-package)
 - [模型体验](#model-experience)
 - [已知限制与后续工作](#known-limitations-and-deferred-work)
+- [开发备注](#dev-note)
 
 <a id="use-this-package"></a>
 ## 使用本包
@@ -25,13 +26,24 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-None, as product-page presentation does not construct model input.
+无，因为产品页面的展示不构造模型输入。
 
-#### KV Cache effect
+#### KV 缓存影响
 
-None; the plugin does not change model requests.
+无；本插件不改变模型请求。
 
-<a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与后续工作
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - 页面只在主题呈现器写上 `data-dsh-product-theme` 之后生效。
+
+<a id="dev-note"></a>
+### 开发备注
+
+<details>
+<summary>维护者上下文</summary>
+
+无。
+
+</details>

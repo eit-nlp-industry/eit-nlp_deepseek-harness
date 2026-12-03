@@ -1,7 +1,10 @@
 # Frozen exports retain original line endings, trailing spaces and final newlines.
 # These paths are evidence, not maintained program source or authored indexes.
 v0.6-suitability/** -text -whitespace
+v0.7-integrated/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+human-review-2026-12-02/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 v0.5-formal/** -text -whitespace
 source-traces/** -text -whitespace
 source-analysis/** -text -whitespace
 evidence/*.zip binary
+evidence/2026-12-02/*.zip binary

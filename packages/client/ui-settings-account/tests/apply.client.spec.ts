@@ -25,6 +25,7 @@ import type { AccountQuotaNoticeInjected } from '../src/client/AccountQuotaNotic
 const it = createClientTest({ roster: webApp })
 const withoutAccountAccess = createClientTest({ roster: webApp }, { access: action => action !== 'account/watch' })
 const SELF = '@deepseek-ai/dsh-client-ui-settings-account'
+const CLIENT_TEST_TIMEOUT_MS = Number(process.env.DSH_COVERAGE_TEST_TIMEOUT_MS || 60_000)
 const view: AccountView = {
   status: 'signed-out', attempt: null,
   links: { usageUrl: 'https://platform.deepseek.com/usage', topUpUrl: 'https://platform.deepseek.com/top_up' },
@@ -67,7 +68,7 @@ it('registers account sign-in in a plain browser without the Desktop-only surfac
     expect(c.ctx.slots.entries('shell.overlay').some(entry => entry.options.id === 'desktop-onboarding')).toBe(false)
     expect(operations(c).hooks.account.getSnapshot().desktopOnboardingVisible).toBe(false)
   }
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 withoutAccountAccess('opens no account stream and registers no account surface while the current Peer may not watch the account', async ({ start }) => {
   const c = await start()
@@ -77,7 +78,7 @@ withoutAccountAccess('opens no account stream and registers no account surface w
   expect(c.ctx.slots.entries('settings.models.sign-in')).toHaveLength(0)
   expect(c.ctx.slots.entries('settings.section').some(entry => entry.options.id === 'account')).toBe(false)
   expect(c.ctx.get('accountSignIn')).toBeUndefined()
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('lets other plugins open sign-in from a click and withdraws the entry on unload', async ({ start, mock }) => {
   const open = vi.spyOn(window, 'open').mockReturnValue(null)
@@ -90,7 +91,7 @@ it('lets other plugins open sign-in from a click and withdraws the entry on unlo
   await vi.waitFor(() => { expect(operations(c).hooks.account.getSnapshot()).toMatchObject({ loginFailed: true }) })
   await c.unload(SELF)
   expect(c.ctx.get('accountSignIn')).toBeUndefined()
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('claims account balance notices from the frame-wide quota chain and declines generic quota', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -103,7 +104,7 @@ it('claims account balance notices from the frame-wide quota chain and declines 
   }
   expect(select(notice)).toBe(notice)
   expect(select({ ...notice, code: 'QUOTA' })).toBeNull()
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('shares account actions across seats, publishes dialog ownership, and opens contextual support', async ({ start }) => {
   vi.stubGlobal(CONTACT_CONFIG_GLOBAL, { contactFormUrl: 'https://example.test/form/?prefill_device_model=old&hide_device_model=1', contactSource: 'harness' })
@@ -158,7 +159,7 @@ it('shares account actions across seats, publishes dialog ownership, and opens c
   expect(signedOutAgain.searchParams.get('hide_uid')).toBe('1')
   await c.unload(SELF)
   expect(c.ctx.slots.entries('settings.launcher')).toHaveLength(0)
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('prefills the native device description from the Desktop bridge on every click', async ({ start }) => {
   const open = vi.spyOn(window, 'open').mockReturnValue(null)
@@ -180,7 +181,7 @@ it('prefills the native device description from the Desktop bridge on every clic
   expect(new URL(String(open.mock.calls.at(-1)![0])).searchParams.get('prefill_device_info'))
     .toBe('platform=win32; os=10.0; app_arch=x64; memory_gib=32.0; screen_resolution=1920x1080')
   expect(deviceInfo).toHaveBeenCalledTimes(2)
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('opens the questionnaire with screen resolution when the native read fails', async ({ start }) => {
   const open = vi.spyOn(window, 'open').mockReturnValue(null)
@@ -194,7 +195,7 @@ it('opens the questionnaire with screen resolution when the native read fails', 
   expect(url.searchParams.get('hide_device_info')).toBe('1')
   expect(url.searchParams.has('prefill_app_locale')).toBe(false)
   expect(deviceInfo).toHaveBeenCalledOnce()
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('reports the account sampled by the click when a native read outlasts a sign-out', async ({ start }) => {
   const open = vi.spyOn(window, 'open').mockReturnValue(null)
@@ -211,7 +212,7 @@ it('reports the account sampled by the click when a native read outlasts a sign-
   device.resolve('platform=darwin; os=15.0; app_arch=arm64; memory_gib=16.0')
   await vi.waitFor(() => { expect(open).toHaveBeenCalledOnce() })
   expect(new URL(String(open.mock.calls.at(-1)![0])).searchParams.get('prefill_uid')).toBe('account-user')
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('publishes one avatar load and retries it through the shared Settings refresh action', async ({ start }) => {
   const images: HTMLImageElement[] = []
@@ -253,7 +254,7 @@ it('publishes one avatar load and retries it through the shared Settings refresh
   await vi.waitFor(() => { expect(actions.hooks.account.getSnapshot().view).toEqual(view) })
   expect(actions.hooks.account.getSnapshot().avatar).toBeUndefined()
   expect(images[3]!.getAttribute('src')).toBeNull()
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('keeps successful account refreshes silent and reports only failed reads', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -287,7 +288,7 @@ it('keeps successful account refreshes silent and reports only failed reads', as
     field: 'balance',
   }))
   expect(JSON.stringify(output.mock.calls)).not.toContain('private-rpc-detail')
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('coalesces refreshes, publishes independent failures, and rejects stale responses after sign-out or unload', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -321,7 +322,7 @@ it('coalesces refreshes, publishes independent failures, and rejects stale respo
   await request
   // Unloading ends the grant, which clears the account state; the late profile publishes nothing.
   expect(actions.hooks.account.getSnapshot()).toMatchObject({ view: undefined, details: undefined })
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 for (const desktop of [false, true]) it(`uses the browser or Desktop login carrier (Desktop: ${desktop}) and exposes operation errors`, async ({ start, mock }) => {
   const open = vi.spyOn(window, 'open').mockReturnValue(null)
@@ -346,7 +347,7 @@ for (const desktop of [false, true]) it(`uses the browser or Desktop login carri
   await actions.signOut()
   // The launcher renders nothing, so the refused Remote call reaches the caller unchanged.
   await expect(actions.signOut()).rejects.toBe(failure.error)
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('navigates the preopened browser tab to the themed authorization page', async ({ start, mock }) => {
   const replace = vi.fn()
@@ -361,7 +362,7 @@ it('navigates the preopened browser tab to the themed authorization page', async
   c.mock.streams.push('account/watch', { type: 'snapshot', state: { ...view, attempt } })
   const theme = (c.ctx.get('theme') as ThemeRuntime).getTheme().active.colorScheme
   await vi.waitFor(() => { expect(replace).toHaveBeenCalledExactlyOnceWith(`${attempt.authorizeUrl}?theme=${theme}`) })
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('uses the Desktop stream origin and exposes the native platform bridge', async ({ start, mock }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -395,7 +396,7 @@ it('uses the Desktop stream origin and exposes the native platform bridge', asyn
   mock.remote.account.startSignIn.mockResolvedValue(ok(view))
   await actions.start()
   expect(mock.remote.account.startSignIn).toHaveBeenCalledWith(expect.objectContaining({ locale: 'en' }), 'http://localhost:9876', 'desktop')
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 
 it('re-reads the account when the shared host returns from top-up, and not from usage or an absent page', async ({ start, mock }) => {
@@ -434,7 +435,7 @@ it('re-reads the account when the shared host returns from top-up, and not from 
   host.closePage()
   await vi.waitFor(() => { expect(mock.remote.account.getNotifications).toHaveBeenCalledOnce() })
   expect(mock.remote.account.getProfile).toHaveBeenCalledOnce()
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('re-reads profile and balance but no bonus for the onboarding recharge return, and nothing on supersede or release', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -483,7 +484,7 @@ it('re-reads profile and balance but no bonus for the onboarding recharge return
   await vi.waitFor(() => { expect(c.mock.remote.account.getBalance).toHaveBeenCalledOnce() })
   await c.flush()
   expect(c.mock.remote.account.getNotifications.mock.calls.length).toBe(bonusesBefore)
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('waits for an in-flight pre-return read before the post-top-up read', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -522,7 +523,7 @@ it('waits for an in-flight pre-return read before the post-top-up read', async (
     // A failed assertion above must not strand the read the host is awaiting.
     pending.resolve(ok(null))
   }
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('publishes a terminal state-stream failure without mistaking it for plugin disposal', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -531,7 +532,7 @@ it('publishes a terminal state-stream failure without mistaking it for plugin di
   await c.mock.streams.opened('account/watch', 1)
   c.mock.streams.end('account/watch')
   await vi.waitFor(() => { expect(actions.hooks.account.getSnapshot().failed).toBe(true) })
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('ignores a terminal stream error when plugin disposal already owns teardown', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -551,7 +552,7 @@ it('ignores a terminal stream error when plugin disposal already owns teardown',
   await vi.waitFor(() => { expect(disposal).toBeDefined() })
   await disposal
   expect(actions.hooks.account.getSnapshot().failed).toBe(false)
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('samples the build version, language, and UTC offset for every account call', async ({ start }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -570,7 +571,7 @@ it('samples the build version, language, and UTC offset for every account call',
   expect(c.mock.remote.account.getNotifications).toHaveBeenLastCalledWith({
     version: '0.0.0-test', locale: 'en', timezoneOffsetSeconds: 18_000,
   })
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('reads the account task impact and reports a refused query', async ({ start, mock }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -580,7 +581,7 @@ it('reads the account task impact and reports a refused query', async ({ start, 
   expect(await actions.hasRunningAccountTasks()).toBe(true)
   mock.remote.account.hasRunningAccountTasks.mockResolvedValueOnce({ ok: false, error: new RemoteError('gateway/internal', 'offline', {}) })
   await expect(actions.hasRunningAccountTasks()).rejects.toThrow('account task query failed')
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 
 it('forwards live account notices and removes their subscriptions', async ({ start }) => {
@@ -630,7 +631,7 @@ for (const native of [false, true]) it(`exposes desktop progress actions and dis
   await c.unload(SELF)
   expect(c.ctx.slots.entries('shell.overlay').some(entry => entry.options.id === 'desktop-onboarding')).toBe(false)
   expect(mock.remote.account.getBalance).not.toHaveBeenCalled()
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 it('applies API-key defaults through the desktop slot and shared configuration owners', async ({ start, mock }) => {
   vi.stubGlobal('dshDesktop', {})
@@ -659,7 +660,7 @@ it('applies API-key defaults through the desktop slot and shared configuration o
   expect(hasApiKey).toHaveBeenCalled()
   expect(values['ui-settings']).toEqual({ enabled: true })
   expect(values['ui-chat']).toMatchObject({ transcriptView: 'standard' })
-}, 60_000)
+}, CLIENT_TEST_TIMEOUT_MS)
 
 
 it('ignores a delayed iterator rejection after the account plugin has unloaded', async ({ start }) => {

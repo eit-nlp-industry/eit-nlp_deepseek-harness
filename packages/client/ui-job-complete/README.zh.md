@@ -7,7 +7,7 @@ kind: "package-reference"
 
 [English](README.md) | 中文
 
-## 摘要
+## 概述
 
 当任务区提供完成回调时，在 `jobs.row.action` 上注册完成按钮。
 
@@ -16,6 +16,7 @@ kind: "package-reference"
 - [使用本包](#use-this-package)
 - [模型体验](#model-experience)
 - [已知限制与后续工作](#known-limitations-and-deferred-work)
+- [开发备注](#dev-note)
 
 <a id="use-this-package"></a>
 ## 使用本包
@@ -25,13 +26,24 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-None, as the complete button calls the jobs service and adds no model input.
+无，因为完成按钮只调用任务服务，不增加模型输入。
 
-#### KV Cache effect
+#### KV 缓存影响
 
-None; the plugin does not change model requests.
+无；本插件不改变模型请求。
 
-<a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与后续工作
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - 没有完成回调的行不渲染按钮。
+
+<a id="dev-note"></a>
+### 开发备注
+
+<details>
+<summary>维护者上下文</summary>
+
+无。
+
+</details>

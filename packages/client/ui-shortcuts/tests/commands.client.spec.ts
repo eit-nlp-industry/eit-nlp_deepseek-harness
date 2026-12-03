@@ -12,6 +12,7 @@ import type { ReferenceInjected } from '../src/client/Reference.tsx'
 import type { createShortcutsStore } from '../src/client/store.ts'
 
 const it = createClientTest({ roster: webApp })
+const CLIENT_TEST_TIMEOUT_MS = Number(process.env.DSH_COVERAGE_TEST_TIMEOUT_MS || 60_000)
 
 describe('assembled shortcut command owners', () => {
   it('keeps desktop defaults out of Web and removes commands on owner unload', async ({ start }) => {
@@ -49,7 +50,7 @@ describe('assembled shortcut command owners', () => {
     for (const owner of ['ui-settings-general', 'ui-layout']) await client.unload(`@deepseek-ai/dsh-client-${owner}`)
     expect(ownedRows()).toEqual([])
     expect(shortcuts.fixedCatalog.getSnapshot().some(row => row.id.startsWith('fixed.'))).toBe(false)
-  }, 60_000)
+  }, CLIENT_TEST_TIMEOUT_MS)
 
   it('toggles foreground dialogs, permits shortcuts above settings, and blocks settings behind shortcuts', async ({ start }) => {
     const previous = document.documentElement.dataset.platform

@@ -9,6 +9,7 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-registry-native'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import ToolRuntime, { projectToolSchema } from '@deepseek-ai/dsh-tools'
 import { apply, DEFAULT_RENDER_UI_DESCRIPTION } from '@deepseek-ai/dsh-tool-json-render'
 import * as toolJsonRender from '@deepseek-ai/dsh-tool-json-render'
@@ -24,6 +25,7 @@ function requestTarget(input: RequestInfo | URL | undefined): string {
 describe('dsh-tool-json-render real-load-path guard', () => {
   it('rejects an unsupported form action through the tool executor before fetching', async () => {
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)
@@ -54,6 +56,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
 
   it('registers render_ui on the tool runtime', async () => {
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)
@@ -67,6 +70,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
 
   it('declares answer replacement only for successful display results', async () => {
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)
@@ -93,6 +97,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
 
   it('keeps the pinned render_ui schema aligned with the mounted tool', async () => {
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolExecutor)
@@ -119,6 +124,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
     try {
       delete process.env.JSON_RENDER_BASE_URL
       const disabled = new Context()
+      await disabled.plugin(SessionProjectionRegistry)
       await disabled.plugin(SystemPrompt)
       await disabled.plugin(ToolRuntime)
       await disabled.plugin(NativeToolExecutor)
@@ -128,6 +134,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
       expect(() => { apply(disabled, { timeoutMs: 1.5 }) }).toThrow(/positive integer/)
 
       const configured = new Context()
+      await configured.plugin(SessionProjectionRegistry)
       await configured.plugin(SystemPrompt)
       await configured.plugin(ToolRuntime)
       await configured.plugin(NativeToolExecutor)
@@ -142,6 +149,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
 
       process.env.JSON_RENDER_BASE_URL = '   '
       const fallback = new Context()
+      await fallback.plugin(SessionProjectionRegistry)
       await fallback.plugin(SystemPrompt)
       await fallback.plugin(ToolRuntime)
       await fallback.plugin(NativeToolExecutor)
@@ -153,6 +161,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
 
       process.env.JSON_RENDER_BASE_URL = 'http://env.test/'
       const fromEnv = new Context()
+      await fromEnv.plugin(SessionProjectionRegistry)
       await fromEnv.plugin(SystemPrompt)
       await fromEnv.plugin(ToolRuntime)
       await fromEnv.plugin(NativeToolExecutor)
@@ -165,6 +174,7 @@ describe('dsh-tool-json-render real-load-path guard', () => {
       if (!failed.isError) expect(JSON.stringify(failed.content)).toContain('拒绝')
 
       const formHost = new Context()
+      await formHost.plugin(SessionProjectionRegistry)
       await formHost.plugin(SystemPrompt)
       await formHost.plugin(ToolRuntime)
       await formHost.plugin(NativeToolExecutor)

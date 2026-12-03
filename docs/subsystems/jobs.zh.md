@@ -156,6 +156,11 @@ interface JobHandle {
 /** Hooks through which the runtime controls and observes producer work. */
 interface JobHooks {
   /**
+   * 由生产者选择支持人工完成；调用应同步、幂等，并最终通过 done 返回实际终态。
+   * 未提供时不展示完成按钮。抛错由调用方处理，注册表不伪造成功或终止资源。
+   */
+  complete?(): void
+  /**
    * Request termination. Must be synchronous, idempotent, and eventually settle
    * {@link done}; throws propagate. The optional reason is forwarded verbatim.
    */
@@ -297,6 +302,8 @@ interface JobView {
   readonly outputLimitBytes?: number
   /** Current lifecycle state. */
   readonly status: JobStatus
+  /** 当前运行中的生产者支持人工完成时为 true；其他任务省略此字段。 */
+  readonly canComplete?: true
   /** The producer's live progress line (`3/10`, the current phase); cleared at settlement. */
   readonly progress?: string
   /** Terminal reason (`exit code: 3`); a recorded kill reason is merged in. */

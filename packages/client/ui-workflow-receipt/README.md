@@ -16,6 +16,7 @@ A user-text rule shows `我已提交编辑后的流程` when the Session text st
 - [Use this package](#use-this-package)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
+- [Dev Note](#dev-note)
 
 <a id="use-this-package"></a>
 ## Use this package
@@ -31,7 +32,18 @@ None, as the receipt rule changes displayed text and leaves the Session text unc
 
 None; the plugin does not change model requests.
 
-<a id="known-limitations-and-deferred-work"></a>
 ## Known Limitations and Deferred Work
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - The rule matches only a message that starts with the receipt marker.
+
+<a id="dev-note"></a>
+### Dev Note
+
+<details>
+<summary>Maintainer context</summary>
+
+None.
+
+</details>

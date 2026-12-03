@@ -16,6 +16,7 @@ Registers the local page while `body` has `data-dsh-product-theme`. Light, dark,
 - [Use this package](#use-this-package)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
+- [Dev Note](#dev-note)
 
 <a id="use-this-package"></a>
 ## Use this package
@@ -31,7 +32,18 @@ None, as product-page presentation does not construct model input.
 
 None; the plugin does not change model requests.
 
-<a id="known-limitations-and-deferred-work"></a>
 ## Known Limitations and Deferred Work
 
+<a id="known-limitations-and-deferred-work"></a>
+
 - The page activates only after the theme presenter sets `data-dsh-product-theme`.
+
+<a id="dev-note"></a>
+### Dev Note
+
+<details>
+<summary>Maintainer context</summary>
+
+None.
+
+</details>

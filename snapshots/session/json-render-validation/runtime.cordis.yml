@@ -49,3 +49,7 @@
   disabled: true
 - id: hooks-codex
   disabled: true
+- id: agent-team
+  disabled: true
+- id: tool-agent-team
+  disabled: true

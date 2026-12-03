@@ -1,12 +1,34 @@
-import { mkdtempSync, rmSync, symlinkSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findConcreteTermViolations, readTrackedSource } from './verify-concrete-terms.ts'
 
 const blockedTerm = 'prove' + 'nance'
+const deploymentSnapshot = 'dsh-data/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/.dsh/n8n/gate0_summary.json'
 
 describe('concrete terminology policy', () => {
+  it('retains an imported filename only with its captured contents', () => {
+    const file = 'dsh-data/eit-nlp@outlook.com/Aris-sg3PqrXt033ICv8X/modes/development-preset/skills/ui-ux-pro-max/data/data-' + blockedTerm + '.json'
+    const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+    expect(findConcreteTermViolations(file, source)).toEqual([])
+    expect(findConcreteTermViolations(file, source + '\n')).toEqual([{ file, line: null }])
+    const copy = file.replace('.json', '-copy.json')
+    expect(findConcreteTermViolations(copy, source)).toEqual([{ file: copy, line: null }])
+  })
+
+  it('retains fixed deployment evidence with either Git text newline convention', () => {
+    const source = readFileSync(new URL('../' + deploymentSnapshot, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+    expect(findConcreteTermViolations(deploymentSnapshot, source)).toEqual([])
+    expect(findConcreteTermViolations(deploymentSnapshot, source.replaceAll('\n', '\r\n'))).toEqual([])
+  })
+
+  it('checks edited deployment evidence and identical content at an unlisted path', () => {
+    const source = readFileSync(new URL('../' + deploymentSnapshot, import.meta.url), 'utf8')
+    expect(findConcreteTermViolations(deploymentSnapshot, source + '\n' + blockedTerm).length).toBeGreaterThan(0)
+    expect(findConcreteTermViolations(deploymentSnapshot.replace('.json', '-current.json'), source).length).toBeGreaterThan(0)
+  })
+
   it('rejects case variants in paths, prose, and identifiers', () => {
     expect(findConcreteTermViolations(`docs/${blockedTerm}-notes.md`, [
       'origin metadata',

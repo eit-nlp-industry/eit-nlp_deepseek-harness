@@ -1,6 +1,6 @@
 ---
 description: "供 DSH 渲染工具与客户端共用的地图位置解析和定位适配器标识。"
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @deepseek-ai/dsh-json-render-protocol
@@ -26,6 +26,7 @@ kind: "package-library"
 
 实时与校园演示来源标识对应现有 DSH 适配器。其他渲染宿主通过 eit-json-render 的结构化地图绑定请求提供自己的路径和追踪标识；该 SDK 不导入本包。请求与失败处理见[渲染工具](../tool-json-render/README.zh.md)。
 
+<a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与后续工作
 
 - 当前 DSH 订阅适配器在每个渲染 payload 中使用一个共享位置路径。独立位置存储需要同时扩展消费方协议。

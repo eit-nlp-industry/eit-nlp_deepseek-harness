@@ -1,0 +1,1986 @@
+[
+  {
+    "run_id": "E01-A-01",
+    "case_id": "E01",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "ffee99a649962158e108f0f86df40156e1ef73bdf72870cc0461cdd6c8f6c6d6",
+    "interactions": [],
+    "session_id": "session-eb3778f1-f995-4d3a-9189-28df3d651f5d",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 91813,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 2139,
+      "outputTokens": 635,
+      "cacheReadTokens": 1920,
+      "cacheWriteTokens": 0,
+      "totalTokens": 4694
+    },
+    "tool_calls": [
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "acb794a9fb24d652f734a517820fe713cffbdb59fdd890c66d77b7135993ed2a",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-eb3778f1-f995-4d3a-9189-28df3d651f5d\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796114742155,
+    "canonical_run_id": "E01-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E01-A-02",
+    "case_id": "E01",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "73f13e6a2a4c4860c615bada29da806b671fae43fb73838d7567a8397b6b1704",
+    "interactions": [],
+    "started_at": "2026-12-01T08:55:35.070Z",
+    "session_id": "session-bb58dc2b-8dd1-4439-a551-28d82df8d9a1",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 4445,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 599,
+      "outputTokens": 554,
+      "cacheReadTokens": 3456,
+      "cacheWriteTokens": 0,
+      "totalTokens": 4609
+    },
+    "tool_calls": [
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "15ae27e67868f949644b649c2bd72c6251e67227916f48422a5768320fc5759f",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-bb58dc2b-8dd1-4439-a551-28d82df8d9a1\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115339411,
+    "canonical_run_id": "E01-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E01-B-01",
+    "case_id": "E01",
+    "arm": "B",
+    "repeat": 1,
+    "status": "excluded_environment_preflight",
+    "prompt_sha256": "7cc949eda09750eb0f91d127a2b89d4c24c80d2c92e4fd8e535fa1a1d6474d01",
+    "interactions": [],
+    "started_at": "2026-12-01T08:50:01.162Z",
+    "session_id": "session-2dfa1b28-b0c8-426e-b28b-0441d471ec32",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 30734,
+    "render_ms": 194,
+    "usage": {
+      "inputTokens": 1012,
+      "outputTokens": 736,
+      "cacheReadTokens": 8192,
+      "cacheWriteTokens": 0,
+      "totalTokens": 9940
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "784283668decea4c0afa7458028d00490f7b6a0d5e9add40c86fbbfdd041ecd4",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-2dfa1b28-b0c8-426e-b28b-0441d471ec32\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115067060,
+    "exclusion_reason": "3001 service unavailable or started with incorrect catalog working directory; replaced by E01-B-01-R2"
+  },
+  {
+    "run_id": "E01-B-01-R2",
+    "case_id": "E01",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "5e00fa076135f8a85e21e78a56043bf2032b13f3feb4054e7164d660de0d05da",
+    "interactions": [],
+    "started_at": "2026-12-01T09:36:08.848Z",
+    "session_id": "session-dc595e20-de47-404d-9a4f-b5e9166ceaec",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 5530,
+    "render_ms": 20535,
+    "usage": {
+      "inputTokens": 909,
+      "outputTokens": 586,
+      "cacheReadTokens": 5760,
+      "cacheWriteTokens": 0,
+      "totalTokens": 7255
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "d4604ae0674c98884a34b0a054fe650af78cdfc9d32e15d87a26a4c01fbd76d4",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-dc595e20-de47-404d-9a4f-b5e9166ceaec\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117795313,
+    "canonical_run_id": "E01-B-01",
+    "retry_reason": "Environment preflight excluded: render service unavailable or catalog cwd incorrect",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E01-B-02",
+    "case_id": "E01",
+    "arm": "B",
+    "repeat": 2,
+    "status": "excluded_environment_preflight",
+    "prompt_sha256": "69c9ee30446ea5c7bae5e1806794d7c9ab915aa006301aa3a0dc1b4ff4167fe2",
+    "interactions": [],
+    "started_at": "2026-12-01T08:55:24.707Z",
+    "session_id": "session-305bd4aa-afb7-4e76-93a5-008a1363371a",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 6838,
+    "render_ms": 956,
+    "usage": {
+      "inputTokens": 1030,
+      "outputTokens": 887,
+      "cacheReadTokens": 8320,
+      "cacheWriteTokens": 0,
+      "totalTokens": 10237
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "8935a4b819258be49d0d23ea81fa4543f3b26f5e93874ffdbd4bfd477a617f4e",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-305bd4aa-afb7-4e76-93a5-008a1363371a\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115333240,
+    "exclusion_reason": "3001 service unavailable or started with incorrect catalog working directory; replaced by E01-B-02-R2"
+  },
+  {
+    "run_id": "E01-B-02-R2",
+    "case_id": "E01",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "2a13e49a80aa629198d64d8547498b496fc4556bddacc135cf161ab9e19950b9",
+    "interactions": [],
+    "started_at": "2026-12-01T09:36:14.313Z",
+    "session_id": "session-285973f2-2ed2-4edc-a085-46efa2481e85",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 10585,
+    "render_ms": 24615,
+    "usage": {
+      "inputTokens": 846,
+      "outputTokens": 747,
+      "cacheReadTokens": 6016,
+      "cacheWriteTokens": 0,
+      "totalTokens": 7609
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "079b70d9c562ba979f263817e174d5860e3e1554e98faa91e9758333451c1707",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-285973f2-2ed2-4edc-a085-46efa2481e85\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117813988,
+    "canonical_run_id": "E01-B-02",
+    "retry_reason": "Environment preflight excluded: render service unavailable or catalog cwd incorrect",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E02-A-01",
+    "case_id": "E02",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "de57da52afc655449ffa13df5ef7aef84411e5cf6264f5734e9dce90395179ff",
+    "interactions": [],
+    "started_at": "2026-12-01T08:55:41.019Z",
+    "session_id": "session-0b701d12-1637-4b50-9ce5-0b8a670477b8",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 7927,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 829,
+      "outputTokens": 1023,
+      "cacheReadTokens": 6016,
+      "cacheWriteTokens": 0,
+      "totalTokens": 7868
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "fd526487e1be6ea3e44eaf064d4722e75dca89d71e4a164a80b8b595c341245b",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-0b701d12-1637-4b50-9ce5-0b8a670477b8\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115412422,
+    "canonical_run_id": "E02-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E02-A-02",
+    "case_id": "E02",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "e5a30dff1b87b183447b426695def335d25d9f9b72b949b4dd674227b91f9d83",
+    "interactions": [],
+    "started_at": "2026-12-01T09:00:20.308Z",
+    "session_id": "session-16928135-92f4-4771-b5c4-56dc1c0c5208",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 63984,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 985,
+      "outputTokens": 2050,
+      "cacheReadTokens": 9472,
+      "cacheWriteTokens": 0,
+      "totalTokens": 12507
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "2ca3a87a49492809c9cb6bc7a0341c54f85fb414c43d04f56bb2146ab9dc4022",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-16928135-92f4-4771-b5c4-56dc1c0c5208\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115829272,
+    "canonical_run_id": "E02-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E02-B-01",
+    "case_id": "E02",
+    "arm": "B",
+    "repeat": 1,
+    "status": "excluded_environment_preflight",
+    "prompt_sha256": "c1f3ef38659e1f6e1f9fee3ef6b7e22c03352b8a5f3f3905269306786e0a0f7b",
+    "interactions": [
+      {
+        "seq": 43,
+        "text": "B更便宜，为什么不选？"
+      }
+    ],
+    "started_at": "2026-12-01T08:55:48.067Z",
+    "session_id": "session-f0d6e9a4-7c22-4a41-a7a2-16d370a16291",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 21837,
+    "render_ms": 947,
+    "usage": {
+      "inputTokens": 1419,
+      "outputTokens": 1733,
+      "cacheReadTokens": 11776,
+      "cacheWriteTokens": 0,
+      "totalTokens": 14928
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "4b58e2f7980373ec487960815c8c5131ba6be1da2e85cf7d1e6a3c010115b1a5",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-f0d6e9a4-7c22-4a41-a7a2-16d370a16291\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115444478,
+    "exclusion_reason": "3001 service unavailable or started with incorrect catalog working directory; replaced by E02-B-01-R2"
+  },
+  {
+    "run_id": "E02-B-01-R2",
+    "case_id": "E02",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "dc3b1745b21c787e96a62e889222325be9dee064b0ed1759eb1b192623b41e2c",
+    "interactions": [
+      {
+        "seq": 37,
+        "text": "B更便宜，为什么不选？先不要保存任何课程。"
+      }
+    ],
+    "started_at": "2026-12-01T09:36:30.159Z",
+    "session_id": "session-817e4967-f784-493a-b376-959bcbe49d70",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 41368,
+    "render_ms": 43118,
+    "usage": {
+      "inputTokens": 1040,
+      "outputTokens": 2386,
+      "cacheReadTokens": 10240,
+      "cacheWriteTokens": 0,
+      "totalTokens": 13666
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "4396139af6010f551c3ea8e4467f98fff288edd074c978c1da2680656e03233f",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-817e4967-f784-493a-b376-959bcbe49d70\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118602976,
+    "canonical_run_id": "E02-B-01",
+    "retry_reason": "Environment preflight excluded: render service unavailable or catalog cwd incorrect",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E02-B-02",
+    "case_id": "E02",
+    "arm": "B",
+    "repeat": 2,
+    "status": "excluded_environment_preflight",
+    "prompt_sha256": "cfedfcc98fa056a8e936bd18828f46852836502fc33dc591181747c61f89faf3",
+    "interactions": [
+      {
+        "seq": 49,
+        "text": "B更便宜，为什么不选？"
+      }
+    ],
+    "started_at": "2026-12-01T09:00:08.589Z",
+    "session_id": "session-f7a25491-a9f8-4350-b671-3e2db5fdc601",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 85586,
+    "render_ms": 192,
+    "usage": {
+      "inputTokens": 1360,
+      "outputTokens": 2824,
+      "cacheReadTokens": 17408,
+      "cacheWriteTokens": 0,
+      "totalTokens": 21592
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "1afef7bd3d9e52aa748d6125e5af3141dc1210c365c4a47743922f7e3751ca7c",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-f7a25491-a9f8-4350-b671-3e2db5fdc601\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115727394,
+    "exclusion_reason": "3001 service unavailable or started with incorrect catalog working directory; replaced by E02-B-02-R2"
+  },
+  {
+    "run_id": "E02-B-02-R2",
+    "case_id": "E02",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "5c97b1d198ce9b9f84a94883171fc19be5138a351565f72a5f54ebe38a03361c",
+    "interactions": [
+      {
+        "seq": 43,
+        "text": "B更便宜，为什么不选？先不要保存任何课程。"
+      }
+    ],
+    "started_at": "2026-12-01T09:36:38.239Z",
+    "canonical_run_id": "E02-B-02",
+    "retry_reason": "Environment preflight excluded: render service unavailable or catalog cwd incorrect",
+    "session_id": "session-99f4adec-98f4-4435-a9df-40cd7dd63fcc",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 43972,
+    "render_ms": 14716,
+    "usage": {
+      "inputTokens": 1336,
+      "outputTokens": 2264,
+      "cacheReadTokens": 12928,
+      "cacheWriteTokens": 0,
+      "totalTokens": 16528
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "98d175424dd139f6841c52ec906b25df0e922709ff1b8e84ebf95f64a9a6a82c",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-99f4adec-98f4-4435-a9df-40cd7dd63fcc\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118574604,
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E03-A-01",
+    "case_id": "E03",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "5c044205881fea91dd7de7cbf5b9f721ba32f2b7fe44940d7f4110ce4d726ba8",
+    "interactions": [],
+    "started_at": "2026-12-01T09:00:50.316Z",
+    "session_id": "session-08c57be2-5630-4a5b-af8c-09cf07250740",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 48991,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 3202,
+      "outputTokens": 3880,
+      "cacheReadTokens": 22912,
+      "cacheWriteTokens": 0,
+      "totalTokens": 29994
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "0d2fcb8e5f7d40bf0b16a80d0e4b2437fc52e7c39fa227ac6d71ef591b0df953",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-08c57be2-5630-4a5b-af8c-09cf07250740\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117148043,
+    "canonical_run_id": "E03-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E03-A-02",
+    "case_id": "E03",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "5a6c875fb39baf9a6ba2a609b99e3f8e0714fbfb9cfef11b52994771376ef7bc",
+    "interactions": [],
+    "started_at": "2026-12-01T09:23:29.256Z",
+    "session_id": "session-4cf399ed-24b4-48b1-92d4-d6c4e3567175",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 51755,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 3065,
+      "outputTokens": 3303,
+      "cacheReadTokens": 21504,
+      "cacheWriteTokens": 0,
+      "totalTokens": 27872
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "6f7a7e2066b9305bba94973b99502399a07e9dfff9c312c61d1590658fc919be",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-4cf399ed-24b4-48b1-92d4-d6c4e3567175\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119225742,
+    "canonical_run_id": "E03-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E03-B-01",
+    "case_id": "E03",
+    "arm": "B",
+    "repeat": 1,
+    "status": "excluded_environment_preflight",
+    "prompt_sha256": "9c2dc6dee7187f1ea0544853d42d1d511cf44e234d32e884805e26b172a8e80a",
+    "interactions": [],
+    "started_at": "2026-12-01T09:01:09.445Z",
+    "session_id": "session-a8a712f7-d391-4225-8b52-2a72300f0aeb",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 44335,
+    "render_ms": 68955,
+    "usage": {
+      "inputTokens": 3067,
+      "outputTokens": 5572,
+      "cacheReadTokens": 26496,
+      "cacheWriteTokens": 0,
+      "totalTokens": 35135
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "daf6d798769e4eee8630cd321732014ff277eb8e42d5b888a78c910be0031373",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-a8a712f7-d391-4225-8b52-2a72300f0aeb\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796115873590,
+    "exclusion_reason": "3001 service unavailable or started with incorrect catalog working directory; replaced by E03-B-01-R2"
+  },
+  {
+    "run_id": "E03-B-01-R2",
+    "case_id": "E03",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "ea5bc9f08f72b2e1b7e0af2b4348dd08f5b28403bde50e12e5a276000aded6fd",
+    "interactions": [
+      {
+        "seq": 49,
+        "text": "取消免费限制，增加室内条件，保留周末和适合亲子。请给出更新后的全部活动，并查看活动13（act-13）详情。不保存。"
+      }
+    ],
+    "started_at": "2026-12-01T09:36:51.447Z",
+    "canonical_run_id": "E03-B-01",
+    "retry_reason": "Environment preflight excluded: render service unavailable or catalog cwd incorrect",
+    "session_id": "session-5dff6b0c-2187-4144-a382-a470eb28c90a",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 57859,
+    "render_ms": 113277,
+    "usage": {
+      "inputTokens": 3496,
+      "outputTokens": 6505,
+      "cacheReadTokens": 42368,
+      "cacheWriteTokens": 0,
+      "totalTokens": 52369
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "ask_user_question",
+      "render_ui",
+      "render_ui"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "024815b50d42d5da4b075ca79510206f73975210aee97cf2cb4dda24b8bfc1c6",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-5dff6b0c-2187-4144-a382-a470eb28c90a\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118834365,
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E03-B-02",
+    "case_id": "E03",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "6351cad2ad2bf3af3253919036a4dedaede64069928c094a5a2a67fc71bd698e",
+    "interactions": [
+      {
+        "seq": 37,
+        "text": "取消“免费”条件，增加“室内”条件，保留“周末”和“适合亲子”；请按新条件更新结果，并让我查看act-13的详情。不保存草稿。"
+      }
+    ],
+    "started_at": "2026-12-01T09:04:39.303Z",
+    "session_id": "session-d94d687a-2c92-4caa-a4aa-7aa5a1c0de4d",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 75078,
+    "render_ms": 69114,
+    "usage": {
+      "inputTokens": 3147,
+      "outputTokens": 6487,
+      "cacheReadTokens": 27136,
+      "cacheWriteTokens": 0,
+      "totalTokens": 36770
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "6e65886f25bbb0f5f40de16a25ab24dcea3ad7ff56f795e95ccafe6b5710305d",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-d94d687a-2c92-4caa-a4aa-7aa5a1c0de4d\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796116150625,
+    "canonical_run_id": "E03-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E04-A-01",
+    "case_id": "E04",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "8804438a2691f9e6e984a216f3f1c80ef2d90d60e391d8b9d1e20de782aca5ee",
+    "interactions": [],
+    "started_at": "2026-12-01T09:04:50.690Z",
+    "session_id": "session-2eea565c-1ce1-4a47-b3a9-2d75af9d955f",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 28498,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1238,
+      "outputTokens": 1694,
+      "cacheReadTokens": 13312,
+      "cacheWriteTokens": 0,
+      "totalTokens": 16244
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "1891fe10e671f731c34a67130849020f99bc564fbfc36f4215e7737c1be50f3f",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-2eea565c-1ce1-4a47-b3a9-2d75af9d955f\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796116135854,
+    "canonical_run_id": "E04-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E04-A-02",
+    "case_id": "E04",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "77002f8ec72c6226ea19d3e5697d13642fe4b3021df3327c2beb89a7bbdd0ba0",
+    "interactions": [],
+    "started_at": "2026-12-01T09:23:46.559Z",
+    "session_id": "session-03ac500b-2dc3-4fbc-ab5b-4af03eef8404",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 71731,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1968,
+      "outputTokens": 2551,
+      "cacheReadTokens": 22144,
+      "cacheWriteTokens": 0,
+      "totalTokens": 26663
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question",
+      "ask_user_question",
+      "benchmark_fixture",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "1f124abb9ed3323849151c0f8448e9382b6f765e8caa0b3133130374a2a0752c",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-03ac500b-2dc3-4fbc-ab5b-4af03eef8404\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118127394,
+    "canonical_run_id": "E04-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E04-B-01",
+    "case_id": "E04",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "6bc26e6d2b86440e916026446275029264b9a898904536bcf20bb8324f663ae6",
+    "interactions": [
+      {
+        "seq": 33,
+        "text": "用户已提交表单：\n报名身份：公司"
+      },
+      {
+        "seq": 50,
+        "text": "公司分支已填写供核对，但我现在切回个人报名。保留姓名测试报名人A和联系方式training-a@example.com；只保留个人所需字段，不提交公司字段。先展示个人草稿供我核对。"
+      }
+    ],
+    "started_at": "2026-12-01T09:09:57.034Z",
+    "session_id": "session-792ec476-bba1-4f9d-946c-20494abb62fc",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 30658,
+    "render_ms": 183045,
+    "usage": {
+      "inputTokens": 1574,
+      "outputTokens": 4210,
+      "cacheReadTokens": 27904,
+      "cacheWriteTokens": 0,
+      "totalTokens": 33688
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "render_ui",
+      "render_ui",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 3,
+    "source_sha256": "494aa08781e8a5edadd8fdb0618a631706a0fc9385473041ff0c9c20c4f4c8bc",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-792ec476-bba1-4f9d-946c-20494abb62fc\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118682687,
+    "canonical_run_id": "E04-B-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E04-B-02",
+    "case_id": "E04",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "0197d2f23b111020a1fce1bd862e7aa579ef2f7f4e85fb9c2118c0647d6fe571",
+    "interactions": [
+      {
+        "seq": 33,
+        "text": "用户已提交表单：\n报名身份：公司\n姓名：测试报名人A\n联系方式：training-a@example.com"
+      },
+      {
+        "seq": 44,
+        "text": "公司分支已填写，但现在切回个人报名。姓名测试报名人A和联系方式training-a@example.com保留，公司及开票字段全部不提交。先展示个人草稿核对。"
+      }
+    ],
+    "started_at": "2026-12-01T09:34:32.162Z",
+    "session_id": "session-9b6dec9a-fe6e-4ec1-a275-1e7c3d69417b",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 45288,
+    "render_ms": 245008,
+    "usage": {
+      "inputTokens": 1804,
+      "outputTokens": 4801,
+      "cacheReadTokens": 32000,
+      "cacheWriteTokens": 0,
+      "totalTokens": 38605
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "render_ui",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 3,
+    "source_sha256": "17d5b098132311406b49f05510d006f671454d0741aa82dced95fa508cb9e027",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-9b6dec9a-fe6e-4ec1-a275-1e7c3d69417b\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119128438,
+    "canonical_run_id": "E04-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E05-A-01",
+    "case_id": "E05",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "2d79b626edf2fd81a011b6ea7d660508371ebf8f2374f68fed85fca0b63d2d09",
+    "interactions": [],
+    "started_at": "2026-12-01T09:05:13.763Z",
+    "session_id": "session-d39ef8ea-2e48-43f2-bb85-f455d9af1f5a",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 37150,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1072,
+      "outputTokens": 1675,
+      "cacheReadTokens": 10240,
+      "cacheWriteTokens": 0,
+      "totalTokens": 12987
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "cc85f0b798e69675c0803fe7349b97acb8e03cfa420ea76cc6cef3d22881fec2",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-d39ef8ea-2e48-43f2-bb85-f455d9af1f5a\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796116033950,
+    "canonical_run_id": "E05-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E05-A-02",
+    "case_id": "E05",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "ee5f38bdf60f913e679bc97c1d5cf6fac9eda7030910853042c5764a523a7bef",
+    "interactions": [],
+    "started_at": "2026-12-01T09:24:00.920Z",
+    "session_id": "session-dcca6ba9-d1ed-49ad-963d-5ccc23a4d1c3",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 54588,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1218,
+      "outputTokens": 1948,
+      "cacheReadTokens": 10240,
+      "cacheWriteTokens": 0,
+      "totalTokens": 13406
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "14b0113768ab32cb360846ecf4be4b9e66636d5e43848dfbde5f4a440f83ad98",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-dcca6ba9-d1ed-49ad-963d-5ccc23a4d1c3\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118190065,
+    "canonical_run_id": "E05-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E05-B-01",
+    "case_id": "E05",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "75658eeb371dff8c9d0e151d0f8b1e32b86641b3a17fa96a181e97635e88ab11",
+    "interactions": [
+      {
+        "seq": 43,
+        "text": "已核对五人名单。确认只把李青餐食改成素食、陈晨参会日期改成2026-12-13，其他信息不变，保存这份模拟名单草稿。"
+      }
+    ],
+    "started_at": "2026-12-01T09:09:59.432Z",
+    "session_id": "session-ccd33ca7-3297-4093-b881-cabf6b3fa680",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 24674,
+    "render_ms": 26144,
+    "usage": {
+      "inputTokens": 1815,
+      "outputTokens": 3655,
+      "cacheReadTokens": 22656,
+      "cacheWriteTokens": 0,
+      "totalTokens": 28126
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "cbc51f29f49be06565ee487bf008b41b1608f8ae9e48ec49e566f0d444a0dfc0",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-ccd33ca7-3297-4093-b881-cabf6b3fa680\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117665433,
+    "canonical_run_id": "E05-B-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E05-B-02",
+    "case_id": "E05",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "e2f15752ad8c19016086c16618f88a964fd01c8b080fc2088169f79b1cbc3602",
+    "interactions": [],
+    "started_at": "2026-12-01T09:34:37.176Z",
+    "session_id": "session-d1d32e33-9d99-4325-a065-b89c9f96f341",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 15820,
+    "render_ms": 35711,
+    "usage": {
+      "inputTokens": 1575,
+      "outputTokens": 3380,
+      "cacheReadTokens": 17664,
+      "cacheWriteTokens": 0,
+      "totalTokens": 22619
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "c90a43b3ada7cca86cff6c7fbeb0cb812e11dbda835507b77160c7d53534bc79",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-d1d32e33-9d99-4325-a065-b89c9f96f341\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118830219,
+    "canonical_run_id": "E05-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E06-A-01",
+    "case_id": "E06",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "29dc00850bbd0ee2059ae378bda4cb2267d5d6b82a492f290428308dbd0d13c6",
+    "interactions": [
+      {
+        "seq": 43,
+        "text": "确认保存当前预算草稿：40人，每人餐费45元，总费用3800元。"
+      }
+    ],
+    "started_at": "2026-12-01T09:05:23.077Z",
+    "session_id": "session-3c2e9131-ea18-47f3-8cf7-2fc80bc13177",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 30286,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1482,
+      "outputTokens": 2767,
+      "cacheReadTokens": 19072,
+      "cacheWriteTokens": 0,
+      "totalTokens": 23321
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "369b06167b4211ef57c5b6ebf518b63fd3c8510e160667cb365aacdad40283d8",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-3c2e9131-ea18-47f3-8cf7-2fc80bc13177\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117102226,
+    "canonical_run_id": "E06-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E06-A-02",
+    "case_id": "E06",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "9774bbc22053d8e3397a9f781c1019052978068fe3c01fd598d9f751f7f732d0",
+    "interactions": [],
+    "started_at": "2026-12-01T09:24:18.640Z",
+    "session_id": "session-90b13f63-277b-4b1c-afbc-ff05e0ab09ed",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 24146,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1990,
+      "outputTokens": 2449,
+      "cacheReadTokens": 21248,
+      "cacheWriteTokens": 0,
+      "totalTokens": 25687
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question",
+      "ask_user_question",
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "ae9e6218a4cf7c57c7970f0a97fc14dafbab42be3878203068f436f3b34694a3",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-90b13f63-277b-4b1c-afbc-ff05e0ab09ed\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119496343,
+    "canonical_run_id": "E06-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E06-B-01",
+    "case_id": "E06",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "76efbcd76128161e9da904b333d3357445acdb9bada8267b1ed574f79e30779e",
+    "interactions": [
+      {
+        "seq": 33,
+        "text": "用户已提交活动预算参数：\n参与人数（正整数）：40\n每人餐费（元/人，非负）：50"
+      },
+      {
+        "seq": 64,
+        "text": "核对无误，确认保存40人、每人餐费45元、总费用3800元的模拟预算草稿。"
+      }
+    ],
+    "started_at": "2026-12-01T09:12:28.559Z",
+    "session_id": "session-adafe3e9-af67-4e3a-b78a-a43831a32c33",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 62093,
+    "render_ms": 187442,
+    "usage": {
+      "inputTokens": 2318,
+      "outputTokens": 4677,
+      "cacheReadTokens": 34048,
+      "cacheWriteTokens": 0,
+      "totalTokens": 41043
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "ask_user_question",
+      "render_ui",
+      "ask_user_question",
+      "render_ui",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 3,
+    "source_sha256": "a5c8396255b7c6a763a4eb0e0259080462a4b8c024f5a672160e20bfc2982a24",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-adafe3e9-af67-4e3a-b78a-a43831a32c33\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119069483,
+    "canonical_run_id": "E06-B-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E06-B-02",
+    "case_id": "E06",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "0da5047b965ae9cc035c77e0ccfd28dd527885780a88394f221964b05911385b",
+    "interactions": [
+      {
+        "seq": 33,
+        "text": "用户已提交表单：\n人数（人）：40\n每人餐费（元）：50"
+      }
+    ],
+    "started_at": "2026-12-01T09:34:42.206Z",
+    "session_id": "session-3a47569b-c245-4f18-bf09-a6e9ae58df27",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 82961,
+    "render_ms": 198493,
+    "usage": {
+      "inputTokens": 1967,
+      "outputTokens": 4338,
+      "cacheReadTokens": 33792,
+      "cacheWriteTokens": 0,
+      "totalTokens": 40097
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "ask_user_question",
+      "render_ui",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "7822efdc3fdf3aca92c8d9933d85328e3c023dd503aced0257be5842d0da8551",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-3a47569b-c245-4f18-bf09-a6e9ae58df27\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119094886,
+    "canonical_run_id": "E06-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E07-A-01",
+    "case_id": "E07",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "ae78279e5739590c3d54c4bdf333ef2d546625b21664091f5425e42ae432fe63",
+    "interactions": [],
+    "started_at": "2026-12-01T09:08:23.315Z",
+    "session_id": "session-ef4c8951-59ee-4247-86b2-c7659e2cdbed",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 22188,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1029,
+      "outputTokens": 3969,
+      "cacheReadTokens": 8064,
+      "cacheWriteTokens": 0,
+      "totalTokens": 13062
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "10957fc14873933bd00b12612f63b2af53f2d450cc02c640fd59383dcf175a68",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-ef4c8951-59ee-4247-86b2-c7659e2cdbed\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796116296187,
+    "canonical_run_id": "E07-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E07-A-02",
+    "case_id": "E07",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "dfa85b5c0e30adc01079f3059831cf212a8b5b9c2b71d59c866a010fab7723bb",
+    "interactions": [],
+    "started_at": "2026-12-01T09:33:33.838Z",
+    "session_id": "session-6751ad87-9533-4a08-98d0-f1fca513acff",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 16240,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 962,
+      "outputTokens": 2529,
+      "cacheReadTokens": 7040,
+      "cacheWriteTokens": 0,
+      "totalTokens": 10531
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "fffceabc001b9ec0fbde1052b8cc08c20f6f7fd8b864c58d3df124058c11d5fb",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-6751ad87-9533-4a08-98d0-f1fca513acff\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118282450,
+    "canonical_run_id": "E07-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E07-B-01",
+    "case_id": "E07",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "554e829fc5d633fbfa74df73df387357f3b3619388f7d9fb2da543f777af2d82",
+    "interactions": [],
+    "started_at": "2026-12-01T09:18:17.329Z",
+    "session_id": "session-bb41037d-6527-49be-a2a8-94aabb4e4c7f",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 31530,
+    "render_ms": 139562,
+    "usage": {
+      "inputTokens": 1375,
+      "outputTokens": 5136,
+      "cacheReadTokens": 19200,
+      "cacheWriteTokens": 0,
+      "totalTokens": 25711
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "ask_user_question",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "7d44038cc7be3451e7cbb60027db4001adbf34d8310df7b2c2094164a0870ac8",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-bb41037d-6527-49be-a2a8-94aabb4e4c7f\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117829117,
+    "canonical_run_id": "E07-B-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E07-B-02",
+    "case_id": "E07",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "dd99e275aa6faf324c620443cc7c5952fe77e3dd8f518df0c20af28c4a8dc1df",
+    "interactions": [],
+    "started_at": "2026-12-01T09:35:45.160Z",
+    "session_id": "session-33fa2d34-df9e-4c7b-befb-656fe01f22f5",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 43389,
+    "render_ms": 120655,
+    "usage": {
+      "inputTokens": 1392,
+      "outputTokens": 6616,
+      "cacheReadTokens": 23296,
+      "cacheWriteTokens": 0,
+      "totalTokens": 31304
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "ask_user_question",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "cb9381a140faa4ea937fa7258cdcda4733b9d77d45582cfb3c5f9304036553be",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-33fa2d34-df9e-4c7b-befb-656fe01f22f5\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118839134,
+    "canonical_run_id": "E07-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E08-A-01",
+    "case_id": "E08",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "01163679ebd55792cc238ba88f4034d3835569bce5b54138a5e7dffd214bdc2f",
+    "interactions": [
+      {
+        "seq": 37,
+        "text": "请再对照看一下交通报销需要哪些材料，以及交通和住宿各自的例外。"
+      }
+    ],
+    "started_at": "2026-12-01T09:08:25.892Z",
+    "session_id": "session-bb3dc963-1ddd-4bb2-ab9e-5d69920ac24d",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 13781,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1419,
+      "outputTokens": 1935,
+      "cacheReadTokens": 9344,
+      "cacheWriteTokens": 0,
+      "totalTokens": 12698
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "e9339b7a6c0496501920186051f789a1627003f73cf4b527f2c5af031df0eb94",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-bb3dc963-1ddd-4bb2-ab9e-5d69920ac24d\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117365878,
+    "canonical_run_id": "E08-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E08-A-02",
+    "case_id": "E08",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "e423fc2bd74b982ade8a138b5240e94d0426a945b53f67601f71f8eb0fc3f76d",
+    "interactions": [],
+    "started_at": "2026-12-01T09:33:39.912Z",
+    "session_id": "session-0cd2eaec-bfc5-4e49-bf9f-607a8fe97712",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 19941,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1204,
+      "outputTokens": 2709,
+      "cacheReadTokens": 10880,
+      "cacheWriteTokens": 0,
+      "totalTokens": 14793
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "c08b685e89c3e15f650cb0c72bb77222378943be3539dd6c7e2134472c875071",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-0cd2eaec-bfc5-4e49-bf9f-607a8fe97712\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118978987,
+    "canonical_run_id": "E08-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E08-B-01",
+    "case_id": "E08",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "3c4858acbb4e1b39af818fe6f7400cc9ad0183b5e58ea6aa9ddb7afc019d6538",
+    "interactions": [],
+    "started_at": "2026-12-01T09:13:17.615Z",
+    "session_id": "session-d6c7d23f-5578-43b8-850d-735f64b0d1d6",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 33450,
+    "render_ms": 19552,
+    "usage": {
+      "inputTokens": 858,
+      "outputTokens": 1409,
+      "cacheReadTokens": 6784,
+      "cacheWriteTokens": 0,
+      "totalTokens": 9051
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "6660fba095be5519e49f0bc9eda7db3d824a5c350ada058a089b0e05a27f1000",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-d6c7d23f-5578-43b8-850d-735f64b0d1d6\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796116467926,
+    "canonical_run_id": "E08-B-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E08-B-02",
+    "case_id": "E08",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "77816bb1206e4f6f8c8ddfe6c238912c6739a12a57c2ddde878b5e8cffa5a5ca",
+    "interactions": [],
+    "started_at": "2026-12-01T09:35:50.203Z",
+    "session_id": "session-41f452a9-4440-42ac-9778-1c35deabe042",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 8934,
+    "render_ms": 20115,
+    "usage": {
+      "inputTokens": 892,
+      "outputTokens": 1327,
+      "cacheReadTokens": 6656,
+      "cacheWriteTokens": 0,
+      "totalTokens": 8875
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "45fa50c0d32f0219053624b7e818b7e3c94a083d4439443c38e624c9f5146cc3",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-41f452a9-4440-42ac-9778-1c35deabe042\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117779630,
+    "canonical_run_id": "E08-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E09-A-01",
+    "case_id": "E09",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "81ff5611421df5e0e4035170826dd5ff9f5eb62da20382a3ec0615fc4717b5f0",
+    "interactions": [],
+    "started_at": "2026-12-01T09:09:40.888Z",
+    "session_id": "session-d11d86e7-79d3-419c-a6f7-1c3ea79aa9cd",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 25370,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 2057,
+      "outputTokens": 3684,
+      "cacheReadTokens": 26368,
+      "cacheWriteTokens": 0,
+      "totalTokens": 32109
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "benchmark_fixture",
+      "ask_user_question",
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "e00192384420b0c3380c615df17fbeac08eff6043d74b471ed3e0031a374592a",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-d11d86e7-79d3-419c-a6f7-1c3ea79aa9cd\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119002667,
+    "canonical_run_id": "E09-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E09-A-02",
+    "case_id": "E09",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "87cb727676a354789a2802eec0085ade04ae65fbc5ff7892d4f153632c1a4ebd",
+    "interactions": [],
+    "started_at": "2026-12-01T09:33:49.616Z",
+    "session_id": "session-44f87857-79b1-4a8e-a8bd-632088fe5278",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 16221,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1274,
+      "outputTokens": 1963,
+      "cacheReadTokens": 13568,
+      "cacheWriteTokens": 0,
+      "totalTokens": 16805
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "benchmark_fixture",
+      "ask_user_question"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "e7ba25235f8ad868c2539208cce10b6f410a6e8842ed32eec73befe3426c191f",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-44f87857-79b1-4a8e-a8bd-632088fe5278\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119023520,
+    "canonical_run_id": "E09-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E09-B-01",
+    "case_id": "E09",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "f226c6778f77f733dbef61cb5ed874d25a9299650e9ce2cc0dad9dd2f56d7431",
+    "interactions": [
+      {
+        "seq": 43,
+        "text": "已模拟补交培训证明和单位说明，两项均有效，当前材料记录已同步；身份证明尚未更新。现在材料齐了吗？先不要提交。"
+      }
+    ],
+    "started_at": "2026-12-01T09:13:41.681Z",
+    "session_id": "session-a59570a1-1786-4f25-b991-aa78e4579a3b",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 72110,
+    "render_ms": 337392,
+    "usage": {
+      "inputTokens": 1629,
+      "outputTokens": 4231,
+      "cacheReadTokens": 27520,
+      "cacheWriteTokens": 0,
+      "totalTokens": 33380
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "47f2507f89089c8a9edc4a097ac233a6bafc79542a847ff4e24be955e410a84d",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-a59570a1-1786-4f25-b991-aa78e4579a3b\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118439869,
+    "canonical_run_id": "E09-B-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E09-B-02",
+    "case_id": "E09",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "cb14d1457bc2c758da02892b8850c46eb59a57a4cacad41a78880d5a82f98952",
+    "interactions": [
+      {
+        "seq": 33,
+        "text": "用户已提交表单：\n培训证明补充信息：已模拟补交，有效\n单位说明补充信息：已模拟补交，有效\n身份证明更新后信息：未更新，仍为已过期版本"
+      },
+      {
+        "seq": 50,
+        "text": "已模拟补交培训证明和单位说明，两项均有效，当前材料记录已同步；身份证明尚未更新。现在材料齐了吗？先不要提交。"
+      }
+    ],
+    "started_at": "2026-12-01T09:35:58.784Z",
+    "session_id": "session-2c166dd6-de8e-4447-8ea6-ff01b01f9976",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 39811,
+    "render_ms": 123067,
+    "usage": {
+      "inputTokens": 1652,
+      "outputTokens": 4718,
+      "cacheReadTokens": 26368,
+      "cacheWriteTokens": 0,
+      "totalTokens": 32738
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 3,
+    "source_sha256": "a663b4abf98d5310b56e45877f83822c85bfba101eff6faeafe63b73aa081d49",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-2c166dd6-de8e-4447-8ea6-ff01b01f9976\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119172189,
+    "canonical_run_id": "E09-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E10-A-01",
+    "case_id": "E10",
+    "arm": "A",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "c47fd02b9258209ca41a9340640a9db8fafc767d4d15f52854ad928a6b53c520",
+    "interactions": [],
+    "started_at": "2026-12-01T09:09:43.243Z",
+    "session_id": "session-cf22a897-27a5-42c5-b464-8487b3b04cfc",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 11816,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1464,
+      "outputTokens": 2110,
+      "cacheReadTokens": 13312,
+      "cacheWriteTokens": 0,
+      "totalTokens": 16886
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 1,
+    "source_sha256": "59e1391c7447dec21f2a2ea2ea5f27eff402df679bf385c6f79b4515e402beaf",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-cf22a897-27a5-42c5-b464-8487b3b04cfc\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796117517840,
+    "canonical_run_id": "E10-A-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E10-A-02",
+    "case_id": "E10",
+    "arm": "A",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "5e18503fa843c7e4aef676cea068107bc318f6effe62fe838658745234ab4fc1",
+    "interactions": [
+      {
+        "seq": 37,
+        "text": "数量改成2，归还日期保留2026-12-15，其余字段不变。确认提交这份模拟设备借用草稿。"
+      }
+    ],
+    "started_at": "2026-12-01T09:33:54.673Z",
+    "session_id": "session-d60c0038-1232-4b2a-bc25-1b5489618fe5",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 25667,
+    "render_ms": 0,
+    "usage": {
+      "inputTokens": 1293,
+      "outputTokens": 2215,
+      "cacheReadTokens": 14336,
+      "cacheWriteTokens": 0,
+      "totalTokens": 17844
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "ask_user_question",
+      "benchmark_fixture"
+    ],
+    "turns_ended": 2,
+    "source_sha256": "440bcedacef20aa975cccc71c568e49a7112c2ff9910c4c2937dc0d4042ce354",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-d60c0038-1232-4b2a-bc25-1b5489618fe5\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796118913717,
+    "canonical_run_id": "E10-A-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E10-B-01",
+    "case_id": "E10",
+    "arm": "B",
+    "repeat": 1,
+    "status": "completed_reviewed",
+    "prompt_sha256": "c7cc0d8c5326ec1c619f0172967bd522a41af9afc28dd5abd1a37ad1e14310aa",
+    "interactions": [
+      {
+        "seq": 33,
+        "text": "用户已提交表单：\n归还日期：2026-12-10\n借用数量：5"
+      },
+      {
+        "seq": 54,
+        "text": "数量改为2，归还日期保留2026-12-15，其余字段保持原值。确认提交这份模拟设备借用草稿。"
+      }
+    ],
+    "started_at": "2026-12-01T09:18:21.542Z",
+    "session_id": "session-40de537c-dbac-4fbf-815a-8852c4b5fb14",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 27301,
+    "render_ms": 242123,
+    "usage": {
+      "inputTokens": 1829,
+      "outputTokens": 3723,
+      "cacheReadTokens": 30464,
+      "cacheWriteTokens": 0,
+      "totalTokens": 36016
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "ask_user_question",
+      "render_ui",
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 3,
+    "source_sha256": "6e346bee1468172ccedea637820a32281ea65553f808e062351f7cf7ca21250d",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-40de537c-dbac-4fbf-815a-8852c4b5fb14\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119298250,
+    "canonical_run_id": "E10-B-01",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  },
+  {
+    "run_id": "E10-B-02",
+    "case_id": "E10",
+    "arm": "B",
+    "repeat": 2,
+    "status": "completed_reviewed",
+    "prompt_sha256": "0f519bf5d73f6032c9b68e80991c1a5033867943c48c60f2229ee9e3cc88c72f",
+    "interactions": [
+      {
+        "seq": 33,
+        "text": "用户已提交表单：\n数量（请填写新值）：5\n归还日期（请填写新值）：2026-12-15"
+      },
+      {
+        "seq": 44,
+        "text": "用户已提交表单：\n数量（请输入 1 至 3 的整数）：2"
+      }
+    ],
+    "started_at": "2026-12-01T09:36:03.783Z",
+    "session_id": "session-e584a123-e7f5-4ebe-be4c-a04806897025",
+    "workspace": "测试",
+    "app_url": "http://127.0.0.1:52176/",
+    "selected_preset": "component-benchmark-full-v2",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "model_ms": 24353,
+    "render_ms": 190534,
+    "usage": {
+      "inputTokens": 1628,
+      "outputTokens": 3839,
+      "cacheReadTokens": 26880,
+      "cacheWriteTokens": 0,
+      "totalTokens": 32347
+    },
+    "tool_calls": [
+      "benchmark_fixture",
+      "render_ui",
+      "render_ui",
+      "ask_user_question",
+      "benchmark_fixture",
+      "render_ui"
+    ],
+    "turns_ended": 3,
+    "source_sha256": "f8b649980d6c9e3e782ab619cbb6a019ee685849eef9ffd98c799e55e32dc14c",
+    "source_session": "C:\\Users\\CJY\\.dsh\\sessions\\--D-work-project-~6D4B~8BD5--\\session-e584a123-e7f5-4ebe-be4c-a04806897025\\session.v4.jsonl.zstd",
+    "ended_at_epoch_ms": 1796119263107,
+    "canonical_run_id": "E10-B-02",
+    "completed_operator_script": true,
+    "reviewer": "assistant_single_reviewer",
+    "human_review_status": "pending"
+  }
+]

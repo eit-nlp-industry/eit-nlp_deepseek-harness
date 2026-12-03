@@ -1,2 +1,13 @@
 /.expanded/
 __pycache__/
+
+# Complete snapshots are tracked in evidence/2026-12-02; keep local expanded copies.
+/v0.6-suitability/extension-E01-E10/runs/
+/v0.6-suitability/extension-E01-E10/preflight/
+/human-review-2026-12-02/extracted-cells.json
+/human-review-2026-12-02/normalized-reviews.json
+/新增10案例_v0.6测评证据包.zip
+
+# Archived bootstrap copies are not active repository configuration or maintained scripts.
+/v0.6-suitability/extension-E01-E10/benchmark-extension.overlay.yml
+/v0.6-suitability/extension-E01-E10/prepare_extension.py

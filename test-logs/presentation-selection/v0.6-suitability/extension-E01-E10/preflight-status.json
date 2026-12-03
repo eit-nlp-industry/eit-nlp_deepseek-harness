@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-12-01T10:12:08.853392+00:00",
+  "app_url": "http://127.0.0.1:52176/",
+  "workspace": "测试",
+  "logged_in": true,
+  "formal_runs_completed": 40,
+  "excluded_environment_attempts": 5,
+  "render_service": "http://127.0.0.1:3001",
+  "recovery": "render service started on localhost; cwd set to eit-json-render/apps/server so prompts/interactive/catalog.json resolves",
+  "history_preserved": "preflight/ and five excluded original B run folders",
+  "global_default_preset_changed": false
+}

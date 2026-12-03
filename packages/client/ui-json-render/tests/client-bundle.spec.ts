@@ -40,7 +40,7 @@ it('renders Chart and retries failed form events in the HTTP browser bundle', as
     const seeds = new Map<string, unknown>([
       ['react', localRequire('react')], ['react/jsx-runtime', localRequire('react/jsx-runtime')],
       ['react-dom', webRequire('react-dom')], ['zod', localRequire('zod')],
-      ['@deepseek-ai/dsh-client-ui-primitives', {}],
+      ['@deepseek-ai/dsh-client-ui-primitives/client', {}],
     ])
     let factory: ((require: (name: string) => unknown) => { apply?: (context: unknown) => void }) | undefined
     runInNewContext(entry.code, {

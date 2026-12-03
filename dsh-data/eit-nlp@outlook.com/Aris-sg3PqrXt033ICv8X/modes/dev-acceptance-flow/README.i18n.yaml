@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write dsh-data/eit-nlp@outlook.com/Aris-sg3PqrXt033ICv8X/modes/dev-acceptance-flow/README.md
+/development-and-acceptance-coordination-protocol-draft-v1:
+  en: 1233531d6b4ec53b
+  zh: c072eccb1a2e0cde
+/development-and-acceptance-coordination-protocol-draft-v1/files-on-disk:
+  en: d9fc0b425e47f68c
+  zh: aa26897823431f0f
+/development-and-acceptance-coordination-protocol-draft-v1/state-machine:
+  en: 0c3f6db205ac55bb
+  zh: 9bea9a7d967097e2
+/development-and-acceptance-coordination-protocol-draft-v1/development-and-acceptance-contracts:
+  en: d3d1783b0f14dfc4
+  zh: 852d4e5d69785c8d
+/development-and-acceptance-coordination-protocol-draft-v1/schema-files:
+  en: 5e478c9f50c567c5
+  zh: e96ce3c9ff0bba3e
+/development-and-acceptance-coordination-protocol-draft-v1/host-validators:
+  en: 07470b97c2141492
+  zh: 8b1cc3d78e974470
+/development-and-acceptance-coordination-protocol-draft-v1/minimal-host-loop:
+  en: d77eaf3052a94962
+  zh: 09d55082078834e4
+/development-and-acceptance-coordination-protocol-draft-v1/minimal-host-loop/multiple-prds-in-one-directory:
+  en: 25ce6638eb49f5e1
+  zh: ed02d2e3e9dbf252
+/development-and-acceptance-coordination-protocol-draft-v1/outbox-consumer:
+  en: f87f38c3b4f0aa3e
+  zh: e202a9a3ce0564cc

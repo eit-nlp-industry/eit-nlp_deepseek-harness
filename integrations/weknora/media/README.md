@@ -1,20 +1,22 @@
-# WeKnora 媒体组件
+# WeKnora media component
 
-本组件让 n8n 内的 DSH 对话显示知识库图片、放大原图，并使用原生视频控件播放与拖动视频。它是可选扩展，不修改普通 Markdown 或其他预设。
+English | [中文](README.zh.md)
 
-## 组件与数据流
+This component displays knowledge base images in DSH conversations inside n8n, enlarges originals, and uses native video controls for playback and seeking. It is optional and does not change ordinary Markdown or other presets.
 
-- @eit-nlp/dsh-weknora-media：Host provider，保存服务端配置，注册受 connection.requestRejection 保护的 /api/weknora-media/:knowledge_id。
-- @eit-nlp/dsh-weknora-media-tools：仅在指定预设中注册 weknora_get_media；它查验实际文件 ID、类型和知识库范围，生成媒体卡片元信息。
-- @eit-nlp/dsh-weknora-media-view：独立 Client 插件，在回答下方展示媒体卡片，支持历史重放、图片放大及加载重试；不接收 API Key。
+## Components and data flow
 
-模型先用已有检索工具找到文件，再调用 weknora_get_media。工具只返回文件 ID、标题、媒体类型和 MIME；presentationMeta 持久化相同的稳定事实。图片、视频字节经同源受保护路由流式传输，不发送给模型，也不写入会话 JSON。
+- @eit-nlp/dsh-weknora-media: Host provider storing server configuration and registering /api/weknora-media/:knowledge_id protected by connection.requestRejection.
+- @eit-nlp/dsh-weknora-media-tools: registers weknora_get_media only in the selected preset; verifies actual file ID, type, and knowledge base scope before preparing card metadata.
+- @eit-nlp/dsh-weknora-media-view: independent Client plugin displaying media cards below answers, with history replay, image enlargement, and load retries; receives no API key.
 
-Host 在每次加载时重新访问 WeKnora GET /api/v1/knowledge/:id 和 GET /api/v1/knowledge/:id/preview，沿用后端权限，并执行管理员配置的知识库范围限制。视频原有只读预览已经支持 Range，因此不创建公开分享链接、不需要让浏览器持有 WeKnora Key、不需要额外复制到本地或改变 MinIO 存储。会话中不保存会过期的签名播放地址；历史卡片重新打开时重新鉴权。
+The model first finds files using existing search tools, then calls weknora_get_media. The tool returns only file ID, title, media type, and MIME; presentationMeta persists the same stable facts. Image and video bytes stream through protected same-origin routes; they are neither sent to the model nor written into session JSON.
 
-## 在 profile 中启用
+On each load, Host requests WeKnora GET /api/v1/knowledge/:id and GET /api/v1/knowledge/:id/preview, retaining backend permissions and enforcing the administrator-configured knowledge base scope. The existing read-only video preview supports Range, so no public share link, browser-held WeKnora key, additional local copy, or MinIO storage change is needed. Sessions store no expiring signed playback URLs; reopening historical cards authenticates again.
 
-先使用目标 profile 的包管理流程安装三个本地包，路径按运行环境填写：
+## Enabling in a profile
+
+Install three local packages through the target profile’s package management workflow, adjusting paths for the environment:
 
 ```json
 {
@@ -26,35 +28,35 @@ Host 在每次加载时重新访问 WeKnora GET /api/v1/knowledge/:id 和 GET /a
 }
 ```
 
-在 dsh.profile.bundles 追加 @eit-nlp/dsh-weknora-media，会插入 Host provider 与 Client view。不要再手动重复插入同样的 provider/view。服务端读取 WEKNORA_BASE_URL、WEKNORA_API_KEY、可选 WEKNORA_TENANT_ID、WEKNORA_KNOWLEDGE_BASE_IDS。
+Append @eit-nlp/dsh-weknora-media to dsh.profile.bundles to insert the Host provider and Client view. Do not insert duplicate provider/view entries manually. The server reads WEKNORA_BASE_URL, WEKNORA_API_KEY, and optional WEKNORA_TENANT_ID and WEKNORA_KNOWLEDGE_BASE_IDS.
 
-在需要媒体能力的预设 plugins 数组中插入 preset-tool.example.yml 的插件行，并将 instructions.zh.txt 的规则加入该预设现有 persona。媒体工具不放在顶层，避免自动提供给其他预设。需要与其他工具区分时，两端可配置相同 toolPrefix，默认 weknora。
+Insert the plugin entry from preset-tool.example.yml into the plugins array of presets requiring media, and add instructions.zh.txt rules to their existing persona. Keep media tools out of the top level so other presets do not receive them automatically. Both sides can configure the same toolPrefix to distinguish these tools; the default is weknora.
 
-n8n 的自定义 profile 配置应在 n8n-managed workspace directory 管理段之前。容器内的依赖链接必须指向容器可见的 /opt/deepseek-harness 路径，而不是宿主机独有的目录。加载新包后从 n8n 重载该工作空间的 Harness，其他服务不需要重启。
+Custom n8n profile configuration must precede the n8n-managed workspace directory section. Container dependency links must point to container-accessible /opt/deepseek-harness paths rather than host-only directories. After loading new packages, reload that workspace’s Harness from n8n; other services need no restart.
 
-一个 profile 当前支持一个 WeKnora 媒体 provider。多租户采用各自的 profile 和 Key，不要以本组件共享管理员凭据替代用户隔离。
+A profile currently supports one WeKnora media provider. Tenants must use their own profiles and keys; shared administrator credentials do not replace user isolation.
 
-## 用户怎么用
+## User workflow
 
-选择已启用媒体的 WeKnora 知识助手，直接说：
+Select a WeKnora knowledge assistant with media enabled and ask:
 
-- 显示某张图纸（提供文件名或型号）。
-- 播放某个视频（提供名称）。
-- 同时展示图片和视频。
+- Show a drawing, specifying its filename or model.
+- Play a video, specifying its name.
+- Show images and videos together.
 
-用户不需要工具名、内部 ID、路径或播放地址。找到多个无法区分的候选时先选文件。图片在回答下方显示，可查看大图；视频显示原生播放控件，可暂停、拖动和全屏。重新加载按钮会重新请求受保护资源。播放是用户在卡片中的操作，助手不能将“卡片已附上”说成“用户已看完”。
+Users need no tool names, internal IDs, paths, or playback URLs. Choose a file first if several candidates cannot be distinguished. Images appear below the answer and can be enlarged; native video controls support pause, seek, and fullscreen. Reload requests the protected resource again. Playback is a user action in the card; the assistant must not claim the user finished watching merely because it attached a card.
 
-## 支持范围与权限
+## Supported formats and permissions
 
-支持 PNG/JPEG/GIF/WebP/AVIF/BMP 图片及 MP4/WebM/Ogg 视频，具体视频编解码能力取决于浏览器。本组件不做视频转码、内容识别或字幕生成；按文件名入库的视频也可以播放。SVG/HTML 和其他文档不由媒体路由提供，避免把主动内容当图片展示。
+Supported images are PNG/JPEG/GIF/WebP/AVIF/BMP; supported video containers are MP4/WebM/Ogg, subject to browser codec support. This component does not transcode videos, recognize content, or generate subtitles; videos indexed by filename can still play. Media routes do not serve SVG/HTML or other documents, avoiding active content presented as images.
 
-仅接收 UUID 文件 ID，不接收外部 URL、本地路径或任意请求头。浏览器认证和知识库权限校验发生在读取字节之前；未登录返回401，范围外返回403。HTTP 响应为 private, no-store 和 nosniff，转发单段 Range、Content-Range 与 Content-Length。流传输遵循背压，客户端断开会取消上游请求。
+Only UUID file IDs are accepted, not external URLs, local paths, or arbitrary headers. Browser authentication and knowledge base authorization occur before reading bytes; unauthenticated requests return 401 and out-of-scope requests return 403. HTTP responses use private, no-store and nosniff, and forward single-range Range, Content-Range, and Content-Length. Streaming respects backpressure, and client disconnection cancels the upstream request.
 
-knowledgeBaseIds 同时限制媒体 prepare 与实际加载；为空时访问范围依赖部署 Key 的服务端权限。撤销后端权限后，历史卡片也无法再加载。不要向拥有更少权限的用户分配一个权限过大的共享 Key。
+knowledgeBaseIds restricts both media prepare and actual loading. When empty, scope depends on the deployment key’s server permissions. Revoking backend access also prevents historical cards from loading. Do not assign an overly privileged shared key to users with fewer permissions.
 
-## 构建与检查
+## Build and checks
 
-此处是仓库内可选外部插件，不参加默认 profile 或根工作区的包扫描。动态 Client 使用仓库标准 clientBundle 构建器，lib/client.js 必须在部署时存在。从仓库运行：
+These are optional external plugins in the repository, outside default profiles and root workspace package scanning. The dynamic Client uses the standard clientBundle builder; lib/client.js must exist at deployment. Run from the repository:
 
 ```sh
 cd integrations/weknora/media/view
@@ -63,8 +65,8 @@ cd ../../../..
 node --test integrations/weknora/media/tests/*.test.mjs integrations/weknora/media/view/tests/*.test.mjs
 ```
 
-提交中保留构建后的 Client 文件，生产启用不需要在 n8n 容器里重新构建全部前端。修改 Client 源码后必须重建，不能只修改源码期待浏览器自动编译。
+Commit built Client files so production activation does not require rebuilding the entire frontend inside n8n. Rebuild after Client source changes; editing source alone does not make the browser compile it.
 
-验证应覆盖实际像素加载、图片放大、视频时间推进与 seek、历史重开、未登录和范围外访问。卡片准备成功不能替代播放测试。媒体卡片不增加图像/视频字节的模型 token；只增加一个工具定义、短元信息与正常文字检索。模型多轮检索仍可能产生额外 token。
+Verification should cover actual pixel loading, image enlargement, advancing video time and seeking, history reopening, unauthenticated access, and out-of-scope access. Preparing a card does not replace playback testing. Media cards add no image/video byte tokens to the model, only one tool definition, short metadata, and ordinary text retrieval. Multiple model search rounds may still add tokens.
 
-禁用时先从预设移除媒体工具，再移除 provider 与 view；会话文字保持，历史卡片在未启用 view 时不展示。未开启本组件的预设与知识库流程保持原状。
+To disable, remove media tools from presets first, then remove the provider and view. Session text remains; historical cards are hidden without the view. Presets and knowledge base workflows that never enabled this component remain unchanged.

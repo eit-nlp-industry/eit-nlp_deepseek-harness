@@ -298,8 +298,10 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.panel :global(.eit-jr-preview > button:hover) {
-  background: var(--dsw-alias-interactive-bg-hover);
+@media (hover: hover) {
+  .panel :global(.eit-jr-preview > button:hover) {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
 }
 
 .panel :global(.eit-jr-preview > button:focus-visible) {
@@ -511,8 +513,10 @@
   transition: background var(--ds-transition-duration-fast) var(--ds-ease-in-out);
 }
 
-.panel :global(.eit-jr-table tbody tr:hover) {
-  background: var(--dsw-alias-interactive-bg-hover);
+@media (hover: hover) {
+  .panel :global(.eit-jr-table tbody tr:hover) {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
 }
 
 .panel :global(.eit-jr-table tbody tr:last-child td) {
@@ -678,10 +682,12 @@
   transition: border-color var(--ds-transition-duration-fast) var(--ds-ease-in-out), box-shadow var(--ds-transition-duration-fast) var(--ds-ease-in-out);
 }
 
-.panel :global(.ant-input:hover),
-.panel :global(.ant-input-number:hover),
-.panel :global(.ant-select:hover .ant-select-selector) {
-  border-color: var(--dsw-alias-border-l4) !important;
+@media (hover: hover) {
+  .panel :global(.ant-input:hover),
+  .panel :global(.ant-input-number:hover),
+  .panel :global(.ant-select:hover .ant-select-selector) {
+    border-color: var(--dsw-alias-border-l4) !important;
+  }
 }
 
 .panel :global(.ant-input:focus),
@@ -746,9 +752,11 @@
   text-align: start;
 }
 
-.panel :global(.eit-jr-choice-group .ant-radio-wrapper:hover),
-.panel :global(.eit-jr-choice-group .ant-checkbox-wrapper:hover) {
-  border-color: var(--dsw-alias-border-l3);
+@media (hover: hover) {
+  .panel :global(.eit-jr-choice-group .ant-radio-wrapper:hover),
+  .panel :global(.eit-jr-choice-group .ant-checkbox-wrapper:hover) {
+    border-color: var(--dsw-alias-border-l3);
+  }
 }
 
 .panel :global(.eit-jr-choice-group .ant-radio-wrapper-checked),
@@ -828,8 +836,10 @@
   color: var(--dsw-alias-label-primary-foreground);
 }
 
-.panel :global(.eit-jr-button.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover) {
-  background: var(--dsw-alias-button-primary-hover);
+@media (hover: hover) {
+  .panel :global(.eit-jr-button.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover) {
+    background: var(--dsw-alias-button-primary-hover);
+  }
 }
 
 .panel :global(.eit-jr-button.ant-btn-default:not(:disabled)) {
@@ -838,10 +848,12 @@
   color: var(--dsw-alias-label-primary);
 }
 
-.panel :global(.eit-jr-button.ant-btn-default:not(:disabled):hover) {
-  border-color: var(--json-render-accent);
-  background: var(--json-render-accent-fill);
-  color: var(--json-render-accent);
+@media (hover: hover) {
+  .panel :global(.eit-jr-button.ant-btn-default:not(:disabled):hover) {
+    border-color: var(--json-render-accent);
+    background: var(--json-render-accent-fill);
+    color: var(--json-render-accent);
+  }
 }
 
 .panel :global(.eit-jr-button.ant-btn-text:not(:disabled)) {
@@ -885,6 +897,8 @@
 
 .panel :global(.ant-select-dropdown),
 .panel :global(.ant-picker-dropdown .ant-picker-panel-container) {
+  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
   padding: 4px;
   border: 0;
   border-radius: var(--dsw-radius-md);

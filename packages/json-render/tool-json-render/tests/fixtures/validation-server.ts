@@ -1,4 +1,4 @@
-/** Loopback render service used by the recorded generation-error scenario. */
+/** Loopback render service for recorded failure, form, and map scenarios. */
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import type { Context } from '@deepseek-ai/cordis'
@@ -7,11 +7,13 @@ import * as jsonRender from '../../src/index.ts'
 export const name = 'json-render-validation-fixture'
 export const inject = ['tools']
 
-/** Select the structured failure response for its dedicated replay scenario. */
+/** Select a deterministic form, map, or failure response for Session replay. */
 export interface Config {
   includeFailureDetails?: boolean
   /** Return a deterministic editable draft for the multi-action Session replay. */
   formDraft?: boolean
+  /** Include creatable selections with custom defaults in the recorded form. */
+  formOptions?: boolean
   /** Return a layout without tracking, or a text substitution, for map assembly replay. */
   mapDraft?: boolean
   /** Return incorrect generated map data so the host must use the supplied facts. */
@@ -19,9 +21,9 @@ export interface Config {
 }
 
 /**
- * Mount the real tool against an owner-local generation failure service.
+ * Mount the real tool against the loopback render service.
  * @param ctx - Profile context that owns the listener and tool registration.
- * @param config - Whether to return a failed candidate as diagnostic data.
+ * @param config - Select the deterministic render response.
  */
 export async function apply(ctx: Context, config: Config = {}): Promise<void> {
   const server = createServer((request, response) => {
@@ -51,6 +53,14 @@ export async function apply(ctx: Context, config: Config = {}): Promise<void> {
         fields: { type: 'DynamicForm', props: { fields: [
           { type: 'inputNumber', key: 'quantity', label: '数量', value: 20 },
           { type: 'input', key: 'contact', label: '联系人', value: '林晓' },
+          ...config.formOptions ? [
+            { type: 'select', key: 'place', label: '地点', value: {
+              options: [{ label: '图书馆', value: 'library' }], allowCreate: true, default: '后山服务站',
+            } },
+            { type: 'multipleSelect', key: 'stops', label: '停靠点', value: {
+              options: [{ label: '图书馆', value: 'library' }], allowCreate: true, default: ['library', '后山服务站'],
+            } },
+          ] : [],
         ] } },
       } } }))
       return
