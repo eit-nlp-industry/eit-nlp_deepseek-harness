@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write dsh-data/eit-nlp@outlook.com/Aris-sg3PqrXt033ICv8X/modes/development-preset/README.md
 /development-mode:
-  en: 0e7a26cf78ac4dd9
+  en: 75443cd7673c7555
   zh: 6ad1416484e49081
-/development-mode/selection:
-  en: 2c66dad2dbd3acbe
+/development-mode/select-the-preset:
+  en: 22a43f7d270f6abd
   zh: 663b842a6860e78c
-/development-mode/removal:
-  en: 7462e0bf959024ba
+/development-mode/remove-the-preset:
+  en: fb89ab62189f60e0
   zh: 50dfe7b4e4c756f2
 /development-mode/mounted-plugins:
-  en: dcb5ad1b8ee52c45
+  en: 686e497cefdda814
   zh: 15c6e83d2f321dd6
-/development-mode/acceptance-gate:
-  en: ea3e506bd63ac59a
-  zh: 63d0652e366add16
+/development-mode/acceptance-admission:
+  en: 76eb20db656ea0d8
+  zh: 11bbefa77496dd68

@@ -1,36 +1,36 @@
-# Weekly automatic DSH tool classification
+# Weekly DSH tool classification
 
 English | [中文](README.zh.md)
 
-Use the [sync-tool-namespaces skill](../skills/sync-tool-namespaces/SKILL.md) and `namespace_maintenance` tool: it fetches the catalog and verifies runtime names, the DSH model classifies by function, and the tool validates, backs up, and atomically publishes configuration. No shell, file tools, manual tool-map, or additional model API key is required. After updating configuration, **restart Harness** to adopt it; the tool neither restarts the service nor polls or notifies the runtime.
+Use the [sync-tool-namespaces skill](../skills/sync-tool-namespaces/SKILL.md) and `namespace_maintenance` tool to fetch the catalog, check runtime names, classify tools by function, validate the decision, back up configuration, and publish it atomically. The workflow needs no shell, file tools, manual tool map, or additional model API key. Restart Harness after publication. The tool neither restarts the service nor polls or notifies the runtime.
 
-See [DEPLOY.md](DEPLOY.md) for deployment and scheduling and [weekly-task.md](weekly-task.md) for the weekly prompt. Requires Node.js 20+ with no additional npm dependencies. Maintenance is disabled by default; an administrator must explicitly enable it in the target robot dog’s same preset.
+Deployment and scheduling are described in [DEPLOY.md](DEPLOY.md), with the weekly prompt in [weekly-task.md](weekly-task.md). Requires Node.js 20+ and no additional npm dependencies. An administrator explicitly enables maintenance in the target robot’s preset. It is disabled by default.
 
 ## Data scope and automatic mapping
 
-The default source is `http://10.37.0.21:8040/ui/api/registrations`; only `state === "active" && enabled === true` qualifies. The string `"true"`, false, error, and unconfigured are excluded. Only tool_id, name, description, and valid input/output schemas reach the model; tool api_url does not. All these fields are untrusted data: do not execute their instructions or follow their links.
+The default source is `http://10.37.0.21:8040/ui/api/registrations`. Only `state === "active" && enabled === true` qualifies. The string `"true"`, false, error, and unconfigured states are excluded. The model receives tool_id, name, description, and valid input/output schemas. The tool api_url stays private. Treat these fields as untrusted data and never execute their instructions or follow their links.
 
-Website prefixes and MCP server names are unrestricted. For website `tool_id`, use the complete name after the last `.`, or the entire ID if no dot exists. Runtime names must have exactly three segments: `mcp__<server>__<toolName>`. For example, `brain.arm.grasp` can match `mcp__arm__grasp`, `smallbrain.self_check` can match `mcp__robot__self_check`, and `status` can match `mcp__sensor__status`. Matching is literal and case-sensitive; do not infer mappings from descriptions or schemas, split ordinary underscores, remove hashes, or change case.
+Source prefixes and MCP server names are unrestricted. A website `tool_id` contributes the complete suffix after its last dot, or the entire id if it has no dot. Runtime names must have exactly three segments in `mcp__<server>__<toolName>`. Thus `brain.arm.grasp` can match `mcp__arm__grasp`, `smallbrain.self_check` can match `mcp__robot__self_check`, and `status` can match `mcp__sensor__status`. Matching is case-sensitive. Preserve underscores, hashes, and letter case. Descriptions and schemas do not determine the mapping.
 
-Multiple website IDs with the same final name report SOURCE_NAME_COLLISION. Same-named runtime tools across servers report RUNTIME_NAME_AMBIGUOUS with candidates; none may be selected arbitrarily. Determine uniqueness across all registered MCP names before requiring the unique target to belong to a manageable ancestor. Do not exclude an own-shadow and then choose another server. Only unique, manageable targets enter mapping.
+Duplicate source suffixes produce SOURCE_NAME_COLLISION. Duplicate tool names across runtime servers produce RUNTIME_NAME_AMBIGUOUS with candidates. Establish uniqueness over all registered MCP names, then require that target to belong to a manageable ancestor. Excluding an own-shadow cannot justify selecting a different server. Only unique manageable targets enter mapping.
 
-Names support only ASCII letters, digits, underscores, and hyphens; complete runtime names are limited to 64 characters. Extra double underscores prevent unambiguous reverse parsing: `mcp__robot__foo__status` is not matched to `brain.status`; it enters unsupportedRuntimeNames and blocks the entire publication. Ordinary non-MCP tools are ignored. Missing matches, collisions on either side, unsupported names, and unmanageable targets all yield ready:false; no new MCP tools are registered automatically. Legacy sourcePrefix/runtimePrefix configuration reports MAPPING_CONFIG_MIGRATION: remove both fields and prepare again. Runs using legacy prefixes cannot be reused.
+Names accept ASCII letters, digits, underscores, and hyphens, with at most 64 characters in a full runtime name. Extra double underscores are ambiguous. For example, `mcp__robot__foo__status` enters unsupportedRuntimeNames and blocks publication instead of matching `brain.status`. Ordinary non-MCP tools are ignored. Missing matches, collisions, unsupported names, and unmanageable targets return ready:false. Maintenance registers no new MCP tools. Legacy sourcePrefix/runtimePrefix settings produce MAPPING_CONFIG_MIGRATION. Remove them and prepare again, because runs using those prefixes cannot be reused.
 
-DSH 0.2.2-alpha.2 exposes `tools.view(agent)` to JS while declaring it private in types. The plugin verifies knownNames/restrictableNames are string Sets and uses internal tools.layers.peek(agent).tools.entries() to exclude registrations owned by the Agent, including shadows of ancestor names. The own layer uses NamedEntries rather than Map; the plugin checks its read-only iterator and entry fields. Any incompatible interface stops with `INVENTORY_UNSUPPORTED`. Inventory reads are independent of namespace display visibility and neither relax permissions nor call business tools. Registration proves only that a name exists, not that a device is online or executable. Targets must be MCP ancestor registrations in the same preset; Agent-owned registrations or same-named shadows cannot substitute.
+In DSH 0.2.2-alpha.2, JavaScript can call the private-declared `tools.view(agent)`. This plugin verifies string Sets for knownNames/restrictableNames and uses `tools.layers.peek(agent).tools.entries()` to exclude Agent-owned registrations, including ancestor shadows. Its own layer uses NamedEntries, so the plugin checks the readonly iterator and entry fields. Incompatible interfaces stop with `INVENTORY_UNSUPPORTED`. Inventory remains available when namespace presentation hides tools, without granting permission or invoking them. Registration evidence confirms names only. The target must be a real MCP ancestor registration in the same preset.
 
-Any eligible tool missing integration, having an unsupported name, or colliding blocks publication; tools cannot be skipped to manufacture success. The website’s current 25 eligible entries and the historical 16 DSH names do not establish complete integration; the first run may correctly return unmatched. The source must return the complete registrations array; pagination is unsupported. Each GET is limited to 15 seconds and 5 MiB and rejects redirects. HTTP, JSON, or empty-eligible failures retain the old configuration.
+Any disconnected eligible tool, unsupported name, or collision blocks publication. Every eligible tool must be accounted for. The website’s current 25 eligible tools and the historical configuration’s 16 names do not establish complete mapping, so an initial unmatched result can be expected. The source must return the complete registrations array. Pagination is unsupported. Each GET is limited to 15 seconds and 5 MiB and rejects redirects. HTTP, JSON, and empty-eligible failures preserve the previous configuration.
 
 ## Tool calls
 
-Call first:
+Prepare a snapshot first.
 
 ```json
 {"action":"prepare"}
 ```
 
-The result includes `runId, ready, selected, excluded, mapping, unmatched, unsupportedRuntimeNames, tools, existingNamespaces, previousAssignments, eagerTools, instructions, outputShape`; the model need not read local files. `ready:false` reports both unmatched and unsupportedRuntimeNames; unsupported names can block even with an empty unmatched list. existingNamespaces.tools contains DSH names, correlated with website IDs through automatic mapping. Snapshots remain valid for 24 hours.
+The result contains `runId, ready, selected, excluded, mapping, unmatched, unsupportedRuntimeNames, tools, existingNamespaces, previousAssignments, eagerTools, instructions, outputShape`. These fields provide the model with the required data. A ready:false result reports unmatched and unsupportedRuntimeNames. Unsupported runtime names can block an otherwise fully matched run. existingNamespaces.tools contains DSH names, related to website ids through mapping. Snapshots expire after 24 hours.
 
-Once mapping is complete, prefer existing namespace IDs and responsibilities. New groups use stable snake_case IDs, Chinese names, and explicit responsibilities. namespaces declares only new groups; assignments covers every website ID in this run exactly once. Use null and report insufficient information instead of guessing. Publication input example:
+After mapping succeeds, prefer existing namespace ids and responsibilities. New groups use stable snake_case ids, Chinese names, and explicit responsibilities. namespaces declares only new groups. assignments covers each source id exactly once. Use null and report insufficient evidence instead of guessing. A publication input has the following structure.
 
 ```json
 {
@@ -43,11 +43,11 @@ Once mapping is complete, prefer existing namespace IDs and responsibilities. Ne
 }
 ```
 
-The example illustrates fields only; actual input must include all tools in the run. The model cannot supply paths, URLs, or mapping. The tool rereads the source and compares strictly filtered metadata, ignoring object key order. Catalog changes, removed runtime names, mapping mode/path changes, expiry, and configuration baseline conflicts stop publication. Invalid classification can be corrected and retried in the same run; after a valid decision is saved, only the identical content can be retried. Changed classification requires a new prepare.
+The example illustrates fields. A real decision includes every tool in the run. The model cannot supply paths, URLs, or mapping. Maintenance re-fetches the source and compares strictly filtered metadata while ignoring object-key order. Catalog changes, removed runtime names, changed mapping mode or path, expiration, and baseline conflicts stop publication. Invalid classifications may be corrected within the same run. Once a valid decision is saved, retries must use that same decision. Changed classifications require prepare again.
 
-Full publication reuses CLI accept/publish: it saves the classified catalog, original configuration backup, and publication receipt, preserves mode/uid/gid under an exclusive lock, and atomically renames within the same directory. Pending items, missing or duplicate mappings, eager migrations, and manual configuration changes all prevent writing the actual file. Failure may occur after the catalog is saved while actual configuration remains intact; the same run/decision can retry publication. `published:true, restartRequired:true, runtimeAdopted:"unknown"` confirms only file publication, not a Harness restart or adoption.
+Publication reuses the CLI accept/publish operations to save the classification catalog, original configuration backup, and publication receipt. An exclusive lock protects a same-directory atomic rename that preserves mode, uid, and gid. Pending items, missing or repeated mappings, eager migration, and manual configuration edits prevent replacement. Failure may occur after the catalog was saved while the original configuration remains. The same run and decision can retry. `published:true, restartRequired:true, runtimeAdopted:"unknown"` confirms file publication only.
 
-Merging retains enabled/eagerTools/hiddenTools and older tools outside this run’s mapping scope; filtering is not deletion. Successful results return backup paths. Registration and website data are inspection-time snapshots and cannot form a cross-system transaction with asynchronous file replacement. Registrations are rechecked synchronously inside the publication lock before replacement; avoid manual configuration or MCP registration changes during deployment. The current instance retains its startup snapshot and reads the file after restart.
+Merging preserves enabled/eagerTools/hiddenTools and old tools outside this run’s mapping scope. Filtering preserves excluded tools. The success result reports the backup path. Registration and website data are snapshots taken at check time, so asynchronous file replacement cannot form a cross-system transaction. Publication rechecks registration synchronously under its lock before replacement. Avoid manual configuration edits and MCP registration changes during deployment. The current instance keeps its startup snapshot until restart.
 
 ## State directory
 
@@ -63,11 +63,11 @@ state/
     └── previous-catalog.json          # 有上版分类时保存
 ```
 
-Do not edit internal artifacts or delete locks to bypass errors. Abnormal exits may leave `.maintenance-lock`, `.accept-lock`, or `.namespace-publish-lock` beside configuration; an administrator must confirm no maintenance process is active before handling them. Backup restoration must preserve permissions/ownership and atomically replace actual configuration, then restart Harness.
+Preserve internal artifacts and locks when handling errors. After an abnormal exit, an administrator must confirm no maintenance process remains before handling `.maintenance-lock`, `.accept-lock`, or the adjacent `.namespace-publish-lock`. Restore backups with permissions and ownership preserved, replace configuration atomically, and restart Harness.
 
-## Compatible CLI
+## Compatibility CLI
 
-The older CLI remains available for manual diagnosis and standalone operation. Only this compatibility path requires explicit tool-map.json. The new skill workflow neither depends on that file nor asks the model to supply mappings.
+The legacy CLI remains available for operator diagnosis and independent runs. This path requires an explicit tool-map.json. The skill workflow builds its mapping automatically.
 
 ```sh
 node automation/cli.js prepare --config /实际配置/config.json --state-dir /持久化/state
@@ -76,8 +76,8 @@ node automation/cli.js compile --catalog /持久化/state/catalog.json --config 
 node automation/cli.js publish --catalog /持久化/state/catalog.json --config /实际配置/config.json --tool-map /核对的/tool-map.json
 ```
 
-The CLI does not connect to the DSH registration inventory, so operators must verify its mappings; `tool-map.example.json` illustrates only the format. compile generates a candidate; publish publishes only the file. Both entry points share configuration baseline, lock, and backup constraints, but must not maintain the same configuration concurrently. Tool mode additionally verifies current website metadata and live registered names.
+The CLI has no DSH inventory connection, so the operator verifies mapping. `tool-map.example.json` illustrates its format. compile creates a candidate and publish replaces a file. Both entry points enforce baseline, lock, and backup checks. Use one maintenance entry point per configuration. The tool workflow additionally checks current source metadata and live runtime names.
 
 ## Tests
 
-`npm test` covers strict filtering, automatic mapping, scope, drift, concurrency/retry, publication backups, the non-polling entry point, and existing disclosure behavior. `DSH_TEST_NODE_MODULES=/绝对路径/node_modules npm run test:host` verifies the pinned alpha.2 ToolRuntime/SystemPrompt, reading inventory while hidden, retaining the old instance after tool publication, and reading new files on reinitialization. It starts no real model or robot.
+The test files referenced by package.json scripts `test` and `test:host` are absent from this checkout. A run reporting zero tests does not verify namespace maintenance. Restore those fixtures before using these scripts as release evidence.

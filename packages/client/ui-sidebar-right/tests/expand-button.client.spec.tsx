@@ -64,10 +64,12 @@ describe('ExpandButton', () => {
       constructor(private readonly notify: ResizeObserverCallback) {}
       observe(target: Element): void {
         const size = { inlineSize: 120, blockSize: 24 }
-        measure = () => this.notify([{
-          target, borderBoxSize: [size], contentBoxSize: [size], devicePixelContentBoxSize: [size],
-          contentRect: new DOMRect(0, 0, size.inlineSize, size.blockSize),
-        }], this)
+        measure = () => {
+          this.notify([{
+            target, borderBoxSize: [size], contentBoxSize: [size], devicePixelContentBoxSize: [size],
+            contentRect: new DOMRect(0, 0, size.inlineSize, size.blockSize),
+          }], this)
+        }
       }
       unobserve(): void {}
       disconnect(): void {}

@@ -3173,6 +3173,16 @@
       "doc": "docs/subsystems/forge.md",
       "symbol": "ForgeAnnotationSource",
       "source": "packages/experimental/client-ui-forge/src/client/changes-service.ts"
+    },
+    {
+      "doc": "docs/subsystems/jobs.md",
+      "symbol": "JobCompleteRequest",
+      "source": "packages/api/job-controller/src/types.ts"
+    },
+    {
+      "doc": "docs/subsystems/jobs.md",
+      "symbol": "JobCompleteValue",
+      "source": "packages/api/job-controller/src/types.ts"
     }
   ]
 }

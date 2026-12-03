@@ -138,7 +138,7 @@ export interface DocumentTitleOwnerProps {
    * Publish the contributed title.
    * @param title - replacement title, or undefined to use the profile title.
    */
-  setTitle(title: string | undefined): void
+  setTitle(this: void, title: string | undefined): void
 }
 
 /** Sidebar owner share: live column state from the frame's concession solve. */

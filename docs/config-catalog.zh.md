@@ -3175,7 +3175,7 @@ export interface LspLocalServerConfig {
 ## `@deepseek-ai/dsh-mcp-client`
 
 - `inject`: `tools`
-- `source`: [`packages/mcp/mcp-client/src/index.ts:136`](../packages/mcp/mcp-client/src/index.ts)
+- `source`: [`packages/mcp/mcp-client/src/index.ts:139`](../packages/mcp/mcp-client/src/index.ts)
 
 ```ts config-catalog
 /** Configuration for one stdio or Streamable HTTP MCP server. */
@@ -3214,7 +3214,7 @@ export interface StdioConfig {
   /** Automatic reconnect policy after a lost connection; omission uses the defaults. */
   reconnect?: ReconnectConfig
   /** Extra prompt text attributed to this client, appended after server instructions. */
-  clientInstructions?: string
+  clientInstructions: string
   /** `on-demand` lists the server's tools for agents to load instead of registering them (default `eager`). */
   toolLoading: 'eager' | 'on-demand'
   /** Maximum characters of each tool's summary in an on-demand server's prompt catalog (default 160). */
@@ -3252,7 +3252,7 @@ export interface StreamableHttpConfig {
   /** Automatic reconnect policy after a lost connection; omission uses the defaults. */
   reconnect?: ReconnectConfig
   /** Extra prompt text attributed to this client, appended after server instructions. */
-  clientInstructions?: string
+  clientInstructions: string
   /** `on-demand` lists the server's tools for agents to load instead of registering them (default `eager`). */
   toolLoading: 'eager' | 'on-demand'
   /** Maximum characters of each tool's summary in an on-demand server's prompt catalog (default 160). */
@@ -3766,6 +3766,24 @@ export interface Config {
 export type Config = LocalConfig
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-pwsh-sandbox -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-question-prefix -->
+<a id="deepseek-aidsh-question-prefix"></a>
+
+## `@deepseek-ai/dsh-question-prefix`
+
+- `source`: [`packages/mcp/question-prefix/src/index.ts:18`](../packages/mcp/question-prefix/src/index.ts)
+
+```ts config-catalog
+/** Resolved plugin configuration. */
+export interface Config {
+  /** Literal cue. Empty disables the listener. */
+  prefix: string
+  /** Source name recorded when the cue is its own message block. */
+  source: string
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-question-prefix -->
 
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-read-aloud -->
 <a id="deepseek-aidsh-read-aloud"></a>
@@ -5433,10 +5451,11 @@ export type CompletionDelivery = 'quiet' | 'wakeup'
 
 ## `@deepseek-ai/dsh-tool-json-render`
 
-- `inject`: `tools`
-- `source`: [`packages/json-render/tool-json-render/src/index.ts:35`](../packages/json-render/tool-json-render/src/index.ts)
+- `inject`: `tools` · `systemPrompt`
+- `source`: [`packages/json-render/tool-json-render/src/index.ts:44`](../packages/json-render/tool-json-render/src/index.ts)
 
 ```ts config-catalog
+/** Render tool availability, transport, presentation, and media settings. */
 export interface Config {
   /** Register `render_ui`. Defaults to true. */
   enabled?: boolean
@@ -6253,6 +6272,7 @@ export interface Config {
 | `@deepseek-ai/dsh-client-ui-file-drag` | — | [`packages/client/ui-file-drag/src/index.ts`](../packages/client/ui-file-drag/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-goal` | — | [`packages/client/ui-goal/src/index.ts`](../packages/client/ui-goal/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-input-trigger` | — | [`packages/client/ui-input-trigger/src/index.ts`](../packages/client/ui-input-trigger/src/index.ts) |
+| `@deepseek-ai/dsh-client-ui-job-complete` | — | [`packages/client/ui-job-complete/src/index.ts`](../packages/client/ui-job-complete/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-jobs` | — | [`packages/client/ui-jobs/src/index.ts`](../packages/client/ui-jobs/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-json-render` | — | [`packages/client/ui-json-render/src/index.ts`](../packages/client/ui-json-render/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-layout` | — | [`packages/client/ui-layout/src/index.ts`](../packages/client/ui-layout/src/index.ts) |
@@ -6264,6 +6284,7 @@ export interface Config {
 | `@deepseek-ai/dsh-client-ui-plugin-market` | — | [`packages/client/ui-plugin-market/src/index.ts`](../packages/client/ui-plugin-market/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-plugin-recommendations` | — | [`packages/client/ui-plugin-recommendations/src/index.ts`](../packages/client/ui-plugin-recommendations/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-primitives` | — | [`packages/client/ui-primitives/src/index.js`](../packages/client/ui-primitives/src/index.js) |
+| `@deepseek-ai/dsh-client-ui-product-page` | — | [`packages/client/ui-product-page/src/index.ts`](../packages/client/ui-product-page/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-read-aloud` | — | [`packages/experimental/client-ui-read-aloud/src/index.ts`](../packages/experimental/client-ui-read-aloud/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-reference` | — | [`packages/client/ui-reference/src/index.ts`](../packages/client/ui-reference/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-renderer` | — | [`packages/client/ui-renderer/src/index.ts`](../packages/client/ui-renderer/src/index.ts) |
@@ -6292,6 +6313,7 @@ export interface Config {
 | `@deepseek-ai/dsh-client-ui-subagent` | — | [`packages/client/ui-subagent/src/index.ts`](../packages/client/ui-subagent/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-tool` | — | [`packages/client/ui-tool/src/index.ts`](../packages/client/ui-tool/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-user-questions` | — | [`packages/client/ui-user-questions/src/index.ts`](../packages/client/ui-user-questions/src/index.ts) |
+| `@deepseek-ai/dsh-client-ui-workflow-receipt` | — | [`packages/client/ui-workflow-receipt/src/index.ts`](../packages/client/ui-workflow-receipt/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-workflow-run` | — | [`packages/client/ui-workflow-run/src/index.ts`](../packages/client/ui-workflow-run/src/index.ts) |
 | `@deepseek-ai/dsh-client-ui-workspace` | — | [`packages/client/ui-workspace/src/index.ts`](../packages/client/ui-workspace/src/index.ts) |
 | `@deepseek-ai/dsh-command-compact` | `commands` · `compaction` | [`packages/compaction/command-compact/src/index.ts`](../packages/compaction/command-compact/src/index.ts) |
@@ -6419,6 +6441,7 @@ export interface Config {
 | `@deepseek-ai/dsh-hook-protocol` | — | [`packages/experimental/hook-protocol/src/index.ts`](../packages/experimental/hook-protocol/src/index.ts) |
 | `@deepseek-ai/dsh-http-proxy` | — | [`packages/util/http-proxy/src/index.ts`](../packages/util/http-proxy/src/index.ts) |
 | `@deepseek-ai/dsh-im-bundle` | — | [`packages/experimental/im-bundle/src/index.ts`](../packages/experimental/im-bundle/src/index.ts) |
+| `@deepseek-ai/dsh-json-render-protocol` | — | [`packages/json-render/protocol/src/index.ts`](../packages/json-render/protocol/src/index.ts) |
 | `@deepseek-ai/dsh-launch-environment` | — | [`packages/util/launch-environment/src/index.ts`](../packages/util/launch-environment/src/index.ts) |
 | `@deepseek-ai/dsh-lazy-require` | — | [`packages/util/lazy-require/src/index.ts`](../packages/util/lazy-require/src/index.ts) |
 | `@deepseek-ai/dsh-llm-deepseek` | — | [`packages/llm/llm-deepseek/src/index.ts`](../packages/llm/llm-deepseek/src/index.ts) |

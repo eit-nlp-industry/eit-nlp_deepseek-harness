@@ -82,20 +82,20 @@ COLOR_CONTRAST_PAIRS = {
     "On Destructive": ("Destructive", "normal-text", 4.5),
     "Ring": ("Background", "non-text-focus-indicator", 3.0),
 }
-PROVENANCE_KINDS = {"reasoning", "style", "dataset-contract", "catalog-snapshot"}
-PROVENANCE_STATUSES = {"active", "supplemental", "deprecated"}
-PROVENANCE_SLAS = {"manual-verified", "needs-review"}
-PROVENANCE_SOURCE_TYPES = {"official", "derived"}
-PROVENANCE_APPLIES_TO = {
+SOURCE_RECORD_KINDS = {"reasoning", "style", "dataset-contract", "catalog-snapshot"}
+SOURCE_RECORD_STATUSES = {"active", "supplemental", "deprecated"}
+SOURCE_RECORD_SLAS = {"manual-verified", "needs-review"}
+SOURCE_RECORD_SOURCE_TYPES = {"official", "derived"}
+SOURCE_RECORD_APPLIES_TO = {
     "search", "design-guidance", "design-system", "gallery", "style-search",
 }
-CORE_PROVENANCE_FILES = {
+CORE_SOURCE_RECORD_FILES = {
     "colors.csv", "charts.csv", "ux-guidelines.csv", "landing.csv",
     "typography.csv", "icons.csv", "motion.csv", "app-interface.csv",
     "react-performance.csv", "stacks/html-tailwind.csv",
 }
-CATALOG_PROVENANCE_FILES = {"google-fonts.csv", "phosphor-icons-upstream.json"}
-CATALOG_PROVENANCE_IDS = {
+CATALOG_SOURCE_RECORD_FILES = {"google-fonts.csv", "phosphor-icons-upstream.json"}
+CATALOG_SOURCE_RECORD_IDS = {
     "google-fonts-catalog-2026-08-13", "phosphor-icons-catalog-2.1.1",
 }
 FONT_LICENSES = {"OFL", "APACHE2", "UFL"}
@@ -782,25 +782,25 @@ def _check_core_data_contract(domain_rows, problems):
     _check_landing_claims(domain_rows.get("landing", []), problems)
 
 
-def _valid_provenance_source(source, source_index, identity, problems):
+def _valid_source_record_source(source, source_index, identity, problems):
     if not isinstance(source, dict):
         problems.append(
-            f"[provenance] source {source_index} for {identity} must be an object"
+            f"[source_record] source {source_index} for {identity} must be an object"
         )
         return False
 
     source_type, ref = source.get("type"), source.get("ref")
-    if source_type not in PROVENANCE_SOURCE_TYPES or not isinstance(ref, str):
-        problems.append(f"[provenance] invalid source for {identity}")
+    if source_type not in SOURCE_RECORD_SOURCE_TYPES or not isinstance(ref, str):
+        problems.append(f"[source_record] invalid source for {identity}")
         return False
     if source_type == "official":
         parsed = urlsplit(ref)
         if parsed.scheme != "https" or parsed.hostname not in OFFICIAL_SOURCE_HOSTS:
-            problems.append(f"[provenance] unapproved official source for {identity}")
+            problems.append(f"[source_record] unapproved official source for {identity}")
             return False
     elif not ref or urlsplit(ref).scheme:
         problems.append(
-            f"[provenance] derived source must use a local dataset reference for {identity}"
+            f"[source_record] derived source must use a local dataset reference for {identity}"
         )
         return False
     return True
@@ -844,18 +844,18 @@ def _check_stack_freshness_contract(stack, rows, problems):
 
 
 def _valid_dataset_source_key(source_file, source_key, identity, problems):
-    if source_file not in CORE_PROVENANCE_FILES:
-        problems.append(f"[provenance] unknown dataset-contract sourceFile for {identity}")
+    if source_file not in CORE_SOURCE_RECORD_FILES:
+        problems.append(f"[source_record] unknown dataset-contract sourceFile for {identity}")
         return False
     path = DATA_DIR / source_file
     try:
         headers, rows = _read_rows(path)
     except (csv.Error, UnicodeDecodeError, OSError):
-        problems.append(f"[provenance] unreadable sourceFile for {identity}")
+        problems.append(f"[source_record] unreadable sourceFile for {identity}")
         return False
     scope = source_key.get("Scope") if isinstance(source_key, dict) else None
     if not isinstance(scope, str) or not scope.startswith("No "):
-        problems.append(f"[provenance] dataset scope must bind rows for {identity}")
+        problems.append(f"[source_record] dataset scope must bind rows for {identity}")
         return False
     row_part = scope.split(";", 1)[0]
     referenced = {int(value) for value in re.findall(r"\b\d+\b", row_part)}
@@ -863,28 +863,28 @@ def _valid_dataset_source_key(source_file, source_key, identity, problems):
         referenced.update(range(int(start), int(end) + 1))
     row_ids = {int(row["No"]) for row in rows if row.get("No", "").isdigit()}
     if not referenced or not referenced <= row_ids:
-        problems.append(f"[provenance] dataset scope references unknown rows for {identity}")
+        problems.append(f"[source_record] dataset scope references unknown rows for {identity}")
         return False
     semantic_headers = [header for header in headers if header != "No"]
     if not any(
             re.search(rf"\b{re.escape(header)}\b", scope, re.I)
             for header in semantic_headers):
-        problems.append(f"[provenance] dataset scope must bind source fields for {identity}")
+        problems.append(f"[source_record] dataset scope must bind source fields for {identity}")
         return False
     return True
 
 
 def _valid_catalog_source_key(source_file, source_key, identity, problems):
-    if source_file not in CATALOG_PROVENANCE_FILES:
-        problems.append(f"[provenance] unknown catalog sourceFile for {identity}")
+    if source_file not in CATALOG_SOURCE_RECORD_FILES:
+        problems.append(f"[source_record] unknown catalog sourceFile for {identity}")
         return False
     if not (DATA_DIR / source_file).is_file():
-        problems.append(f"[provenance] missing catalog sourceFile for {identity}")
+        problems.append(f"[source_record] missing catalog sourceFile for {identity}")
         return False
     snapshot = source_key.get("Snapshot") if isinstance(source_key, dict) else None
     count = source_key.get("Count") if isinstance(source_key, dict) else None
     if snapshot != "catalog-summary.json" or isinstance(count, bool) or not isinstance(count, int) or count <= 0:
-        problems.append(f"[provenance] catalog sourceKey must bind snapshot and count for {identity}")
+        problems.append(f"[source_record] catalog sourceKey must bind snapshot and count for {identity}")
         return False
     try:
         if source_file.endswith(".csv"):
@@ -893,67 +893,67 @@ def _valid_catalog_source_key(source_file, source_key, identity, problems):
             payload = json.loads((DATA_DIR / source_file).read_text(encoding="utf-8"))
             expected_count = payload.get("iconCount")
     except (csv.Error, json.JSONDecodeError, OSError, UnicodeDecodeError):
-        problems.append(f"[provenance] unreadable catalog sourceFile for {identity}")
+        problems.append(f"[source_record] unreadable catalog sourceFile for {identity}")
         return False
     if count != expected_count:
-        problems.append(f"[provenance] catalog count is stale for {identity}")
+        problems.append(f"[source_record] catalog count is stale for {identity}")
         return False
     return True
 
 
-def _check_provenance(reasoning, styles, problems):
-    path = DATA_DIR / "data-provenance.json"
+def _check_source_record(reasoning, styles, problems):
+    path = DATA_DIR / "data-sources.json"
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
-        problems.append(f"[provenance] invalid data-provenance.json: {error}")
+        problems.append(f"[source_record] invalid data-sources.json: {error}")
         return
     if (not isinstance(payload, dict) or payload.get("schemaVersion") != 1
             or not isinstance(payload.get("records"), list)):
-        problems.append("[provenance] schemaVersion 1 and records array are required")
+        problems.append("[source_record] schemaVersion 1 and records array are required")
         return
     covered, covered_styles, identities = set(), set(), set()
     valid_records = []
     for index, record in enumerate(payload["records"]):
         if not isinstance(record, dict):
-            problems.append(f"[provenance] record {index} must be an object")
+            problems.append(f"[source_record] record {index} must be an object")
             continue
         identity = (record.get("entityKind"), record.get("entityId"))
-        if identity[0] not in PROVENANCE_KINDS or not isinstance(identity[1], str) or not identity[1]:
-            problems.append(f"[provenance] invalid identity at record {index}")
+        if identity[0] not in SOURCE_RECORD_KINDS or not isinstance(identity[1], str) or not identity[1]:
+            problems.append(f"[source_record] invalid identity at record {index}")
             continue
         if identity in identities:
-            problems.append(f"[provenance] duplicate identity {identity}")
+            problems.append(f"[source_record] duplicate identity {identity}")
         identities.add(identity)
-        if record.get("status") not in PROVENANCE_STATUSES:
-            problems.append(f"[provenance] invalid status for {identity}")
-        if record.get("sla") not in PROVENANCE_SLAS:
-            problems.append(f"[provenance] invalid sla for {identity}")
+        if record.get("status") not in SOURCE_RECORD_STATUSES:
+            problems.append(f"[source_record] invalid status for {identity}")
+        if record.get("sla") not in SOURCE_RECORD_SLAS:
+            problems.append(f"[source_record] invalid sla for {identity}")
         if not _valid_date(record.get("verifiedAt")):
-            problems.append(f"[provenance] invalid verifiedAt for {identity}")
+            problems.append(f"[source_record] invalid verifiedAt for {identity}")
         if not isinstance(record.get("sourceFile"), str) or not record.get("sourceFile"):
-            problems.append(f"[provenance] sourceFile required for {identity}")
+            problems.append(f"[source_record] sourceFile required for {identity}")
         if not isinstance(record.get("sourceKey"), dict) or not record.get("sourceKey"):
-            problems.append(f"[provenance] sourceKey object required for {identity}")
+            problems.append(f"[source_record] sourceKey object required for {identity}")
         applies_to = record.get("appliesTo")
         if (not isinstance(applies_to, list) or not applies_to
-                or any(value not in PROVENANCE_APPLIES_TO for value in applies_to)):
-            problems.append(f"[provenance] invalid appliesTo for {identity}")
+                or any(value not in SOURCE_RECORD_APPLIES_TO for value in applies_to)):
+            problems.append(f"[source_record] invalid appliesTo for {identity}")
         confidence = record.get("confidence")
         if not _valid_confidence(confidence):
-            problems.append(f"[provenance] invalid confidence for {identity}")
+            problems.append(f"[source_record] invalid confidence for {identity}")
         sources = record.get("sources")
         if not isinstance(sources, list) or not sources:
-            problems.append(f"[provenance] sources required for {identity}")
+            problems.append(f"[source_record] sources required for {identity}")
             sources = []
         valid_sources = [
             source for source_index, source in enumerate(sources)
-            if _valid_provenance_source(source, source_index, identity, problems)
+            if _valid_source_record_source(source, source_index, identity, problems)
         ]
         source_types = {source["type"] for source in valid_sources}
         if record.get("sla") == "manual-verified" and source_types <= {"derived"}:
             problems.append(
-                f"[provenance] {identity} cannot be manual-verified from derived sources only"
+                f"[source_record] {identity} cannot be manual-verified from derived sources only"
             )
         source_key = record.get("sourceKey")
         source_key = source_key if isinstance(source_key, dict) else {}
@@ -974,11 +974,11 @@ def _check_provenance(reasoning, styles, problems):
             valid_records.append(record)
     new_rows = {row["UI_Category"] for row in reasoning if int(row.get("No", 0)) >= 162}
     if new_rows - covered:
-        problems.append(f"[provenance] missing new reasoning rows: {', '.join(sorted(new_rows - covered))}")
+        problems.append(f"[source_record] missing new reasoning rows: {', '.join(sorted(new_rows - covered))}")
     new_styles = {row["Style ID"] for row in styles if int(row.get("No", 0)) > 85}
     if new_styles - covered_styles:
         problems.append(
-            f"[provenance] missing new style rows: {', '.join(sorted(new_styles - covered_styles))}"
+            f"[source_record] missing new style rows: {', '.join(sorted(new_styles - covered_styles))}"
         )
     core_files = {
         record.get("sourceFile") for record in valid_records
@@ -986,10 +986,10 @@ def _check_provenance(reasoning, styles, problems):
         and any(isinstance(source, dict) and source.get("type") == "official"
                 for source in record.get("sources", []))
     }
-    if CORE_PROVENANCE_FILES - core_files:
+    if CORE_SOURCE_RECORD_FILES - core_files:
         problems.append(
-            "[provenance] missing official core dataset records: "
-            + ", ".join(sorted(CORE_PROVENANCE_FILES - core_files))
+            "[source_record] missing official core dataset records: "
+            + ", ".join(sorted(CORE_SOURCE_RECORD_FILES - core_files))
         )
     catalog_ids = {
         record.get("entityId") for record in valid_records
@@ -997,10 +997,10 @@ def _check_provenance(reasoning, styles, problems):
         and any(isinstance(source, dict) and source.get("type") == "official"
                 for source in record.get("sources", []))
     }
-    if CATALOG_PROVENANCE_IDS - catalog_ids:
+    if CATALOG_SOURCE_RECORD_IDS - catalog_ids:
         problems.append(
-            "[provenance] missing official catalog snapshots: "
-            + ", ".join(sorted(CATALOG_PROVENANCE_IDS - catalog_ids))
+            "[source_record] missing official catalog snapshots: "
+            + ", ".join(sorted(CATALOG_SOURCE_RECORD_IDS - catalog_ids))
         )
 
 
@@ -1077,7 +1077,7 @@ def validate():
         sections = row.get("Section Order", "").split(" > ")
         if len(sections) < 2 or any(re.match(r"^\d+\.\s", part) for part in sections):
             problems.append(f"[landing:{row.get('Pattern Name')}] invalid Section Order delimiter")
-    _check_provenance(reasoning, styles, problems)
+    _check_source_record(reasoning, styles, problems)
 
     return problems
 

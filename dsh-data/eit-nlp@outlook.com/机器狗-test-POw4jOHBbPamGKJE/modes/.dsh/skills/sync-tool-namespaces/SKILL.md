@@ -9,7 +9,7 @@ description: 通过 namespace_maintenance 获取 active 且 enabled 的 MCP 目�
 
 ## 执行流程
 
-预设业务来源由一次配置的 `maintenance.developerPluginRoots` 及注册来源补丁判定，不维护工具名或插件名名单。不要根据名称或本地加载入口猜作者；只分类返回 tools，presetSources 中的 builtin/unknown 不加入 assignments。缺少来源补丁时报 PROVENANCE_COMPAT_REQUIRED，报告兼容问题，不绕过。根配置或插件实例变化需重新 prepare。
+预设业务来源由一次配置的 `maintenance.developerPluginRoots` 及注册来源补丁判定，不维护工具名或插件名名单。不要根据名称或本地加载入口猜作者；只分类返回 tools，presetSources 中的 builtin/unknown 不加入 assignments。缺少来源补丁时报 注册来源兼容错误，报告兼容问题，不绕过。根配置或插件实例变化需重新 prepare。
 
 1. 调用 `namespace_maintenance`，参数为 `{"action":"prepare"}`。每次定时运行都重新准备，不复用上周的 runId。若工具不存在，报告维护插件未启用；不要自行改预设或用 shell 绕过。
 

@@ -1696,7 +1696,7 @@ describe('human completion', () => {
   it('advertises opt-in completion and settles through the producer result', async () => {
     const ctx = await harness()
     const owner = await liveAgent(ctx, 'manual-owner')
-    const task = producer({ owner, complete: () => task.settle({ status: 'completed', result: '用户已手动确认任务完成。' }) })
+    const task = producer({ owner, complete: () => { task.settle({ status: 'completed', result: '用户已手动确认任务完成。' }) } })
     const id = ctx.jobs.start(task.spec)
     expect(ctx.jobs.get(id, owner.id).canComplete).toBe(true)
     expect(ctx.jobs.complete(id, owner.id)).toBe('requested')

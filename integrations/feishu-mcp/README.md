@@ -1,11 +1,13 @@
-# 飞书 OpenAPI MCP
+# Feishu OpenAPI MCP
 
-财务和人事预设通过这个目录启动 `@larksuiteoapi/lark-mcp`。应用凭据仍在家目录的 `FEISHU_APP_ID` 和 `FEISHU_APP_SECRET` 里。
+English | [中文](README.zh.md)
 
-在本目录安装依赖：
+This directory provides the launcher for `@larksuiteoapi/lark-mcp`. The calling preset supplies app credentials from the home environment file.
+
+Install dependencies in this directory.
 
 ```sh
 npm install
 ```
 
-`node_modules` 不进入版本库。预设按进程的当前目录，或按 profile 目录相对仓库根目录，查找 `bin/mcp.mjs`。
+`node_modules` stays outside version control. The preset locates `bin/mcp.mjs` from the process working directory or from the profile’s relative path to the repository root.

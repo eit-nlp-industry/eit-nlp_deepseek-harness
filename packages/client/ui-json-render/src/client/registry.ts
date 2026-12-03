@@ -13,6 +13,7 @@ import {
 } from '@eit/json-render-antd/experimental'
 import type { JsonRenderPayload } from '@eit/json-render-protocol'
 
+/** Components available in the experimental rich registry. */
 export const RICH_COMPONENT_NAMES = [
   'Image',
   'ImageUpload',
@@ -27,8 +28,10 @@ export const RICH_COMPONENT_NAMES = [
 
 const RICH_COMPONENTS: ReadonlySet<string> = new Set(RICH_COMPONENT_NAMES)
 
+/** Host catalog selection for one retained render result. */
 export type RenderProfileKind = 'base' | 'forms' | 'rich'
 
+/** React component registry supplied by the Ant Design adapter. */
 export type JsonRenderRegistry = typeof antdRegistry
 
 /**

@@ -31,6 +31,20 @@ const pinnedDeploymentSnapshots: ReadonlyMap<string, string> = new Map([
   [savedRuns + '/d9824b47-6cd1-4f10-b99f-50a34e435cdc/maintenance.json', '88a115eb1882caad5e139de015ff0134f446b2915dae48f8b0337737963791c5'],
 ])
 
+const namespaceCompatibilityRoot = 'dsh-data/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/dsh-namespace-tools/'
+
+/** Retain deployed alpha.2 identifiers and serialized report keys while checking other text in those files. */
+function currentTerminology(file: string, line: string): string {
+  if (file !== `${namespaceCompatibilityRoot}maintenance.js`
+    && file !== `${namespaceCompatibilityRoot}compat/patch-dsh-tools.mjs`) return line
+  const capitalized = blockedTerm.charAt(0).toUpperCase() + blockedTerm.slice(1)
+  return line
+    .replaceAll(`namespace${capitalized}Version`, '')
+    .replaceAll(`preset-${blockedTerm}-v1`, '')
+    .replaceAll(`${blockedTerm.toUpperCase()}_COMPAT_REQUIRED`, '')
+    .replaceAll(`${blockedTerm}: registrationSource`, 'registrationSource')
+}
+
 /** One blocked term occurrence in a tracked path or text line. */
 export interface ConcreteTermViolation {
   /** Repository-relative tracked path. */
@@ -56,7 +70,7 @@ function containsBlockedTerm(value: string): boolean {
  * @param file - repository-relative tracked path.
  * @param source - text contents or symlink target.
  * @returns violations outside vendored sources, frozen Agent Notes, pinned deployment inputs,
- * historical schemas and their checked generated regions.
+ * historical schemas, their checked generated regions, and deployed compatibility identifiers.
  */
 export function findConcreteTermViolations(file: string, source: string): ConcreteTermViolation[] {
   if (isExcluded(file)) return []
@@ -69,7 +83,7 @@ export function findConcreteTermViolations(file: string, source: string): Concre
   const schemaRegion = historicalSchemaRegion(file, source)
   for (const [index, line] of lines.entries()) {
     if (schemaRegion !== undefined && index >= schemaRegion[0] && index < schemaRegion[1]) continue
-    if (containsBlockedTerm(line)) violations.push({ file, line: index + 1 })
+    if (containsBlockedTerm(currentTerminology(file, line))) violations.push({ file, line: index + 1 })
   }
   return violations
 }

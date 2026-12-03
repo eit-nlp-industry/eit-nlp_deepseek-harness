@@ -151,9 +151,9 @@ class TestStyleTaxonomy(unittest.TestCase):
         mobile_median = statistics.median(lengths_by_type["Mobile"])
         self.assertLessEqual(mobile_median, general_median * 1.6)
 
-    def test_new_rows_have_first_party_provenance(self):
+    def test_new_rows_have_first_party_source_record(self):
         payload = json.loads(
-            (DATA_DIR / "data-provenance.json").read_text(encoding="utf-8")
+            (DATA_DIR / "data-sources.json").read_text(encoding="utf-8")
         )
         records = {
             record["entityId"]: record

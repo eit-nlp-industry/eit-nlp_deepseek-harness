@@ -928,6 +928,8 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   SystemPrompt: 'system-prompt.md',
   ToolProviderResult: 'system-prompt.md',
   JobId: 'jobs.md',
+  JobCompleteRequest: 'jobs.md',
+  JobCompleteValue: 'jobs.md',
   JobKillRequest: 'jobs.md',
   JobKillValue: 'jobs.md',
   JobFollowFrame: 'jobs.md',

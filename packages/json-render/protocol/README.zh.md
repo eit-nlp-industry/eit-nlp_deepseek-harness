@@ -1,6 +1,6 @@
 ---
 description: "供 DSH 渲染工具与客户端共用的地图位置解析和定位适配器标识。"
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # @deepseek-ai/dsh-json-render-protocol

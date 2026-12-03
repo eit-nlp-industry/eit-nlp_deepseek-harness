@@ -289,8 +289,8 @@ it('manual completion wakes the owning model with the producer message once', as
   const handle = await ctx.agents.create({ sessionId: brandString<SessionId>('manual-completion'), agentOptions: { provider: 'mock', model: 'mock' } })
   const done = Promise.withResolvers<JobOutcome>()
   const id = ctx.jobs.start({ kind: 'bash', label: 'manual-fixture', owner: handle.agent.id, run: () => ({
-    cancel: () => done.resolve({ status: 'killed' }),
-    complete: () => done.resolve({ status: 'completed', result: '用户已手动确认任务完成。' }),
+    cancel: () => { done.resolve({ status: 'killed' }) },
+    complete: () => { done.resolve({ status: 'completed', result: '用户已手动确认任务完成。' }) },
     done: done.promise,
   }) })
   const settled = Promise.withResolvers<undefined>()

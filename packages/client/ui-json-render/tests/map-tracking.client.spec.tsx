@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
+import type { JsonRenderPanel } from '@eit/json-render-react'
 import type { JsonRenderPayload } from '@eit/json-render-protocol'
 import { liveMaps, subscribeMap } from '../src/client/map-tracking.ts'
 import { JsonRenderCard } from '../src/client/JsonRenderCard.tsx'
 
-const panel = vi.hoisted(() => vi.fn())
-vi.mock('@eit/json-render-react', () => ({ JsonRenderPanel: (props: object) => {
+const panel = vi.hoisted(() => vi.fn<(props: ComponentProps<typeof JsonRenderPanel>) => void>())
+vi.mock('@eit/json-render-react', () => ({ JsonRenderPanel: (props: ComponentProps<typeof JsonRenderPanel>) => {
   panel(props)
   return <input aria-label="draft" defaultValue="original" />
 } }))
@@ -64,7 +66,7 @@ it('keeps the panel and its draft mounted while streaming and cleans up on track
   expect((input as HTMLInputElement).value).toBe('edited')
   expect(Stream.instances).toHaveLength(1)
   expect(panel.mock.calls.at(-1)![0].payload).toBe(payload)
-  expect(panel.mock.calls.at(-1)![0].stateUpdate.value.x).toBe(20)
+  expect(panel.mock.calls.at(-1)![0].stateUpdate?.value).toMatchObject({ x: 20 })
   const changed: JsonRenderPayload = { ...payload, spec: { root: 'map', elements: { map: { ...payload.spec.elements.map!, props: {
     ...payload.spec.elements.map!.props, tracking: { source: 'robot-live', trackId: 'second' },
   } } } } }

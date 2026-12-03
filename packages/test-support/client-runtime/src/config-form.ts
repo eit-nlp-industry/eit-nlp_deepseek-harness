@@ -9,7 +9,7 @@ export interface StubConfigForm<T> {
   /** The scope face handed to the service under test. */
   scope: ConfigForm<T>
   /** Spy behind `scope.set`; resolves immediately. */
-  set: ReturnType<typeof vi.fn>
+  set: ReturnType<typeof vi.fn<ConfigForm<T>['set']>>
   /** Spy behind `scope.mutate`; resolves immediately. */
   mutate: ReturnType<typeof vi.fn<ConfigForm<T>['mutate']>>
   /** Spy behind `scope.unset`; resolves immediately. */
@@ -35,7 +35,7 @@ export function stubConfigForm<T>(): StubConfigForm<T> {
     revision: undefined, writable: false,
   }
   const listeners = new Set<() => void>()
-  const set = vi.fn(() => Promise.resolve(true))
+  const set = vi.fn<ConfigForm<T>['set']>(() => Promise.resolve(true))
   const mutate = vi.fn<ConfigForm<T>['mutate']>(() => Promise.resolve(true))
   const unset = vi.fn(() => Promise.resolve(true))
   return {

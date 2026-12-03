@@ -1,6 +1,6 @@
 ---
 description: "Shared map position decoding and location adapter identities for DSH rendering tools and clients."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # @deepseek-ai/dsh-json-render-protocol

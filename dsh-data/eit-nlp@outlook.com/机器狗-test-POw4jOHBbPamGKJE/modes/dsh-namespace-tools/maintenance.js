@@ -4,7 +4,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { createHash, randomUUID } from 'node:crypto'
 import { DEFAULT_URL, prepare, accept, publish, fetchRegistry } from './automation/workflow.js'
 import { classify, ensure, selectTools } from './automation/core.js'
-import { developerRoots, createProvenance } from './provenance.js'
+import { developerRoots, createRegistrationSource } from './registration-source.js'
 
 export const name = 'namespace-maintenance'
 export const inject = ['tools']
@@ -158,9 +158,9 @@ function presetInventory(ctx, agent, definition, base, resolveOrigin) {
   for (const [runtimeName, registration] of entries[owner]) {
     if (runtimeName.startsWith('mcp__') || reservedPresetTools.has(runtimeName) || hidden.has(runtimeName)
       || shadowed.has(runtimeName) || !manageableNames.has(runtimeName)) continue
-    const provenance = resolveOrigin(registration, runtimeName)
-    sources.push(provenance)
-    if (provenance.status !== 'custom') continue
+    const registrationSource = resolveOrigin(registration, runtimeName)
+    sources.push(registrationSource)
+    if (registrationSource.status !== 'custom') continue
     const tool = registration?.definition
     ensure(tool && typeof tool === 'object', 'INVENTORY_UNSUPPORTED: 注册条目缺少 definition')
     const description = metadataField(tool, 'description', '')
@@ -173,7 +173,7 @@ function presetInventory(ctx, agent, definition, base, resolveOrigin) {
     const schema = value => typeof value === 'boolean' || (value !== null && typeof value === 'object' && !Array.isArray(value))
     ensure(schema(input) && schema(outputSchema), 'PRESET_METADATA_INVALID: 自定义工具 Schema 不兼容')
     tools.push(copyMetadata({ tool_id: `preset:${runtimeName}`, source: 'preset', runtimeName, name: runtimeName,
-      description, input_schema: input, output_schema: outputSchema, provenance }))
+      description, input_schema: input, output_schema: outputSchema, provenance: registrationSource }))
   }
   return { layer: layers[owner], tools: tools.sort((a, b) => a.tool_id.localeCompare(b.tool_id)),
     sources: sources.sort((a, b) => a.runtimeName.localeCompare(b.runtimeName)) }
@@ -193,7 +193,7 @@ export function createMaintenance(ctx, config, options = {}) {
   ensure(config && typeof config === 'object' && !Array.isArray(config)
     && Object.keys(config).every(k => ['enabled', 'configPath', 'stateDir', 'registryUrl', 'developerPluginRoots'].includes(k))
     && (config.enabled === undefined || typeof config.enabled === 'boolean'), 'MAINTENANCE_CONFIG_INVALID')
-  const roots = developerRoots(config.developerPluginRoots), resolveOrigin = createProvenance(roots)
+  const roots = developerRoots(config.developerPluginRoots), resolveOrigin = createRegistrationSource(roots)
   if (config.enabled !== true) return
   ensure(typeof config.configPath === 'string' && isAbsolute(config.configPath)
     && typeof config.stateDir === 'string' && isAbsolute(config.stateDir), 'MAINTENANCE_PATH_INVALID: 部署路径必须为绝对路径')

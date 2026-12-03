@@ -42,7 +42,7 @@ None; the plugin does not change model requests.
 ### Dev Note
 
 <details>
-<summary>Maintainer context</summary>
+<summary>Working context for maintainers — click to expand</summary>
 
 None.
 

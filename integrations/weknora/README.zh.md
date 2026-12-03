@@ -87,6 +87,7 @@ node integrations/weknora/tests/live.mjs
 
 不包含论文生成、上传、后台评测或 Harness 界面改动。启用本 bundle 会增加四个模型可见工具以及相应工具定义 token；普通检索由 DSH 自己综合回答，ask 会额外调用 WeKnora 的模型。
 
+
 ## 普通用户：正常提问
 
 在 n8n 的 EIT_knowledge_base 工作空间，新建会话并选择“WeKnora 知识助手”，直接输入“什么是破模？”或“580-S F4-03=4 是什么意思？”即可。用户无需输入工具名、知识库 ID 或 Agent ID，也无需要求“不要调用”某工具。
@@ -94,6 +95,7 @@ node integrations/weknora/tests/live.mjs
 术语和事实先检索原文，复杂参数和表格交给管理员配置的默认智能体。正文附真实来源，内部工具过程可按需展开。该路由是模型遵循预设规则的行为，并非确定性分类器；仍需持续测试答案质量。
 
 管理员在其他部署中可将 preset.example.yml 的插入行加入目标 profile 配置，预先配置 WEKNORA_BASE_URL、WEKNORA_API_KEY、WEKNORA_AGENT_ID，并按需配置默认库。不要同时加载顶层工具 bundle 和此预设内的同名工具。n8n profile 的自定义行需位于“n8n-managed workspace directory”管理段之前；容器中的依赖链接应指向容器实际可访问的路径。模板提示词不含任何具体题目答案，通用文本另见 persona.zh.txt。
+
 
 ## 可选图片与视频卡片
 

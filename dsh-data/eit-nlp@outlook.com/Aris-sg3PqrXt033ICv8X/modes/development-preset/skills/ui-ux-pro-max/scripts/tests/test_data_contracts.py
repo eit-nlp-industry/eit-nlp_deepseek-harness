@@ -276,8 +276,8 @@ class TestLandingAndStackContract(unittest.TestCase):
                 for row in reader:
                     self.assertIn(row["Status"], {"active", "supplemental", "deprecated", "unverified"})
 
-    def test_provenance_sidecar_has_stable_shape(self):
-        payload = json.loads((DATA_DIR / "data-provenance.json").read_text(encoding="utf-8"))
+    def test_source_record_sidecar_has_stable_shape(self):
+        payload = json.loads((DATA_DIR / "data-sources.json").read_text(encoding="utf-8"))
         self.assertEqual(payload["schemaVersion"], 1)
         self.assertIsInstance(payload["records"], list)
         for record in payload["records"]:
@@ -287,9 +287,9 @@ class TestLandingAndStackContract(unittest.TestCase):
             if source_types <= {"derived"}:
                 self.assertEqual("needs-review", record["sla"])
 
-    def test_provenance_rejects_bad_shapes_enums_and_hosts_without_crashing(self):
+    def test_source_record_rejects_bad_shapes_enums_and_hosts_without_crashing(self):
         canonical = json.loads(
-            (DATA_DIR / "data-provenance.json").read_text(encoding="utf-8")
+            (DATA_DIR / "data-sources.json").read_text(encoding="utf-8")
         )
         cases = [[], None, "invalid"]
         malformed_record = copy.deepcopy(canonical)
@@ -317,15 +317,15 @@ class TestLandingAndStackContract(unittest.TestCase):
         for index, payload in enumerate(cases):
             with self.subTest(case=index), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                (root / "data-provenance.json").write_text(
+                (root / "data-sources.json").write_text(
                     json.dumps(payload), encoding="utf-8"
                 )
                 problems = []
                 with patch.object(validate_data, "DATA_DIR", root):
-                    validate_data._check_provenance(reasoning, styles, problems)
+                    validate_data._check_source_record(reasoning, styles, problems)
                 self.assertTrue(problems)
 
-    def test_dataset_provenance_scope_binds_real_rows_and_fields(self):
+    def test_dataset_source_record_scope_binds_real_rows_and_fields(self):
         problems = []
         valid = validate_data._valid_dataset_source_key(
             "colors.csv", {"Scope": "No 1-192; Notes field"},
@@ -356,7 +356,7 @@ class TestGeneratedCatalogContract(unittest.TestCase):
     def load_json(self, name):
         return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
-    def test_canonical_catalogs_and_provenance_are_release_ready(self):
+    def test_canonical_catalogs_and_source_record_are_release_ready(self):
         problems = validate_data.validate()
         self.assertEqual([], [problem for problem in problems if "catalog" in problem])
 

@@ -2,11 +2,10 @@ import type { ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
 import { payloadFromMeta } from './payload.ts'
 import css from './JsonRenderRow.module.css'
 
-function resultText(block: ToolCallViewProps['block']): string {
-  if (!('content' in block) || !Array.isArray(block.content)) return ''
+function resultText(block: Extract<ToolCallViewProps, { phase: 'result' }>['block']): string {
   const parts: string[] = []
   for (const item of block.content) {
-    if (typeof item === 'object' && item !== null && 'type' in item && item.type === 'text' && 'text' in item && typeof item.text === 'string') {
+    if (item.type === 'text') {
       parts.push(item.text)
     }
   }

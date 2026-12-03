@@ -80,4 +80,4 @@ CLI 不连接 DSH 注册清单，因此其映射必须由操作者核对；`tool
 
 ## 测试
 
-`npm test` 覆盖严格筛选、自动映射、作用域、漂移、并发/重试、发布备份、无轮询入口及原披露逻辑。`DSH_TEST_NODE_MODULES=/绝对路径/node_modules npm run test:host` 验证固定 alpha.2 的真实 ToolRuntime/SystemPrompt，隐藏状态下读注册清单、工具发布后旧实例不变及重新初始化读取新文件；没有启动真实模型或机器人。
+当前仓库未包含 package.json 的 `test` 和 `test:host` 脚本引用的测试文件。报告零用例的运行不能验证 namespace 维护行为；恢复这些测试文件后再将脚本结果作为发布依据。

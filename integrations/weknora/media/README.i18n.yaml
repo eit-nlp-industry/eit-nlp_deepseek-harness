@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write integrations/weknora/media/README.md
 /weknora-media-component:
-  en: 51612055e30a433a
+  en: 03f16a9007d1dfef
   zh: b00eabfe49521d02
 /weknora-media-component/components-and-data-flow:
-  en: 5a089b86a69aa423
+  en: 1a3aff2ea7ee0f6a
   zh: 22380453b25036da
-/weknora-media-component/enabling-in-a-profile:
-  en: ff11248143e6a366
+/weknora-media-component/enable-in-a-profile:
+  en: fe68998cb2d88b6f
   zh: ab5ecc7fd18ef8eb
-/weknora-media-component/user-workflow:
-  en: 09d9e09f7a5996ec
+/weknora-media-component/user-requests:
+  en: 97a5111b6e7229b1
   zh: 475dae898cf14008
-/weknora-media-component/supported-formats-and-permissions:
-  en: 352ca5a9c18acecd
+/weknora-media-component/supported-media-and-permissions:
+  en: aa0ae2420be1dd7c
   zh: f28af19314efd761
 /weknora-media-component/build-and-checks:
-  en: 1bcc97d9a96b6dc8
+  en: 57a2413c6d7a8176
   zh: 709aa39857adb338

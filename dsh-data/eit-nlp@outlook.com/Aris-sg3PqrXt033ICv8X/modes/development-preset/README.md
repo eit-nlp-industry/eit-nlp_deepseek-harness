@@ -2,26 +2,28 @@
 
 English | [中文](README.zh.md)
 
-Preset ID: `development`. Display name: 研发模式.
+Preset id `development`. Display name 研发模式.
 
-This is a profile bundle for the Aris home. It does not replace the repository’s standard preset or change the existing supervision and acceptance preset. DeepSeek Harness does not read `$DSH_HOME/.agent-presets/`. This directory inserts an `@deepseek-ai/dsh-agent-preset` declaration through `cordis.patch.yml`, mounted by `dsh.profile.bundles` in `profiles/n8n-web/package.json`.
+This profile bundle belongs to the Aris home. It contributes its own preset while preserving the shipped standard preset and the existing supervision and acceptance preset. Harness loads it through the `@deepseek-ai/dsh-agent-preset` declaration in `cordis.patch.yml` and the `dsh.profile.bundles` list in `profiles/n8n-web/package.json`. Harness no longer reads `$DSH_HOME/.agent-presets/`.
 
-## Selection
+## Select the preset
 
-Restart the Harness for this home, then select “研发模式” in the new-session mode list. Existing open sessions retain their preset.
+After restarting this home, select 研发模式 for a new conversation. Existing conversations retain their selected preset.
 
-## Removal
+## Remove the preset
 
-Remove the `@local/dsh-development-preset` dependency and bundle entry from `profiles/n8n-web/package.json`, remove the `node_modules/@local/dsh-development-preset` link, and restart Harness. This directory can then be deleted. Leave `aris-acceptance-preset` intact.
+Remove the `@local/dsh-development-preset` dependency and bundle entry from `profiles/n8n-web/package.json`, remove its `node_modules/@local/dsh-development-preset` link, and restart Harness. The preset directory can then be removed. Preserve `aris-acceptance-preset`.
 
 ## Mounted plugins
 
-persona, time-context, tool-bash, tool-pwsh, tool-fs, tool-fs-search, skill-filesystem, tool-skill, command-goal, tool-goal, tool-todo, tool-web, compaction.
+persona, time-context, tool-bash, tool-pwsh, tool-fs, tool-fs-search, skill-filesystem, tool-skill, command-goal, tool-goal, tool-todo, tool-web, and compaction.
 
-There is no ask_user, approval, subagent, or plugin manager. Skills load only from this directory’s `skills/` (`includeDefaultRoots: false`). Git runs through shell. This profile has no Playwright MCP; use the target project’s Playwright for Web verification, or report the verification gap in the final report.
+The composition omits ask_user, approval, subagents, and Plugin Manager. Skills come only from this directory’s `skills/` through `includeDefaultRoots: false`. Git runs through the shell. Web verification uses the target project’s Playwright because this profile has no Playwright MCP. Report any resulting verification gap.
 
-The PRD is the sole specification. The preset does not install OpenSpec or create `openspec/` in the target project. Tasks and tracking go in `.development/`; review and verification results go in `artifacts/`. UI progress is a complete `todo_write` mirror of `tasks.json`, with exactly one item `in_progress`.
+The PRD owns the specification. The preset leaves OpenSpec uninstalled and creates no `openspec/` directory. Tasks and tracking live in `.development/`, while review and verification results live in `artifacts/`. UI progress mirrors all of `tasks.json` through `todo_write`, with one task `in_progress` at a time.
 
-## Acceptance gate
+## Acceptance admission
 
-After `FINAL_VERIFICATION`, enter `ACCEPTANCE_GATE` (`status=AWAITING_ACCEPTANCE`), write `.flow/submissions/`, and stop; **do not enter `PACKAGE` before host acceptance authorizes release**. See skill `flow-acceptance-handoff` for handoff details and `../dev-acceptance-flow/` for the host protocol. `AWAITING_ACCEPTANCE` is not human approval and differs from the prohibited `WAITING_FOR_APPROVAL`.
+After `FINAL_VERIFICATION`, enter `ACCEPTANCE_GATE` with `status=AWAITING_ACCEPTANCE`, write `.flow/submissions/`, and stop. Enter `PACKAGE` only after Host acceptance admission.
+The `flow-acceptance-handoff` skill owns the handoff details. The Host coordination protocol lives in `../dev-acceptance-flow/`.
+`AWAITING_ACCEPTANCE` waits for acceptance results. The prohibited `WAITING_FOR_APPROVAL` state remains unused.

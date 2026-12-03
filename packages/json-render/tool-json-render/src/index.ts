@@ -20,8 +20,10 @@ export const name = 'tool-json-render'
 
 export const inject = ['tools', 'systemPrompt']
 
+/** Render server origin used when configuration and environment omit it. */
 export const DEFAULT_RENDER_BASE_URL = 'http://10.37.0.21:3001'
 
+/** Default timeout in milliseconds for one generation attempt. */
 export const DEFAULT_RENDER_TIMEOUT_MS = 60_000
 
 /** Default trigger text. Override `description` in the plugin config to change when agents call the tool. */
@@ -38,6 +40,7 @@ export const DEFAULT_RENDER_UI_DESCRIPTION = [
   'For an image, set business_data.image.assetId to a catalog id. The host writes image.src, image.alt, and image.caption before the render call. Do not send a disk path, domain, credential, component, or type. ImageUpload only names uploadTarget; do not invent an endpoint or credential. Never invent options, ids, or facts that are not in business_data. The renderer can only show those facts.',
 ].join(' ')
 
+/** Render tool availability, transport, presentation, and media settings. */
 export interface Config {
   /** Register `render_ui`. Defaults to true. */
   enabled?: boolean

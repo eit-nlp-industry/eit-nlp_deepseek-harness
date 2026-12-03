@@ -3,26 +3,26 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write integrations/weknora/README.md
 /general-weknora-integration-for-dsh:
-  en: 0af0eece1f45d090
+  en: d51a1dff30b76d97
   zh: 1b693adc78c375ae
-/general-weknora-integration-for-dsh/installation-and-activation:
-  en: 70b6f92096c0b517
+/general-weknora-integration-for-dsh/install-and-enable:
+  en: 1d5bf28745bd92b0
   zh: f49bc727e51ccd31
-/general-weknora-integration-for-dsh/parameters:
-  en: a437825f649658dd
+/general-weknora-integration-for-dsh/settings:
+  en: e18412e47002f777
   zh: ff05cd5eace9f3cc
 /general-weknora-integration-for-dsh/tools-and-model-guidance:
-  en: faec31a71adc69f8
+  en: 2d5b63e69768d4b0
   zh: 381b383ef07c20ea
-/general-weknora-integration-for-dsh/references-sessions-and-limitations:
-  en: 95aa16fc347f8e2b
+/general-weknora-integration-for-dsh/citations-sessions-and-limitations:
+  en: 228f473d5d7d9487
   zh: 956a7ce23e7a6517
 /general-weknora-integration-for-dsh/maintenance-and-verification:
-  en: e13a6769b5bd63b2
+  en: c46924a893e71796
   zh: d12080bbd03e315a
-/general-weknora-integration-for-dsh/ordinary-users-ask-normally:
-  en: b797af5fa42541e8
+/general-weknora-integration-for-dsh/ordinary-user-questions:
+  en: 04752edc9c5b5bb8
   zh: dc1e1b80fe774dd4
 /general-weknora-integration-for-dsh/optional-image-and-video-cards:
-  en: 88d0bf03eacafc63
+  en: 8cc60c5daf8417c5
   zh: e737e099f438551d

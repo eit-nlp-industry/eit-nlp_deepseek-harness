@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-12-02-question-prefix-source.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/persistence-changes/2026-12-02-question-prefix-source.md
+/:
+  en: 3d5a424ae7d7e46b
+  zh: c22a8e4a62d8cc1a
+/2026-12-02-question-prefix-source:
+  en: 2baef2b40366d59f
+  zh: 074c7885398a0414
+/2026-12-02-question-prefix-source/summary:
+  en: 628e1c579c742c21
+  zh: 94c061c90cf80ef0
+/2026-12-02-question-prefix-source/table-of-contents:
+  en: 6cf314a069ceb451
+  zh: 9adff678e9ecab3b
+/2026-12-02-question-prefix-source/declaration:
+  en: 6907136f28e48c90
+  zh: 02f8298485f3d8e7
+/2026-12-02-question-prefix-source/compatibility:
+  en: cb94574590a75364
+  zh: 4b57c5b11a034505
+/2026-12-02-question-prefix-source/verification:
+  en: 488ff875158d3c6b
+  zh: 009d0efa2c71dd39
+/2026-12-02-question-prefix-source/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

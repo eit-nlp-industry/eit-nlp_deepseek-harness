@@ -252,7 +252,7 @@ describe('json-render answer presentation', () => {
   })
 
   it('reuses a published card when the profile is unchanged and replaces it when the profile differs', () => {
-    const build = jsonRenderAnswerDefinition.buildLocationData
+    const build = jsonRenderAnswerDefinition.buildLocationData?.bind(jsonRenderAnswerDefinition)
     if (build === undefined) throw new Error('json-render answer publishes no location data')
     const payload: JsonRenderPayload = {
       format: 'json-render-v1',

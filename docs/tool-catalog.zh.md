@@ -3148,6 +3148,43 @@ web_search 和 web_fetch 将提供方选择置于 ctx.web 之后，使模型可�
       "type": "string",
       "description": "Layout instruction in the user language, at most 2000 characters. Put facts in business_data, not here."
     },
+    "submit_button": {
+      "type": "boolean",
+      "description": "Form only. Defaults to true: add a missing submit button. Set false only when the user explicitly requests no submit button or only other actions."
+    },
+    "submit_label": {
+      "type": "string",
+      "description": "Form only. The submit button label requested by the user; defaults to 提交 for a host-added button."
+    },
+    "form_actions": {
+      "type": "array",
+      "description": "Form only. Complete independent button list in display order. Each intent occurs once with a non-empty label. Overrides default submit options; include submit if needed. Omit for the default single submit. These buttons send intent plus current form values to the agent; navigation uses Link.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intent": {
+            "type": "string",
+            "enum": [
+              "submit",
+              "save_draft",
+              "reset",
+              "skip",
+              "cancel",
+              "submit_and_add"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "Visible button text faithful to the requested operation."
+          }
+        },
+        "required": [
+          "intent",
+          "label"
+        ]
+      }
+    },
     "answer_presentation": {
       "type": "string",
       "description": "Display only: replace (default) shows the complete interface instead of closing prose. supplement keeps necessary written explanations alongside it. Always write a complete fallback answer.",
@@ -3172,7 +3209,9 @@ web_search 和 web_fetch 将提供方选择置于 ctx.web 之后，使模型可�
           "MapPreview",
           "SortableSequence",
           "Collapsible",
-          "CodeBlock"
+          "CodeBlock",
+          "Workflow",
+          "Chart"
         ]
       }
     },
@@ -3193,7 +3232,7 @@ web_search 和 web_fetch 将提供方选择置于 ctx.web 之后，使模型可�
       "description": "Optional locale hint, such as zh-CN."
     },
     "business_data": {
-      "description": "Structured facts the card must show. Required for display and form. Include every item, step description, comparison field, number, citation, and warning. Do not send only a title."
+      "description": "Structured facts and component data available to the interface. Required for display and form. Include the complete answer and data the components need. Show user-relevant facts; only show raw fields and technical details when the user requests them."
     }
   },
   "required": [

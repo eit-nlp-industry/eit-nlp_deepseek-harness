@@ -50,7 +50,7 @@ kind: "package-reference"
 ### 开发备注
 
 <details>
-<summary>维护者上下文</summary>
+<summary>维护者工作背景 — 点击展开</summary>
 
 无。
 

@@ -400,6 +400,25 @@ type JobEventFilter =
 
 The abstract [`JobRegistry`](../../packages/jobs/jobs/src/index.ts) Service Definition specifies atomic `start`, caller-scoped `list`, `get`, consuming `read`, non-consuming `readAt`, `kill`, and bounded `wait`, the filtered `events` stream, and `attachController`; [`LocalJobRegistry`](../../packages/jobs/jobs-local/src/index.ts) is the process-local Service Provider. Authorization compares owner sessions; owner cleanup and admission use the live `Agent` registered under the owner session when the job starts. The local provider's positive-safe-integer `maxConcurrentJobsPerOwner` config defaults to `10` and counts `running` plus `stopping` records per exact owner, with one shared bucket for unowned jobs; terminal producer settlement releases capacity; `retainBytes` (default 262144) and `settledRetainBytes` (default 16384) bound each ring's live and settled retention, and `pumpPollMs` (default 150) is the pull cadence. See [`dsh-jobs`](../../packages/jobs/jobs/README.md) for the Service Definition contract, [`dsh-jobs-local`](../../packages/jobs/jobs-local/README.md) for the registry lifecycle and admission policy, and [`dsh-tool-jobs`](../../packages/jobs/tool-jobs/README.md) for the model-facing Consumer.
 
+## Human completion
+
+A producer can expose synchronous manual completion through `JobHooks.complete`. Its `done` promise still publishes the terminal outcome after resources are released. `JobView.canComplete` advertises this capability for a running job. The job controller checks the requesting session before forwarding the request.
+
+```ts type-equiv
+/** 人工完成请求；sessionId 校验归属，jobId 选择已注册任务。 */
+interface JobCompleteRequest {
+  readonly sessionId: SessionId
+  readonly jobId: JobId
+}
+```
+
+```ts type-equiv
+/** 人工完成请求的接纳结果；终态通过现有任务流发布。 */
+interface JobCompleteValue {
+  readonly outcome: 'requested' | 'already-finished'
+}
+```
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -452,6 +471,13 @@ Host service backing the generated `ctx.remote.job` namespace.
  * @returns the registry's admission of the kill request.
  */
 @Remote('kill') kill(request: JobKillRequest): JobKillValue
+
+/**
+ * 请求生产者完成任务；通过同一所属会话校验，保留原终态通知与模型结果消费。
+ * @param request 要完成的任务 ID 及发起操作的会话 ID。
+ * @returns 请求已接纳或任务已结束；不支持此操作时返回结构化错误。
+ */
+@Remote('complete') complete(request: JobCompleteRequest): JobCompleteValue
 ```
 
 Source: [`packages/api/job-controller/src/index.ts`](../../packages/api/job-controller/src/index.ts)
@@ -532,6 +558,14 @@ abstract readAt(id: JobId, from: number, caller?: SessionId): JobOutputRead
  * @returns `requested` for live work, otherwise `already-finished`.
  */
 abstract kill(id: JobId, caller?: SessionId, reason?: string): 'requested' | 'already-finished'
+
+/**
+ * 请求生产者人工完成任务，终态仍由其 done 承诺提交；默认实现拒绝未支持的能力。
+ * @param id 要人工完成的注册表任务 ID。
+ * @param caller 发起操作的会话，用于校验任务所属关系。
+ * @returns 已结束返回 already-finished，支持此能力的实现可返回 requested。
+ */
+complete(id: JobId, caller?: SessionId): 'requested' | 'already-finished'
 
 /**
  * Wait for settlement or timeout without cancelling the job. Caller abort

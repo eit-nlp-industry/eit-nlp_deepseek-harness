@@ -50,7 +50,7 @@ function insideRoot(file, root) {
  * 创建维护实例的来源解析器；roots 是已归一化业务源码目录，元素来自一次部署配置。
  * UUID 仅标识进程内 owner/注册实例，不把 fiber 对象、插件配置或整条堆栈序列化。
  */
-export function createProvenance(roots) {
+export function createRegistrationSource(roots) {
   const identities = new WeakMap()
   /** 为 object 分配稳定的本实例身份，用于发现卸载重建和重新注册。 */
   const identity = object => {

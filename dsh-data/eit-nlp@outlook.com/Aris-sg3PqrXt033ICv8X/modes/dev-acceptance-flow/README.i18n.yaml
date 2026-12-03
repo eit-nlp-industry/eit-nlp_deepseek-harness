@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write dsh-data/eit-nlp@outlook.com/Aris-sg3PqrXt033ICv8X/modes/dev-acceptance-flow/README.md
 /development-and-acceptance-coordination-protocol-draft-v1:
-  en: 1233531d6b4ec53b
+  en: 6574f1a8882f3a97
   zh: c072eccb1a2e0cde
-/development-and-acceptance-coordination-protocol-draft-v1/files-on-disk:
-  en: d9fc0b425e47f68c
+/development-and-acceptance-coordination-protocol-draft-v1/persisted-files:
+  en: c9bf6c3a4e733d59
   zh: aa26897823431f0f
 /development-and-acceptance-coordination-protocol-draft-v1/state-machine:
-  en: 0c3f6db205ac55bb
+  en: 6adde760b8157806
   zh: 9bea9a7d967097e2
-/development-and-acceptance-coordination-protocol-draft-v1/development-and-acceptance-contracts:
-  en: d3d1783b0f14dfc4
-  zh: 852d4e5d69785c8d
+/development-and-acceptance-coordination-protocol-draft-v1/development-and-acceptance-handoff:
+  en: bd40d1730dbb41a8
+  zh: 5f9d2395077ccddb
 /development-and-acceptance-coordination-protocol-draft-v1/schema-files:
-  en: 5e478c9f50c567c5
+  en: a5e45a00a1771cb9
   zh: e96ce3c9ff0bba3e
 /development-and-acceptance-coordination-protocol-draft-v1/host-validators:
-  en: 07470b97c2141492
-  zh: 8b1cc3d78e974470
+  en: cb0e86aa654a4525
+  zh: 62980aa390bf2748
 /development-and-acceptance-coordination-protocol-draft-v1/minimal-host-loop:
-  en: d77eaf3052a94962
-  zh: 09d55082078834e4
+  en: a26893615c78cba6
+  zh: 0f53a77f9c1b59cf
 /development-and-acceptance-coordination-protocol-draft-v1/minimal-host-loop/multiple-prds-in-one-directory:
-  en: 25ce6638eb49f5e1
-  zh: ed02d2e3e9dbf252
+  en: cc5553b9416d9ff1
+  zh: b9cab38d3cfca3fb
 /development-and-acceptance-coordination-protocol-draft-v1/outbox-consumer:
-  en: f87f38c3b4f0aa3e
+  en: d12936868ec50fc2
   zh: e202a9a3ce0564cc

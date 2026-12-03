@@ -194,14 +194,20 @@ flowchart LR
   cfg --> plugin_dsh_base_web_fetch_http
   plugin_dsh_base_tool_web["tool-web<br/>@deepseek-ai/dsh-tool-web"]
   cfg --> plugin_dsh_base_tool_web
+  plugin_dsh_base_tool_json_render["tool-json-render<br/>@deepseek-ai/dsh-tool-json-render"]
+  cfg --> plugin_dsh_base_tool_json_render
   plugin_dsh_base_mcp_resources["mcp-resources<br/>@deepseek-ai/dsh-mcp-resources"]
   cfg --> plugin_dsh_base_mcp_resources
+  plugin_dsh_base_memory_hindsight["memory-hindsight<br/>@deepseek-ai/dsh-mcp-client"]
+  cfg --> plugin_dsh_base_memory_hindsight
   plugin_dsh_base_tools["tools<br/>@deepseek-ai/dsh-tools"]
   cfg --> plugin_dsh_base_tools
   plugin_dsh_base_tool_registry_native["tool-registry-native<br/>@deepseek-ai/dsh-tool-registry-native"]
   cfg --> plugin_dsh_base_tool_registry_native
   plugin_dsh_base_tool_registry_ptc["tool-registry-ptc<br/>@deepseek-ai/dsh-tool-registry-ptc"]
   cfg --> plugin_dsh_base_tool_registry_ptc
+  plugin_dsh_base_question_prefix["question-prefix<br/>@deepseek-ai/dsh-question-prefix"]
+  cfg --> plugin_dsh_base_question_prefix
   plugin_dsh_base_system_prompt["system-prompt<br/>@deepseek-ai/dsh-system-prompt"]
   cfg --> plugin_dsh_base_system_prompt
   plugin_dsh_base_agent_loop["agent-loop<br/>@deepseek-ai/dsh-agent-loop"]
@@ -309,10 +315,13 @@ flowchart LR
 | `web-deepseek-api` | `@deepseek-ai/dsh-web-deepseek-api` |
 | `web-fetch-http` | `@deepseek-ai/dsh-web-fetch-http` |
 | `tool-web` | `@deepseek-ai/dsh-tool-web` |
+| `tool-json-render` | `@deepseek-ai/dsh-tool-json-render` |
 | `mcp-resources` | `@deepseek-ai/dsh-mcp-resources` |
+| `memory-hindsight` | `@deepseek-ai/dsh-mcp-client` |
 | `tools` | `@deepseek-ai/dsh-tools` |
 | `tool-registry-native` | `@deepseek-ai/dsh-tool-registry-native` |
 | `tool-registry-ptc` | `@deepseek-ai/dsh-tool-registry-ptc` |
+| `question-prefix` | `@deepseek-ai/dsh-question-prefix` |
 | `system-prompt` | `@deepseek-ai/dsh-system-prompt` |
 | `agent-loop` | `@deepseek-ai/dsh-agent-loop` |
 | `fs-sandbox` | `@deepseek-ai/dsh-fs-sandbox` |

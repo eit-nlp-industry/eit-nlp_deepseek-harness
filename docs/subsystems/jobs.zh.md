@@ -400,6 +400,25 @@ type JobEventFilter =
 
 抽象的 [`JobRegistry`](../../packages/jobs/jobs/src/index.ts) Service Definition 规定了原子化的 `start`、各自接收调用方的 `list`、`get`、消耗式 `read`、非消耗的 `readAt`、`kill` 与有界的 `wait`、带过滤的 `events` 流，以及 `attachController`；[`LocalJobRegistry`](../../packages/jobs/jobs-local/src/index.ts) 是进程本地的 Service Provider。授权比较拥有者会话；拥有者清理与准入使用 job 启动时登记在该拥有者会话下的活体 `Agent`。本地提供方的正安全整数配置 `maxConcurrentJobsPerOwner` 默认为 `10`，按精确拥有者统计 `running` 加 `stopping` 记录，无主任务共享一个桶；生产方的终态结算释放容量；`retainBytes`（默认 262144）与 `settledRetainBytes`（默认 16384）约束每个环的运行期与结算后保留量，`pumpPollMs`（默认 150）是拉取节奏。参见 [`dsh-jobs`](../../packages/jobs/jobs/README.zh.md) 了解 Service Definition 约定，[`dsh-jobs-local`](../../packages/jobs/jobs-local/README.zh.md) 了解注册表生命周期与准入策略，[`dsh-tool-jobs`](../../packages/jobs/tool-jobs/README.zh.md) 了解面向模型的 Consumer。
 
+## 人工完成
+
+生产者可通过 `JobHooks.complete` 提供同步的人工完成操作，终态仍在资源释放后由 `done` 承诺发布。`JobView.canComplete` 表示运行中的任务具备此能力。任务控制器先校验请求所属会话，再转交完成请求。
+
+```ts type-equiv
+/** 人工完成请求；sessionId 校验归属，jobId 选择已注册任务。 */
+interface JobCompleteRequest {
+  readonly sessionId: SessionId
+  readonly jobId: JobId
+}
+```
+
+```ts type-equiv
+/** 人工完成请求的接纳结果；终态通过现有任务流发布。 */
+interface JobCompleteValue {
+  readonly outcome: 'requested' | 'already-finished'
+}
+```
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -452,6 +471,13 @@ Host service backing the generated `ctx.remote.job` namespace.
  * @returns the registry's admission of the kill request.
  */
 @Remote('kill') kill(request: JobKillRequest): JobKillValue
+
+/**
+ * 请求生产者完成任务；通过同一所属会话校验，保留原终态通知与模型结果消费。
+ * @param request 要完成的任务 ID 及发起操作的会话 ID。
+ * @returns 请求已接纳或任务已结束；不支持此操作时返回结构化错误。
+ */
+@Remote('complete') complete(request: JobCompleteRequest): JobCompleteValue
 ```
 
 Source: [`packages/api/job-controller/src/index.ts`](../../packages/api/job-controller/src/index.ts)
@@ -532,6 +558,14 @@ abstract readAt(id: JobId, from: number, caller?: SessionId): JobOutputRead
  * @returns `requested` for live work, otherwise `already-finished`.
  */
 abstract kill(id: JobId, caller?: SessionId, reason?: string): 'requested' | 'already-finished'
+
+/**
+ * 请求生产者人工完成任务，终态仍由其 done 承诺提交；默认实现拒绝未支持的能力。
+ * @param id 要人工完成的注册表任务 ID。
+ * @param caller 发起操作的会话，用于校验任务所属关系。
+ * @returns 已结束返回 already-finished，支持此能力的实现可返回 requested。
+ */
+complete(id: JobId, caller?: SessionId): 'requested' | 'already-finished'
 
 /**
  * Wait for settlement or timeout without cancelling the job. Caller abort

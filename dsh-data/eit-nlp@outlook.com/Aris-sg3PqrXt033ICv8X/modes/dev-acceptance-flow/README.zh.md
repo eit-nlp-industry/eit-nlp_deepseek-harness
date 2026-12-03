@@ -81,7 +81,9 @@
 - `state.status = AWAITING_ACCEPTANCE`
 - skill：`flow-acceptance-handoff`
 
-在写出合法 `submission` 之前不得进入 `PACKAGE`。 不要复用已禁止的 `WAITING_FOR_APPROVAL`。验收侧需写 `.flow/reviews/<id>.json`（见 `aris-acceptance-preset/FLOW-REVIEW.md`）。
+在写出合法 `submission` 之前不得进入 `PACKAGE`。
+不要复用已禁止的 `WAITING_FOR_APPROVAL`。验收侧需写 `.flow/reviews/<id>.json`（见 `aris-acceptance-preset/FLOW-REVIEW.md`）。
+
 
 验收（`aris-acceptance`）账本映射：
 
@@ -143,7 +145,8 @@ const reviewed = applyReview({
 // reviewed.ledgerPolicy: 是否允许写验收账本违约
 ```
 
-重复 `event_id` 返回 `{ ok: true, ignored: true }`，不改状态。 旧 `submission_id` 的通过结果对着新 `active_submission_id` 会得到 `STALE_OR_FOREIGN_SUBMISSION`。
+重复 `event_id` 返回 `{ ok: true, ignored: true }`，不改状态。
+旧 `submission_id` 的通过结果对着新 `active_submission_id` 会得到 `STALE_OR_FOREIGN_SUBMISSION`。
 
 ```sh
 npm test --prefix modes/dev-acceptance-flow
@@ -151,7 +154,8 @@ npm test --prefix modes/dev-acceptance-flow
 
 ## 最小宿主循环
 
-`store.js` 负责 `.flow/` 读写；`host-loop.js` 扫描/轮询 `submissions/` 与 `reviews/`，调用校验器并写回状态与 outbox。 **推荐用法（解放双手）**：在 Web UI 用 `development` 预设新建会话，cwd 指向项目根，直接按 PRD 开工。`flow-host-bridge` 会自动绑定该会话并写 `.flow`；首次送验后再自动创建验收会话。无需再跑 `cli.js start`。
+`store.js` 负责 `.flow/` 读写；`host-loop.js` 扫描/轮询 `submissions/` 与 `reviews/`，调用校验器并写回状态与 outbox。
+**推荐用法（解放双手）**：在 Web UI 用 `development` 预设新建会话，cwd 指向项目根，直接按 PRD 开工。`flow-host-bridge` 会自动绑定该会话并写 `.flow`；首次送验后再自动创建验收会话。无需再跑 `cli.js start`。
 
 **会话粘性**：送验 / 整改 / 待确认期间，`development_session_id` 不会被同目录新开的研发会话抢走；已绑定的验收会话只要还在，就不会改绑或再新建第二个验收。整改提示优先投递到 outbox 里记下的原研发会话。
 
@@ -192,7 +196,10 @@ node modes/dev-acceptance-flow/cli.js watch --project-root /path/to/todo-demo
 node modes/dev-acceptance-flow/cli.js status --project-root /path/to/todo-demo
 ```
 
-成功送验后 outbox 典型动作：`prompt_acceptance`。 验收 `passed` 后：`prompt_development_delivery`；`changes_required` 后：`prompt_development_remediation`。 若 flow 仍绑着占位研发会话，整改 outbox 会留在队列里；Web UI 在同一项目根新建 `development` 会话后，`auto-bind` 会重绑并自动投递。 `start` 成功后还会写出 `prompt_development_start`。
+成功送验后 outbox 典型动作：`prompt_acceptance`。
+验收 `passed` 后：`prompt_development_delivery`；`changes_required` 后：`prompt_development_remediation`。
+若 flow 仍绑着占位研发会话，整改 outbox 会留在队列里；Web UI 在同一项目根新建 `development` 会话后，`auto-bind` 会重绑并自动投递。
+`start` 成功后还会写出 `prompt_development_start`。
 
 ## Outbox 消费器
 

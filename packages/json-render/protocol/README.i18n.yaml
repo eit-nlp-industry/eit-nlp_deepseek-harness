@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/json-render/protocol/README.md
 /:
-  en: 87d8b01388d29238
-  zh: 26439e5a65995120
+  en: df738c8fc3b33d01
+  zh: 78e10118c15d7563
 /deepseek-ai-dsh-json-render-protocol:
   en: 5dbae4145cdd269c
   zh: d9d1de6b8786d7f0

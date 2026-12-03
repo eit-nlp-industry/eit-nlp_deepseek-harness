@@ -8,9 +8,10 @@ const blockedTerm = 'prove' + 'nance'
 const deploymentSnapshot = 'dsh-data/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/.dsh/n8n/gate0_summary.json'
 
 describe('concrete terminology policy', () => {
-  it('retains an imported filename only with its captured contents', () => {
+  it('retains a captured legacy filename only with its original contents', () => {
     const file = 'dsh-data/eit-nlp@outlook.com/Aris-sg3PqrXt033ICv8X/modes/development-preset/skills/ui-ux-pro-max/data/data-' + blockedTerm + '.json'
-    const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+    const importedFile = file.replace('data-' + blockedTerm, 'data-sources')
+    const source = readFileSync(new URL('../' + importedFile, import.meta.url), 'utf8')
     expect(findConcreteTermViolations(file, source)).toEqual([])
     expect(findConcreteTermViolations(file, source + '\n')).toEqual([{ file, line: null }])
     const copy = file.replace('.json', '-copy.json')
@@ -27,6 +28,20 @@ describe('concrete terminology policy', () => {
     const source = readFileSync(new URL('../' + deploymentSnapshot, import.meta.url), 'utf8')
     expect(findConcreteTermViolations(deploymentSnapshot, source + '\n' + blockedTerm).length).toBeGreaterThan(0)
     expect(findConcreteTermViolations(deploymentSnapshot.replace('.json', '-current.json'), source).length).toBeGreaterThan(0)
+  })
+
+  it('retains deployed namespace identifiers while rejecting new ambiguous names', () => {
+    const file = 'dsh-data/eit-nlp@outlook.com/机器狗-test-POw4jOHBbPamGKJE/modes/dsh-namespace-tools/maintenance.js'
+    const capitalized = blockedTerm[0]!.toUpperCase() + blockedTerm.slice(1)
+    const source = [
+      `ctx.tools.namespace${capitalized}Version`,
+      `'preset-${blockedTerm}-v1'`,
+      `'${blockedTerm.toUpperCase()}_COMPAT_REQUIRED'`,
+      `{ ${blockedTerm}: registrationSource }`,
+      `const new${capitalized} = {}`,
+    ].join('\n')
+    expect(findConcreteTermViolations(file, source)).toEqual([{ file, line: 5 }])
+    expect(findConcreteTermViolations('packages/example/src/source.ts', source)).toHaveLength(5)
   })
 
   it('rejects case variants in paths, prose, and identifiers', () => {

@@ -26,11 +26,11 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-无，因为完成按钮只调用任务服务，不增加模型输入。
+无。本包仅改变用户界面，不增加模型输入。
 
-#### KV 缓存影响
+#### KV Cache 影响
 
-无；本插件不改变模型请求。
+无。插件不改变模型请求。
 
 ## 已知限制与后续工作
 
@@ -42,7 +42,7 @@ kind: "package-reference"
 ### 开发备注
 
 <details>
-<summary>维护者上下文</summary>
+<summary>维护者工作背景 — 点击展开</summary>
 
 无。
 

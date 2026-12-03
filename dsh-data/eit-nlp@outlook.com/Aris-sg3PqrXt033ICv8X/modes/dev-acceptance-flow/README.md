@@ -2,27 +2,27 @@
 
 English | [中文](README.zh.md)
 
-This directory defines the host coordinator’s minimal JSON protocol and state machine. This protocol holds authoritative handoff data; the `aris-acceptance` ledger serves only as a per-project audit trail and does not authorize host release.
+This directory defines the Host coordination JSON protocol and state machine. Its handoff records determine release admission. The `aris-acceptance` ledger provides a project audit trail.
 
-## Files on disk
+## Persisted files
 
-Paths are relative to the target project root (`project_root`):
+Paths are relative to the target project root (`project_root`).
 
 | Path | Contents |
 |---|---|
-| `.flow/flow.json` | Current coordination state, overwritten as one file |
-| `.flow/submissions/<submission_id>.json` | Immutable submission records; append new files only |
-| `.flow/reviews/<review_id>.json` | Immutable acceptance results; append new files only |
-| `.flow/findings.json` | Mutable lifecycle table for stable findings |
-| `.flow/outbox/<action>.json` | Next action written by the host loop, such as `prompt_acceptance` |
+| `.flow/flow.json` | Current coordination state, replaced as one file |
+| `.flow/submissions/<submission_id>.json` | Immutable submission records, appended as new files |
+| `.flow/reviews/<review_id>.json` | Immutable acceptance results, appended as new files |
+| `.flow/findings.json` | Mutable finding lifecycle records |
+| `.flow/outbox/<action>.json` | Next Host action, such as `prompt_acceptance` |
 | `.flow/outbox-done/` | Archive of delivered outbox entries |
-| `.flow/dispatch/` | Prompts queued by the file driver, in JSON and TXT |
+| `.flow/dispatch/` | Pending prompts written by the file driver as JSON and text |
 | `.flow/host-journal.jsonl` | Host processing log |
 | `.flow/host-seen.json` | Deduplication of rejected events |
-| `.development/` | Existing development state; this protocol does not copy tasks |
-| `acceptance-data/projects/<project_id>/` | Acceptance ledger audit written by acceptance tools |
+| `.development/` | Development state whose tasks remain owned by development |
+| `acceptance-data/projects/<project_id>/` | Acceptance audit ledger written by acceptance tools |
 
-After restarting, the host recovers from `flow_status` and `active_submission_id` in `.flow/flow.json`; session IDs provide correlation and are not independent state sources.
+After restart, the Host resumes from `flow_status` and `active_submission_id` in `.flow/flow.json`. Session ids associate records with sessions.
 
 ## State machine
 
@@ -65,31 +65,34 @@ After restarting, the host recovers from `flow_status` and `active_submission_id
            └──── 未超轮次且继续开发 ─┘
 ```
 
-Display `acceptance_passed` and `delivery_completed` separately; acceptance does not imply successful deployment.
+Display `acceptance_passed` and `delivery_completed` separately. Acceptance confirms review completion. Deployment requires its own successful outcome.
 
-Chat messages saying “passed” or “complete” must not trigger transitions. Valid transitions require:
+State transitions require all of the following evidence.
 
-1. Validated `submission` / `review` JSON.
+1. Validated `submission` and `review` JSON.
 2. `review.submission_id === flow.active_submission_id`.
 3. `review.reviewed_revision === submission.code_revision`.
 
-## Development and acceptance contracts
+## Development and acceptance handoff
 
-Development (`development`) supports waiting for acceptance:
+Development (`development`) uses the following acceptance-waiting state.
 
 - `state.phase = ACCEPTANCE_GATE`
 - `state.status = AWAITING_ACCEPTANCE`
-- Skill: `flow-acceptance-handoff`
+- Skill `flow-acceptance-handoff`
 
-Do not enter `PACKAGE` before writing a valid `submission`. Do not reuse the prohibited `WAITING_FOR_APPROVAL`. Acceptance must write `.flow/reviews/<id>.json` (see `aris-acceptance-preset/FLOW-REVIEW.md`).
+Enter `PACKAGE` only after writing a valid `submission` and receiving Host acceptance admission.
+The prohibited `WAITING_FOR_APPROVAL` state must stay unused. Acceptance writes `.flow/reviews/<id>.json` as described in `aris-acceptance-preset/FLOW-REVIEW.md`.
 
 Acceptance (`aris-acceptance`) ledger mapping:
 
-| Protocol `verdict` | Ledger call |
+Acceptance (`aris-acceptance`) maps verdicts to ledger operations as follows.
+
+| Protocol verdict | Ledger operation |
 |---|---|
-| `passed` | `acceptance_record` with `verdict=pass`; do not record an error-book entry |
-| `changes_required` | Each blocking finding becomes `acceptance_record` with `fail`, or `error_book_add` |
-| `blocked` | **Never** record a violation as `fail`; write only the review and, if needed, an ordinary explanation |
+| `passed` | `acceptance_record` with `verdict=pass`, without an error-book entry |
+| `changes_required` | Each blocking finding becomes `acceptance_record` with `fail` or `error_book_add` |
+| `blocked` | Write a review and any necessary explanation. A blocked review must never become a violation marked `fail` |
 
 ## Schema files
 
@@ -97,17 +100,17 @@ Acceptance (`aris-acceptance`) ledger mapping:
 - `schemas/submission.schema.json`
 - `schemas/review.schema.json`
 - `schemas/findings.schema.json`
-- `schemas/defs.schema.json` (shared definitions)
+- `schemas/defs.schema.json` for shared definitions
 
 ## Host validators
 
-Executable guards are plain JS modules in this directory. They **do not** create sessions, send `prompt`, or write files; callers own I/O.
+The pure JavaScript modules in this directory validate transitions. Callers own session creation, prompt delivery, and filesystem I/O.
 
 | Module | Responsibility |
 |---|---|
-| `validate.js` | Validate flow / submission / review fields; `ledgerPolicyForVerdict` |
+| `validate.js` | Flow, submission, and review validation, plus `ledgerPolicyForVerdict` |
 | `transitions.js` | Valid transitions including `bootstrapFlow`, `applySubmission`, and `applyReview` |
-| `findings.js` | Merge lifecycles for stable findings |
+| `findings.js` | Merge stable finding lifecycle records |
 | `index.js` | Public exports |
 
 ```js
@@ -143,28 +146,30 @@ const reviewed = applyReview({
 // reviewed.ledgerPolicy: 是否允许写验收账本违约
 ```
 
-A repeated `event_id` returns `{ ok: true, ignored: true }` without changing state. A passing review for an old `submission_id` against a new `active_submission_id` returns `STALE_OR_FOREIGN_SUBMISSION`.
+A repeated `event_id` returns `{ ok: true, ignored: true }` and preserves state.
+Passing an old `submission_id` against a new `active_submission_id` returns `STALE_OR_FOREIGN_SUBMISSION`.
 
 ```sh
 npm test --prefix modes/dev-acceptance-flow
 ```
 
-## Minimal host loop
+## Minimal Host loop
 
-`store.js` reads and writes `.flow/`; `host-loop.js` scans or polls `submissions/` and `reviews/`, calls validators, and writes state and outbox entries. **Recommended automatic workflow**: create a Web UI session using the `development` preset, set cwd to the project root, and work from the PRD. `flow-host-bridge` binds the session and writes `.flow` automatically; the first submission creates the acceptance session. Running `cli.js start` separately is unnecessary.
+`store.js` reads and writes `.flow/`. `host-loop.js` scans or polls submissions and reviews, invokes validators, and persists state and outbox entries.
+Start a Web conversation with the `development` preset and the project root as cwd, then work from the PRD. `flow-host-bridge` binds that session and writes `.flow`. It creates the acceptance session after the first submission, so this workflow needs no separate `cli.js start` call.
 
-**Session affinity**: during submission, remediation, or user clarification, a new development session in the same directory cannot replace `development_session_id`. An existing bound acceptance session is retained instead of being rebound or duplicated. Remediation prompts prefer the original development session recorded in the outbox.
+During submission, remediation, and user waiting, a new development session in the same directory cannot replace `development_session_id`. An existing bound acceptance session retains its binding and prevents duplicate acceptance sessions. Remediation prompts prefer the original development session recorded in the outbox.
 
 ### Multiple PRDs in one directory
 
-A project directory may contain multiple PRDs, such as `PRD.md` and `PRD-income.md`; each cycle uses exactly one:
+A project may contain several PRDs, such as `PRD.md` and `PRD-income.md`. Each cycle selects one.
 
-1. Web UI: before starting, write `.active-prd` in the project root with one relative path; `#` comments are allowed. Then open a `development` session.
-2. CLI: `cli.js start --project-root … --prd PRD-income.md`
-3. Host auto-bind: if `.active-prd` differs from `.flow`’s `prd_relpath` and no submission, remediation, clarification, or delivery is active, archive the old `.flow/` as `.flow-archive-<timestamp>` and bootstrap from the new PRD. Active cycles reject an implicit PRD change with `prd_mismatch`.
-4. CLI `start --force` also archives the entire `.flow/` before starting a new cycle.
+1. Before opening a Web `development` session, write `.active-prd` in the project root with one relative path. It accepts `#` comments.
+2. For CLI use, run `cli.js start --project-root … --prd PRD-income.md`.
+3. When `.active-prd` differs from the `.flow` `prd_relpath`, auto-bind archives `.flow/` as `.flow-archive-<timestamp>` and bootstraps the new PRD only outside submission, remediation, user waiting, and delivery. An active cycle rejects an implicit PRD change with `prd_mismatch`.
+4. CLI `start --force` also archives the whole `.flow/` directory before starting a cycle.
 
-By default, `project_id` includes a suffix from the PRD filename, except for `PRD.md`: directory `my-app` with `PRD-income.md` becomes `my-app-prd-income`. Development and acceptance read only the selected PRD.
+Except for `PRD.md`, the default `project_id` includes the PRD filename suffix. For example, `my-app` with `PRD-income.md` becomes `my-app-prd-income`. Development and acceptance read only the selected PRD.
 
 ```sh
 # 可选：脚本化登记（一般不需要）
@@ -192,19 +197,22 @@ node modes/dev-acceptance-flow/cli.js watch --project-root /path/to/todo-demo
 node modes/dev-acceptance-flow/cli.js status --project-root /path/to/todo-demo
 ```
 
-A successful submission normally emits `prompt_acceptance`. Acceptance `passed` emits `prompt_development_delivery`; `changes_required` emits `prompt_development_remediation`. If the flow still holds a placeholder development session, remediation remains queued; creating a Web UI `development` session in the same project root lets `auto-bind` rebind and deliver it. A successful `start` also writes `prompt_development_start`.
+A successful submission usually writes `prompt_acceptance` to the outbox.
+A `passed` review writes `prompt_development_delivery`. A `changes_required` review writes `prompt_development_remediation`.
+If the flow still names a placeholder development session, remediation stays queued. Opening a `development` Web session at the same project root lets auto-bind replace that placeholder and deliver the prompt.
+A successful `start` also writes `prompt_development_start`.
 
 ## Outbox consumer
 
-`outbox-consumer.js` reads the outbox, builds messages with `prompt-templates.js`, and sends them through an injectable SessionDriver:
+`outbox-consumer.js` reads the outbox, formats prompts through `prompt-templates.js`, and sends them through an injected SessionDriver.
 
 | Driver | Behavior |
 |---|---|
-| `file` (default) | Write `.flow/dispatch/*.json` and `.txt` |
-| `memory` | Tests |
-| `stdout` | CLI diagnostic output |
-| `sdk` | Child Harness process, using real JSON-RPC `session/prompt` |
-| `createHostSessionControllerDriver` | Same-process `sessionController.prompt` when Web UI holds the lock |
+| `file` (default) | Writes `.flow/dispatch/*.json` and `.txt` |
+| `memory` | Test driver |
+| `stdout` | CLI debug output |
+| `sdk` | Child-process Harness using JSON-RPC `session/prompt` |
+| `createHostSessionControllerDriver` | In-process `sessionController.prompt` while Web owns the writer lock |
 
 ```sh
 # 校验交接 + 投递 outbox（file driver）
@@ -241,4 +249,4 @@ const host = createHostSessionControllerDriver(ctx.sessionController)
 await runHostCycle({ projectRoot, driver: host })
 ```
 
-When Web UI already has the same Session open, external SDK `resume` may encounter a writer lock. Mount `flow-host-bridge` (`createHostSessionControllerDriver`) instead of competing for the lock from a second process.
+An external SDK `resume` may encounter the writer lock when Web already opened the Session. Mount `flow-host-bridge` with `createHostSessionControllerDriver` to use the existing process.

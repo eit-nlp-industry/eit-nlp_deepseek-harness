@@ -24,4 +24,6 @@ PRD 是唯一规格。预设不安装 OpenSpec，也不在目标项目创建 `op
 
 ## 验收闸门
 
-`FINAL_VERIFICATION` 之后进入 `ACCEPTANCE_GATE`（`status=AWAITING_ACCEPTANCE`），写出 `.flow/submissions/` 后停止；**未获宿主验收放行前不得 `PACKAGE`**。 交接细节见 skill `flow-acceptance-handoff`。宿主协调协议见 `../dev-acceptance-flow/`。 `AWAITING_ACCEPTANCE` 不是人工审批，与禁止的 `WAITING_FOR_APPROVAL` 不同。
+`FINAL_VERIFICATION` 之后进入 `ACCEPTANCE_GATE`（`status=AWAITING_ACCEPTANCE`），写出 `.flow/submissions/` 后停止；**未获宿主验收放行前不得 `PACKAGE`**。
+交接细节见 skill `flow-acceptance-handoff`。宿主协调协议见 `../dev-acceptance-flow/`。
+`AWAITING_ACCEPTANCE` 不是人工审批，与禁止的 `WAITING_FOR_APPROVAL` 不同。

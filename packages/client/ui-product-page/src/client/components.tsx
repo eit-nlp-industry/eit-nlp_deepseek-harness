@@ -39,7 +39,7 @@ export function RunningDots({ label }: { readonly label: string }) {
 export function ProductTitle({ setTitle }: DocumentTitleOwnerProps) {
   useEffect(() => {
     setTitle('EIT-NLP')
-    return () => setTitle(undefined)
+    return () => { setTitle(undefined) }
   }, [setTitle])
   return null
 }

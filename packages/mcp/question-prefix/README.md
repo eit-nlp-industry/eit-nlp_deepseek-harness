@@ -50,7 +50,7 @@ Replacing. A changed prefix replaces that user message and invalidates reuse fro
 ### Dev Note
 
 <details>
-<summary>Maintainer context</summary>
+<summary>Working context for maintainers — click to expand</summary>
 
 None.
 

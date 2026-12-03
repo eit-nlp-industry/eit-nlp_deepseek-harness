@@ -180,10 +180,9 @@ describe('ThemeRuntime', () => {
   it('publishes the accent and conversation surface before starting persistence', () => {
     const { theme, events, host } = make()
     host.set.mockImplementation(() => {
-      expect(events.at(-1)?.active.tokens).toMatchObject({
-        '--dsh-welcome-ink': '#315d75',
-        '--dsh-conversation-surface': expect.stringContaining('#eaf3f9'),
-      })
+      const tokens = events.at(-1)?.active.tokens
+      expect(tokens?.['--dsh-welcome-ink']).toBe('#315d75')
+      expect(tokens?.['--dsh-conversation-surface']).toContain('#eaf3f9')
       return Promise.resolve(true)
     })
     theme.setTheme('iceBlue')

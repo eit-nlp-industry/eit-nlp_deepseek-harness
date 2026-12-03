@@ -13,15 +13,19 @@ import { safeDiagnosticText, validateRenderPayload } from './response-validation
 import { MAP_POSITION_PATH } from '@deepseek-ai/dsh-json-render-protocol'
 import type { MapRequest } from './map-request.ts'
 
+/** Maximum generation attempts for one render request. */
 export const RENDER_UI_MAX_ATTEMPTS = 3
 
+/** Wire format accepted by the render host. */
 export const RENDER_UI_FORMAT = 'json-render-v1'
 
 /** Release of the json-render server and Generation SDK this host calls. */
 export const JSON_RENDER_RELEASE = 'v0.2.10'
 
+/** Form intents that select the forms catalog. */
 export const FORM_INTENTS = ['generic_filters', 'generic_pick_one'] as const
 
+/** Component names that select the experimental rich catalog. */
 export const RICH_COMPONENTS = [
   'Image',
   'ImageUpload',
@@ -34,19 +38,25 @@ export const RICH_COMPONENTS = [
   'Chart',
 ] as const
 
+/** Prompt modes accepted by the render server. */
 export const PROMPT_MODES = ['full', 'progressive'] as const
 
+/** Whether a render request displays facts or collects a form submission. */
 export type RenderUiMode = 'display' | 'form'
 
+/** Supported forms-catalog intent. */
 export type FormIntent = (typeof FORM_INTENTS)[number]
 
+/** Supported rich-catalog component name. */
 export type RichComponent = (typeof RICH_COMPONENTS)[number]
 
+/** Server prompt assembly mode. */
 export type PromptMode = (typeof PROMPT_MODES)[number]
 
 /** Catalog the server or Generation SDK should use. */
 export type RenderProfileKind = 'base' | 'forms' | 'rich'
 
+/** Model-supplied render request and presentation controls. */
 export interface RenderUiArgs {
   mode: RenderUiMode
   /** Whether the display fully answers the request or accompanies the written answer. */
@@ -68,6 +78,7 @@ export interface RenderUiArgs {
   form_actions?: readonly FormAction[]
 }
 
+/** Resolved server catalog, intent, and prompt mode. */
 export interface RenderRoute {
   profile: RenderProfileKind
   /** Omitted for base. This is the only catalog selector sent to the server. */
@@ -75,6 +86,7 @@ export interface RenderRoute {
   promptMode: PromptMode
 }
 
+/** Validated render payload and its model-facing completion message. */
 export interface RenderUiSuccess {
   ok: true
   mode: RenderUiMode
@@ -92,6 +104,7 @@ export type RenderUiGenerationFailure = {
   invalidPayload?: JsonValue
 }
 
+/** Failed rendering outcome with optional server diagnostics. */
 export interface RenderUiFailure {
   ok: false
   mode: RenderUiMode
@@ -100,6 +113,7 @@ export interface RenderUiFailure {
   error?: RenderUiGenerationFailure
 }
 
+/** Successful rendering or a failure suitable for a written fallback. */
 export type RenderUiResult = RenderUiSuccess | RenderUiFailure
 
 /** Safe request and response fields. Never carries prompts, business data, secrets, or resource URLs. */

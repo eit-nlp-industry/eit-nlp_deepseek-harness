@@ -25,7 +25,7 @@ describe('JobController.complete', () => {
     const { ctx, agent, controller } = await setup()
     let settle!: (outcome: JobOutcome) => void
     const id = ctx.jobs.start({ kind: 'bash', label: 'opted in', owner: agent.id, run: () => ({
-      cancel() {}, complete: () => settle({ status: 'completed', result: '用户已手动确认任务完成。' }),
+      cancel() {}, complete: () => { settle({ status: 'completed', result: '用户已手动确认任务完成。' }) },
       done: new Promise<JobOutcome>((resolve) => { settle = resolve }),
     }) })
     expect(controller.complete({ sessionId: agent.id, jobId: id })).toEqual({ outcome: 'requested' })
