@@ -3,6 +3,8 @@
 # robot-dog-vision-console package.
 
 - insert:
+    - id: vision-quiet-ui-v03
+      name: '../robot-dog-vision-quiet-ui/index.js'
     - id: vision-console-v03
       name: '@local/dsh-robot-dog-v03-vision-console'
       config:
