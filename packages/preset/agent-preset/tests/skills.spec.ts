@@ -1,5 +1,5 @@
 /**
- * The shipped dsh-doc skill: it is the package's only skill, renders below the pruner threshold, and
+ * The shipped skills. dsh-doc renders below the pruner threshold and
  * names exactly the files it ships; its templates parse and show their detail documents, and it never
  * bans reading DSH sources. The Web preset e2e measures whole-reference reads.
  */
@@ -54,9 +54,9 @@ describe('the shipped dsh-doc skill', () => {
     return ctx
   }
 
-  it('is the only skill the package skill root exposes', async (test) => {
+  it('exposes the packaged skills', async (test) => {
     const ctx = await loadRoot(skills, test)
-    expect((await ctx.skills.list()).map(entry => entry.name)).toEqual(['dsh-doc'])
+    expect((await ctx.skills.list()).map(entry => entry.name)).toEqual(['dsh-doc', 'skill-creator'])
     expect((await ctx.skills.get('dsh-doc'))?.content).toBe(body('dsh-doc').trim())
   })
 

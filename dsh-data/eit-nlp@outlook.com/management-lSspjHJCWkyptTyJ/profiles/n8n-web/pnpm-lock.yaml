@@ -14,6 +14,3 @@ importers:
       '@local/dsh-finance-preset':
         specifier: link:../../modes/finance-preset
         version: link:../../modes/finance-preset
-      '@local/dsh-management-preset':
-        specifier: link:../../modes/management-preset
-        version: link:../../modes/management-preset

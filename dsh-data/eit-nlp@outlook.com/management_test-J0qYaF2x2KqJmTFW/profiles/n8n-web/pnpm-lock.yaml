@@ -1,0 +1,16 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@deepseek-ai/dsh-feishu':
+        specifier: link:../../../../../packages/connector/feishu
+        version: link:../../../../../packages/connector/feishu
+      '@local/dsh-management-preset':
+        specifier: link:../../modes/management-preset
+        version: link:../../modes/management-preset

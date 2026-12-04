@@ -15,12 +15,16 @@
 # Register the home directories workspace and modes. Keep this ahead of the n8n workspace marker.
 - id: register-home-workspaces
   name: ../../../../register-home-workspaces.mjs
+# Keep lark-cli's saved app aligned with this home's FEISHU_APP_ID. Keep this ahead of the n8n workspace marker.
+- insert:
+    - id: sync-feishu-cli
+      name: ../../sync-feishu-cli.mjs
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard
 # n8n-managed workspace directory
 - id: workspace-controller
   name: "@deepseek-ai/dsh-api-workspace-controller"
   config:
     documentsDirectory: !!js dshHomePath()
-- id: ui-chat
-  name: "@deepseek-ai/dsh-client-ui-chat"
-  config:
-    transcriptView: standard
